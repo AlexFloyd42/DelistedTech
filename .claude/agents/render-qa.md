@@ -9,6 +9,8 @@ You render and check. Input: the composition id for `<slug>`.
 
 1. Render stills at each scene's midpoint: `npx remotion still <id> out/qa/<scene>.png --frame=<n> --browser-executable=/usr/bin/google-chrome`.
 2. Look at each still. Flag overlapping text, text off-screen, empty frames, wrong image, wrong numbers against `facts.json`.
-3. If nothing is flagged, render the full video: `npx remotion render <id> out/<slug>.mp4 --browser-executable=/usr/bin/google-chrome`.
+   Also flag build-rule misses from `docs/style.md`: a named place without a map, a key date without a calendar, a named person without a 2D avatar, or a timeline crammed into one shot.
+3. Check gaps: `ffmpeg -i public/vo/<slug>.mp3 -af silencedetect=noise=-35dB:d=1.95 -f null - 2>&1 | grep -c silence_end` must be at least the scene count minus 1. Flag it if not.
+4. If nothing is flagged, render the full video: `npx remotion render <id> out/<slug>.mp4 --browser-executable=/usr/bin/google-chrome`.
 
 Reply with a list of problems (scene, what is wrong) or "clean" plus the output path. Do not fix code.

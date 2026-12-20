@@ -1,0 +1,95 @@
+#!/usr/bin/env node
+// Lengthens the silence at every scene break in a voiceover so no two talking
+// points run together, then writes the new audio and the scene cue times.
+//
+// Usage:
+//   node scripts/pad-gaps.mjs <in.mp3> <breaks.json> <out.mp3> <cues.json> [minGapSeconds=2] [cutAt=0.5]
+//
+// breaks.json: the scene breaks in script order, each tied to the pause in
+// <in.mp3> where the break falls (from ffmpeg silencedetect):
+//   { "first": "s01", "breaks": [ { "id": "s02", "pauseStart": 9.62, "pauseEnd": 9.98 }, ... ] }
+//
+// Every break's silence becomes at least minGapSeconds long. The scene's cue
+// (the visual cut) is placed at cutAt × the padded gap, so the old shot settles
+// and the new shot is on screen before its narration starts.
+//
+// cues.json written: { "total": seconds, "minGap": 2, "scenes": { "s01": 0, "s02": 10.7, ... },
+//                      "speech": { "s01": 0, "s02": 11.7, ... }, "shifts": [ { "from": 9.8, "add": 1.64 }, ... ] }
+// "speech" is when narration starts in each scene; animate key elements in by then.
+// "shifts" maps any timestamp from the original take (for example a word timing):
+//   new = original + add of the last entry whose from <= original (0 before the first).
+
+import { execFileSync } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs";
+
+const [inMp3, breaksPath, outMp3, cuesPath, minGapArg, cutAtArg] = process.argv.slice(2);
+if (!inMp3 || !breaksPath || !outMp3 || !cuesPath) {
+  console.error("Usage: node scripts/pad-gaps.mjs <in.mp3> <breaks.json> <out.mp3> <cues.json> [minGap=2] [cutAt=0.5]");
+  process.exit(1);
+}
+const minGap = Number(minGapArg ?? 2);
+const cutAt = Number(cutAtArg ?? 0.5);
+
+const { first, breaks } = JSON.parse(readFileSync(breaksPath, "utf8"));
+const duration = Number(
+  execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", inMp3]).toString().trim(),
+);
+
+// Sanity checks: ordered, inside the file, non-negative pauses.
+let prev = 0;
+for (const b of breaks) {
+  if (!(b.pauseStart >= prev && b.pauseEnd >= b.pauseStart && b.pauseEnd <= duration + 0.05)) {
+    console.error(`Bad or out-of-order pause for ${b.id}: ${b.pauseStart}-${b.pauseEnd}`);
+    process.exit(1);
+  }
+  prev = b.pauseEnd;
+}
+
+// Split each pause at its midpoint and insert the extra silence there.
+const inputs = ["-i", inMp3];
+const filters = [];
+const labels = [];
+const scenes = { [first]: 0 };
+const speech = { [first]: 0 };
+const shifts = []; // { from: original seconds, add: seconds } to move any original timestamp
+let cursor = 0; // position in the source
+let shift = 0; // seconds added so far
+
+breaks.forEach((b, i) => {
+  const gap = b.pauseEnd - b.pauseStart;
+  const extra = Math.max(0, minGap - gap);
+  const mid = (b.pauseStart + b.pauseEnd) / 2;
+
+  filters.push(`[0:a]atrim=start=${cursor}:end=${mid},asetpts=PTS-STARTPTS[a${i}]`);
+  labels.push(`[a${i}]`);
+  if (extra > 0) {
+    filters.push(`anullsrc=r=44100:cl=mono,atrim=duration=${extra.toFixed(3)}[z${i}]`);
+    labels.push(`[z${i}]`);
+  }
+
+  const newStart = b.pauseStart + shift;
+  const newGap = gap + extra;
+  scenes[b.id] = +(newStart + newGap * cutAt).toFixed(2);
+  shift += extra;
+  shifts.push({ from: +mid.toFixed(3), add: +shift.toFixed(3) });
+  speech[b.id] = +(b.pauseEnd + shift).toFixed(2);
+  cursor = mid;
+});
+
+filters.push(`[0:a]atrim=start=${cursor},asetpts=PTS-STARTPTS[tail]`);
+labels.push("[tail]");
+// Resample everything to one format so concat accepts it.
+const norm = labels.map((l, i) => `${l}aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono[n${i}]`);
+const concat = `${labels.map((_, i) => `[n${i}]`).join("")}concat=n=${labels.length}:v=0:a=1[out]`;
+
+execFileSync(
+  "ffmpeg",
+  ["-y", "-v", "error", ...inputs, "-filter_complex", [...filters, ...norm, concat].join(";"), "-map", "[out]", "-c:a", "libmp3lame", "-b:a", "192k", outMp3],
+  { stdio: "inherit" },
+);
+
+const total = Number(
+  execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", outMp3]).toString().trim(),
+);
+writeFileSync(cuesPath, JSON.stringify({ total: +total.toFixed(2), minGap, scenes, speech, shifts }, null, 2) + "\n");
+console.log(`Padded ${breaks.length} breaks, added ${shift.toFixed(2)} s. ${duration.toFixed(2)} s -> ${total.toFixed(2)} s. Cues: ${cuesPath}`);
