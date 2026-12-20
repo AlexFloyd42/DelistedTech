@@ -1,0 +1,98 @@
+[
+  {
+    "id": "c01",
+    "claim": "Launched 24 October 2005",
+    "value": "24 Oct 2005",
+    "source_url": "https://en.wikipedia.org/wiki/Club_Penguin"
+  },
+  {
+    "id": "c02",
+    "claim": "Founded by Lance Priebe, Lane Merrifield and Dave Krysko (New Horizon Interactive, Kelowna)",
+    "value": "3 founders",
+    "source_url": "https://thewaltdisneycompany.com/the-walt-disney-company-acquires-club-penguin/"
+  },
+  {
+    "id": "c03",
+    "claim": "Disney announced the acquisition on 1 August 2007",
+    "value": "1 Aug 2007",
+    "source_url": "https://thewaltdisneycompany.com/the-walt-disney-company-acquires-club-penguin/"
+  },
+  {
+    "id": "c04",
+    "claim": "Disney paid $350m cash upfront",
+    "value": "$350m",
+    "source_url": "https://techcrunch.com/2007/08/01/disney-acquires-club-penguin/amp/"
+  },
+  {
+    "id": "c05",
+    "claim": "Total deal worth up to $700m including a $350m earn-out",
+    "value": "up to $700m",
+    "source_url": "https://techcrunch.com/2007/08/01/disney-acquires-club-penguin/amp/"
+  },
+  {
+    "id": "c06",
+    "claim": "Disney did not pay the $350m earn-out as targets were missed",
+    "value": "$0 of $350m, May 2010",
+    "source_url": "https://www.gamedeveloper.com/game-platforms/disney-skips-350m-payment-as-i-club-penguin-i-misses-profit-targets"
+  },
+  {
+    "id": "c07",
+    "claim": "More than 700,000 paid subscribers at the 2007 sale",
+    "value": "700,000+ paid, Aug 2007",
+    "source_url": "https://thewaltdisneycompany.com/the-walt-disney-company-acquires-club-penguin/"
+  },
+  {
+    "id": "c08",
+    "claim": "More than 12 million activated (registered) users at the 2007 sale",
+    "value": "12m+ registered, Aug 2007",
+    "source_url": "https://thewaltdisneycompany.com/the-walt-disney-company-acquires-club-penguin/"
+  },
+  {
+    "id": "c09",
+    "claim": "Over 200 million registered accounts by July 2013 (cumulative sign-ups, not active players)",
+    "value": "200m+ registered, Jul 2013",
+    "source_url": "https://en.wikipedia.org/wiki/Club_Penguin"
+  },
+  {
+    "id": "c10",
+    "claim": "Visitors fell from 7.4m (Jul 2016) to 5.6m (Dec 2016), per SimilarWeb",
+    "value": "5.6m vs 7.4m",
+    "source_url": "https://techcrunch.com/2017/01/31/club-penguin-is-shutting-down/"
+  },
+  {
+    "id": "c11",
+    "claim": "Kelowna layoffs of 28 staff in April 2015",
+    "value": "28 staff, Apr 2015",
+    "source_url": "https://en.wikipedia.org/wiki/Club_Penguin"
+  },
+  {
+    "id": "c12",
+    "claim": "Disney announced the original game's closure on 30 January 2017",
+    "value": "30 Jan 2017",
+    "source_url": "https://en.wikipedia.org/wiki/Club_Penguin"
+  },
+  {
+    "id": "c13",
+    "claim": "Original game shut down at the end of March 2017 (29 Mar per TechCrunch; 30 Mar 00:01 PDT per Wikipedia)",
+    "value": "29/30 Mar 2017",
+    "source_url": "https://techcrunch.com/2017/01/31/club-penguin-is-shutting-down/"
+  },
+  {
+    "id": "c14",
+    "claim": "Club Penguin Island launched on mobile on 29 March 2017; items, coins and memberships did not transfer",
+    "value": "29 Mar 2017",
+    "source_url": "https://en.wikipedia.org/wiki/Club_Penguin_Island"
+  },
+  {
+    "id": "c15",
+    "claim": "Island closure announced 27 Sep 2018; servers shut down 20 Dec 2018; Kelowna team laid off",
+    "value": "20 Dec 2018",
+    "source_url": "https://en.wikipedia.org/wiki/Club_Penguin_Island"
+  },
+  {
+    "id": "c16",
+    "claim": "City of London Police seized Club Penguin Rewritten and arrested three people, April 2022",
+    "value": "12-13 Apr 2022, 3 arrests",
+    "source_url": "https://techcrunch.com/2022/04/13/club-penguin-rewritten-shut-down-disney/amp"
+  }
+]

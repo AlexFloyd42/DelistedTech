@@ -1,0 +1,207 @@
+{
+  "slug": "club-penguin",
+  "checked": "2026-12-20",
+  "summary": { "verified": 14, "corrected": 2, "unverifiable": 0 },
+  "on_air_guidance": [
+    "Deal: say 'up to $700 million: $350 million in cash up front, and up to $350 million more if it hit profit targets'. It missed both targets (2008 and 2009), so Disney never paid the second half.",
+    "Users: never call 12 million or 200 million 'players'. Safe lines: 'more than 700,000 paying members and 12 million accounts when Disney bought it in 2007' and 'more than 200 million accounts were created by 2013'. No reliable peak concurrent or peak monthly active figure exists.",
+    "Shutdown: 'at the end of March 2017' (scheduled for 29 March; servers went dark just after midnight Pacific on 30 March).",
+    "Rewritten: 'In April 2022 police in London seized the fan-run copy and arrested three people on suspicion of copyright offences.' Disney's role is only the site admins' claim; police cited 'a complaint under copyright law' without naming anyone. If Disney is mentioned, attribute it ('the site's admins said Disney had asked for it'). The three were released under investigation, not charged."
+  ],
+  "claims": [
+    {
+      "id": "c01",
+      "claim": "Launched 24 October 2005",
+      "status": "verified",
+      "value": "24 Oct 2005",
+      "notes": "Wikipedia (citing Priebe) and Delisted Games both give 24 Oct 2005.",
+      "urls_checked": [
+        "https://en.wikipedia.org/wiki/Club_Penguin",
+        "https://delistedgames.com/?p=2418"
+      ]
+    },
+    {
+      "id": "c02",
+      "claim": "Founded by Lance Priebe, Lane Merrifield and Dave Krysko (New Horizon Interactive, Kelowna)",
+      "status": "verified",
+      "value": "Lance Priebe, Lane Merrifield, Dave Krysko; Kelowna, Canada",
+      "notes": "Disney's 2007 release names all three. Kelowna base confirmed by Wikipedia and Castanet. New Horizon Interactive name is from Wikipedia only; not needed on air.",
+      "urls_checked": [
+        "https://thewaltdisneycompany.com/the-walt-disney-company-acquires-club-penguin/",
+        "https://en.wikipedia.org/wiki/Club_Penguin",
+        "https://www.castanet.net/news/Kelowna/62882/Disney-targets-Penguin-for-layoffs"
+      ]
+    },
+    {
+      "id": "c03",
+      "claim": "Disney announced the acquisition on 1 August 2007",
+      "status": "verified",
+      "value": "1 Aug 2007",
+      "notes": "Disney release and TechCrunch both dated 1 Aug 2007.",
+      "urls_checked": [
+        "https://thewaltdisneycompany.com/the-walt-disney-company-acquires-club-penguin/",
+        "https://techcrunch.com/2007/08/01/disney-acquires-club-penguin/amp/"
+      ]
+    },
+    {
+      "id": "c04",
+      "claim": "Disney paid $350m cash upfront",
+      "status": "verified",
+      "value": "$350m cash upfront",
+      "notes": "Disney's release gives no price; TechCrunch (citing WSJ), Game Developer (2009) and Chip and Co (2010) all give $350m upfront. Wikipedia once says $350.93m; use $350m.",
+      "urls_checked": [
+        "https://techcrunch.com/2007/08/01/disney-acquires-club-penguin/amp/",
+        "https://gamedeveloper.com/game-platforms/club-penguin-missed-multi-million-dollar-earnout-in-2008",
+        "https://chipandco.com/club-penguin-misses-goals-giving-disney-a-half-price-deal-9768/"
+      ]
+    },
+    {
+      "id": "c05",
+      "claim": "Total deal worth up to $700m including a $350m earn-out",
+      "status": "verified",
+      "value": "up to $700m ($350m upfront + up to $350m contingent, in two payments of up to $175m tied to 2008 and 2009 profit targets)",
+      "notes": "Two-payment structure from Chip and Co and Game Developer (2009, 'remaining $175 million' for 2009).",
+      "urls_checked": [
+        "https://techcrunch.com/2007/08/01/disney-acquires-club-penguin/amp/",
+        "https://gamedeveloper.com/game-platforms/club-penguin-missed-multi-million-dollar-earnout-in-2008",
+        "https://chipandco.com/club-penguin-misses-goals-giving-disney-a-half-price-deal-9768/"
+      ]
+    },
+    {
+      "id": "c06",
+      "claim": "Disney did not pay the $350m earn-out as targets were missed",
+      "status": "verified",
+      "value": "$0 of $350m paid; 2008 target missed (disclosed May 2009), 2009 target missed (reported May 2010)",
+      "notes": "Game Developer (13 May 2010, citing NYT): Club Penguin 'missed both of those targets, saving Disney from having to pay the remaining $350 million'. Merrifield blamed the downturn and faster-than-planned overseas expansion. Corroborated by Game Developer 6 May 2009 and Chip and Co 20 May 2010.",
+      "urls_checked": [
+        "https://www.gamedeveloper.com/game-platforms/disney-skips-350m-payment-as-i-club-penguin-i-misses-profit-targets",
+        "https://gamedeveloper.com/game-platforms/club-penguin-missed-multi-million-dollar-earnout-in-2008",
+        "https://chipandco.com/club-penguin-misses-goals-giving-disney-a-half-price-deal-9768/",
+        "https://en.wikipedia.org/wiki/Club_Penguin"
+      ]
+    },
+    {
+      "id": "c07",
+      "claim": "More than 700,000 paid subscribers at the 2007 sale",
+      "status": "verified",
+      "value": "700,000+ paid subscribers, Aug 2007",
+      "notes": "Disney release: 'more than 700,000 current paid subscribers'; TechCrunch same figure. This is the only reliable paid-member figure.",
+      "urls_checked": [
+        "https://thewaltdisneycompany.com/the-walt-disney-company-acquires-club-penguin/",
+        "https://techcrunch.com/2007/08/01/disney-acquires-club-penguin/amp/"
+      ]
+    },
+    {
+      "id": "c08",
+      "claim": "More than 12 million activated (registered) users at the 2007 sale",
+      "status": "verified",
+      "value": "12m+ activated accounts, Aug 2007",
+      "notes": "Disney release: 'more than 12 million activated users'. Say 'accounts', not 'players'.",
+      "urls_checked": [
+        "https://thewaltdisneycompany.com/the-walt-disney-company-acquires-club-penguin/",
+        "https://techcrunch.com/2007/08/01/disney-acquires-club-penguin/amp/"
+      ]
+    },
+    {
+      "id": "c09",
+      "claim": "Over 200 million registered accounts by July 2013 (cumulative sign-ups, not active players)",
+      "status": "verified",
+      "value": "200m+ registered accounts, by Jul 2013",
+      "notes": "Wikipedia cites Variety (Jul 2013). Variety 2017: 'At one point, Club Penguin had registered more than 200 million accounts.' TechCrunch 2022 loosely says '200 million users'; do not copy that wording.",
+      "urls_checked": [
+        "https://en.wikipedia.org/wiki/Club_Penguin",
+        "https://variety.com/2017/digital/games/disney-club-penguin-shut-down-1201974233",
+        "https://techcrunch.com/2022/04/13/club-penguin-rewritten-shut-down-disney/amp"
+      ]
+    },
+    {
+      "id": "c10",
+      "claim": "Visitors fell from 7.4m (Jul 2016) to 5.6m (Dec 2016), per SimilarWeb",
+      "status": "verified",
+      "value": "7.4m (Jul 2016) to 5.6m (Dec 2016)",
+      "notes": "Confirmed in TechCrunch; no second outlet found. Third-party traffic estimate: attribute to SimilarWeb on air.",
+      "urls_checked": [
+        "https://techcrunch.com/2017/01/31/club-penguin-is-shutting-down/"
+      ]
+    },
+    {
+      "id": "c11",
+      "claim": "Kelowna layoffs of 28 staff in April 2015",
+      "status": "corrected",
+      "value": "around 30 Kelowna staff, April 2015 (reported; Disney did not confirm numbers)",
+      "notes": "Wikipedia says 28 but contemporaneous reports (MCV, PocketGamer, 22 Apr 2015, both via Castanet) say 'around 30'. Brighton office closure also reported, unconfirmed by Disney.",
+      "urls_checked": [
+        "https://en.wikipedia.org/wiki/Club_Penguin",
+        "https://mcvuk.com/development-news/disney-interactive-lays-off-club-penguin-staff/",
+        "https://www.pocketgamer.biz/disney-interactive-undergoes-targeted-reduction-club-penguin-workforce"
+      ]
+    },
+    {
+      "id": "c12",
+      "claim": "Disney announced the original game's closure on 30 January 2017",
+      "status": "verified",
+      "value": "30 Jan 2017",
+      "notes": "Wikipedia gives 30 Jan; Variety says blog post 'Monday' (30 Jan 2017 was a Monday). TechCrunch reported it on 31 Jan.",
+      "urls_checked": [
+        "https://en.wikipedia.org/wiki/Club_Penguin",
+        "https://variety.com/2017/digital/games/disney-club-penguin-shut-down-1201974233",
+        "https://techcrunch.com/2017/01/31/club-penguin-is-shutting-down/"
+      ]
+    },
+    {
+      "id": "c13",
+      "claim": "Original game shut down at the end of March 2017 (29 Mar per TechCrunch; 30 Mar 00:01 PDT per Wikipedia)",
+      "status": "verified",
+      "value": "end of March 2017 (scheduled 29 Mar; servers off 30 Mar 00:01 PDT)",
+      "notes": "29 Mar confirmed by TechCrunch, Variety and Delisted Games; TechCrunch 30 Mar says it 'shut down last night'. Say 'end of March 2017' or '29 March 2017'.",
+      "urls_checked": [
+        "https://techcrunch.com/2017/01/31/club-penguin-is-shutting-down/",
+        "https://variety.com/2017/digital/games/disney-club-penguin-shut-down-1201974233",
+        "https://techcrunch.com/2017/03/30/disney-just-launched-the-new-mobile-only-version-of-club-penguin",
+        "https://delistedgames.com/?p=2418",
+        "https://en.wikipedia.org/wiki/Club_Penguin"
+      ]
+    },
+    {
+      "id": "c14",
+      "claim": "Club Penguin Island launched on mobile on 29 March 2017; items, coins and memberships did not transfer",
+      "status": "corrected",
+      "value": "launched 30 Mar 2017 (the day after the original closed; Wikipedia says 29 Mar); items, coins and memberships did not transfer",
+      "notes": "Contemporaneous TechCrunch and Kidscreen (both 30 Mar 2017) say it launched that day, one day after the original shut. Safest: 'end of March 2017'. Non-transfer of items, coins and membership confirmed by TechCrunch (Jan and Mar 2017). Island was soft-launched in Australia/NZ from Dec 2016.",
+      "urls_checked": [
+        "https://en.wikipedia.org/wiki/Club_Penguin_Island",
+        "https://techcrunch.com/2017/03/30/disney-just-launched-the-new-mobile-only-version-of-club-penguin",
+        "https://kidscreen.com/2017/03/30/club-penguin-officially-goes-mobile-only",
+        "https://techcrunch.com/2017/01/31/club-penguin-is-shutting-down/"
+      ]
+    },
+    {
+      "id": "c15",
+      "claim": "Island closure announced 27 Sep 2018; servers shut down 20 Dec 2018; Kelowna team laid off",
+      "status": "verified",
+      "value": "announced 27 Sep 2018; servers off 20 Dec 2018; dozens of Kelowna staff laid off",
+      "notes": "27 Sep: Kotaku (dated 27 Sep) and Delisted Games. 20 Dec: Wikipedia, Delisted Games and the fan wiki; news outlets only said 'end of 2018'. Layoffs: Kotaku says 'dozens' at the Kelowna studio; no official headcount, so avoid a number.",
+      "urls_checked": [
+        "https://en.wikipedia.org/wiki/Club_Penguin_Island",
+        "https://kotaku.com/club-penguin-island-to-shut-down-marking-final-end-of-1829370171",
+        "https://delistedgames.com/?p=24792",
+        "https://clubpenguin.fandom.com/wiki/Offline_Mode",
+        "https://www.pocketgamer.biz/disney-canada-layoffs-as-club-penguin-island-closes",
+        "https://www.engadget.com/2018/09/28/disney-shuts-down-club-penguin-island/",
+        "https://globalnews.ca/news/4496492/end-of-the-road-for-kelownas-club-penguin"
+      ]
+    },
+    {
+      "id": "c16",
+      "claim": "City of London Police seized Club Penguin Rewritten and arrested three people, April 2022",
+      "status": "verified",
+      "value": "3 arrested 12 Apr 2022; site seized/offline 13 Apr 2022, by the City of London Police's PIPCU",
+      "notes": "PIPCU statement (via TechCrunch and PC Gamer): three arrested 12 Apr 'on suspicion of distributing materials infringing copyright', released under investigation, after 'a complaint under copyright law'. Police did not name Disney; the Disney request is only the CPR admin's claim.",
+      "urls_checked": [
+        "https://techcrunch.com/2022/04/13/club-penguin-rewritten-shut-down-disney/amp",
+        "https://www.pcgamer.com/au/uk-cops-seize-unofficial-club-penguin-site-and-arrest-three-people/",
+        "https://en.wikipedia.org/wiki/Club_Penguin"
+      ]
+    }
+  ]
+}
