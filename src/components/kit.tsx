@@ -27,15 +27,13 @@ export const usePop = (at: number) => {
 
 /** Ink ground with faint ledger grid, slow drift, and vignette */
 export const Ground: React.FC<{ children?: React.ReactNode; tint?: string }> = ({ children, tint = C.ink }) => {
-  const frame = useCurrentFrame();
-  const drift = (frame * 0.15) % 60;
+  // Static grid: a drifting 1 px grid shimmers (reads as flicker) once encoded.
   return (
     <AbsoluteFill style={{ backgroundColor: tint, overflow: "hidden" }}>
       <AbsoluteFill
         style={{
           backgroundImage: `linear-gradient(${C.slate}55 1px, transparent 1px), linear-gradient(90deg, ${C.slate}55 1px, transparent 1px)`,
           backgroundSize: "60px 60px",
-          backgroundPosition: `${drift}px ${drift}px`,
         }}
       />
       <AbsoluteFill

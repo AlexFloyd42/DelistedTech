@@ -1,19 +1,23 @@
 #!/usr/bin/env node
-// Lengthens the silence at every scene break in a voiceover so no two talking
-// points run together, then writes the new audio and the scene cue times.
+// Lengthens the silence at paragraph breaks in a voiceover, keeps the natural
+// pauses between shots inside a paragraph, then writes the new audio and the
+// scene cue times.
 //
 // Usage:
-//   node scripts/pad-gaps.mjs <in.mp3> <breaks.json> <out.mp3> <cues.json> [minGapSeconds=2] [cutAt=0.5]
+//   node scripts/pad-gaps.mjs <in.mp3> <breaks.json> <out.mp3> <cues.json> [paragraphGapSeconds=1] [cutAt=0.5]
 //
-// breaks.json: the scene breaks in script order, each tied to the pause in
-// <in.mp3> where the break falls (from ffmpeg silencedetect):
-//   { "first": "s01", "breaks": [ { "id": "s02", "pauseStart": 9.62, "pauseEnd": 9.98 }, ... ] }
+// breaks.json: every scene break in script order, each tied to the pause in
+// <in.mp3> where the break falls (from ffmpeg silencedetect). Mark the breaks
+// that start a new script paragraph with "paragraph": true:
+//   { "first": "s01", "breaks": [ { "id": "s02", "pauseStart": 3.65, "pauseEnd": 4.07 },
+//                                 { "id": "s05", "pauseStart": 9.58, "pauseEnd": 10.17, "paragraph": true }, ... ] }
 //
-// Every break's silence becomes at least minGapSeconds long. The scene's cue
-// (the visual cut) is placed at cutAt × the padded gap, so the old shot settles
-// and the new shot is on screen before its narration starts.
+// Paragraph breaks become at least paragraphGapSeconds of silence. Other breaks
+// keep the take's own pause (a "minGap" on a break overrides this for that break).
+// The scene's cue (the visual cut) is placed at cutAt × the gap, so the old shot
+// settles and the new shot is on screen before its narration starts.
 //
-// cues.json written: { "total": seconds, "minGap": 2, "scenes": { "s01": 0, "s02": 10.7, ... },
+// cues.json written: { "total": seconds, "minGap": 1, "scenes": { "s01": 0, "s02": 10.7, ... },
 //                      "speech": { "s01": 0, "s02": 11.7, ... }, "shifts": [ { "from": 9.8, "add": 1.64 }, ... ] }
 // "speech" is when narration starts in each scene; animate key elements in by then.
 // "shifts" maps any timestamp from the original take (for example a word timing):
@@ -24,10 +28,10 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const [inMp3, breaksPath, outMp3, cuesPath, minGapArg, cutAtArg] = process.argv.slice(2);
 if (!inMp3 || !breaksPath || !outMp3 || !cuesPath) {
-  console.error("Usage: node scripts/pad-gaps.mjs <in.mp3> <breaks.json> <out.mp3> <cues.json> [minGap=2] [cutAt=0.5]");
+  console.error("Usage: node scripts/pad-gaps.mjs <in.mp3> <breaks.json> <out.mp3> <cues.json> [paragraphGap=1] [cutAt=0.5]");
   process.exit(1);
 }
-const minGap = Number(minGapArg ?? 2);
+const minGap = Number(minGapArg ?? 1);
 const cutAt = Number(cutAtArg ?? 0.5);
 
 const { first, breaks } = JSON.parse(readFileSync(breaksPath, "utf8"));
@@ -57,7 +61,8 @@ let shift = 0; // seconds added so far
 
 breaks.forEach((b, i) => {
   const gap = b.pauseEnd - b.pauseStart;
-  const extra = Math.max(0, minGap - gap);
+  const want = b.minGap ?? (b.paragraph ? minGap : 0);
+  const extra = Math.max(0, want - gap);
   const mid = (b.pauseStart + b.pauseEnd) / 2;
 
   filters.push(`[0:a]atrim=start=${cursor}:end=${mid},asetpts=PTS-STARTPTS[a${i}]`);
@@ -92,4 +97,4 @@ const total = Number(
   execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", outMp3]).toString().trim(),
 );
 writeFileSync(cuesPath, JSON.stringify({ total: +total.toFixed(2), minGap, scenes, speech, shifts }, null, 2) + "\n");
-console.log(`Padded ${breaks.length} breaks, added ${shift.toFixed(2)} s. ${duration.toFixed(2)} s -> ${total.toFixed(2)} s. Cues: ${cuesPath}`);
+console.log(`Padded ${breaks.filter((b) => b.paragraph || b.minGap).length} of ${breaks.length} breaks, added ${shift.toFixed(2)} s. ${duration.toFixed(2)} s -> ${total.toFixed(2)} s. Cues: ${cuesPath}`);

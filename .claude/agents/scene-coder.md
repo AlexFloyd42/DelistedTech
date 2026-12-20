@@ -8,7 +8,7 @@ tools: Read, Write, Edit, Bash, Glob, Grep
 You assemble the video in Remotion. Input: `videos/<slug>/scenes.json`, `cues.json`, `images.json`, and the build rules in `docs/style.md`.
 
 - Create `src/videos/<slug>/` with one composition that places each non-bespoke scene's template at its cue. Register it in `src/Root.tsx`.
-- Each scene runs from `cues.scenes[id]` to the next scene's cue, so it holds through the 2 s silence. Time its key element to land by `cues.speech[id]`; nothing new enters in the last second before the cut.
+- Each scene runs from `cues.scenes[id]` to the next scene's cue, so it holds through the gap. Time its key element to land by `cues.speech[id]`; nothing new enters in the last second before the cut.
 - One scene = one shot. Never stretch one template instance across several scene ids.
 - Change templates only if a prop is missing, and keep the change backwards-compatible.
 - Skip scenes with `"bespoke": true`; leave a labelled placeholder.

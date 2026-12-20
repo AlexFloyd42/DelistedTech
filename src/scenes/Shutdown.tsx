@@ -8,7 +8,7 @@ export const Shutdown: React.FC<{ y2016: number; y2022: number; off: number }> =
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const glow = interpolate(frame / fps, [off, off + 1.0], [0.5, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const flick = frame / fps > off && frame / fps < off + 0.6 && frame % 4 < 2 ? 0.25 : 0;
+  const flick = 0; // no strobe (flicker rule)
   return (
     <Timeline
       eyebrow="The end of the line"

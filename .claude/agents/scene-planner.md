@@ -12,7 +12,7 @@ Write `videos/<slug>/scenes.json`: an array of
 One entry per `[[scene: ...]]` marker, same order, same ids as the markers (`s01`, `s02`, ...). Never merge scenes.
 
 Apply the build rules from `docs/style.md`:
-- `place:` tag → `MotionMap`; `date:` tag → `CalendarDate`; `person:` tag → `Avatar2D`. If a scene has more than one tag, the template follows the main subject and the other tags become labels in `props`.
+- `place:` tag → `MotionMap` (places only); `org:` tag → `Institution` (`bank` for banks, exchanges, Wall Street; `office` for companies); `date:` tag → `CalendarDate`; `person:` tag → `Avatar2D`. If a scene has more than one tag, the template follows the main subject and the other tags become labels in `props`.
 - Sequences of events → one `TimelineBeat` per scene, with `props.index` and `props.of` for the progress rail.
 - Every scene must carry visible motion for its whole length (push, parallax or staggered entries); note it in `props.motion`.
 
