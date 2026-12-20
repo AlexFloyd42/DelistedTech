@@ -3,7 +3,13 @@ import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoCo
 import { Ground, usePop, useProgress, Wipe } from "../components/kit";
 import { C, F } from "../theme";
 
-export const Ending: React.FC<{ delisted: number; drawer: number; dur: number }> = ({ delisted, drawer, dur }) => {
+export const Ending: React.FC<{
+  delisted: number;
+  drawer: number;
+  dur: number;
+  line1?: string;
+  line2?: string;
+}> = ({ delisted, drawer, dur, line1 = "From the pocket of every executive…", line2 = "…to the back of the drawer." }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = usePop(delisted);
@@ -16,12 +22,12 @@ export const Ending: React.FC<{ delisted: number; drawer: number; dur: number }>
         <div style={{ opacity: 1 - lineOut, position: "absolute", top: 380 }}>
           <Wipe at={0.2} dur={0.8}>
             <div style={{ fontFamily: F.head, fontWeight: 700, fontSize: 64, color: C.paper, textAlign: "center" }}>
-              From the pocket of every executive…
+              {line1}
             </div>
           </Wipe>
           <Wipe at={drawer} dur={0.6}>
             <div style={{ fontFamily: F.head, fontWeight: 700, fontSize: 64, color: C.amber, textAlign: "center", marginTop: 20 }}>
-              …to the back of the drawer.
+              {line2}
             </div>
           </Wipe>
         </div>

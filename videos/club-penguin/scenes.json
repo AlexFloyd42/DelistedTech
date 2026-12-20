@@ -1,0 +1,119 @@
+[
+  {
+    "id": "s1",
+    "label": "cold open",
+    "template": "ColdOpenIsland",
+    "props": {
+      "dur": 6.5,
+      "accounts": 0.3,
+      "island": 2.4,
+      "lightsOut": 4.2,
+      "counterText": "200,000,000+ accounts"
+    },
+    "images": [],
+    "bespoke": true,
+    "note": "ColdOpen is hard-wired to BlackBerry (presidents/wallStreet/crackberry beats, photo slot). Needs an original flat vector scene drawn in code: snowy island on dark sea, igloo-ish domes and a few generic penguin silhouettes built from ellipses/circles (no Club Penguin character art, no Disney marks). Account counter ticks to 200M+ on 'accounts', island glows warm, then window lights and glow snap off on 'the lights went out'. Use theme C (ink/slate/paper/amber)."
+  },
+  {
+    "id": "s2",
+    "label": "origins",
+    "template": "Timeline",
+    "props": {
+      "eyebrow": "Kelowna, Canada · 2005",
+      "milestones": [
+        { "at": 0.4, "date": "24 Oct 2005", "title": "Club Penguin launches", "sub": "A browser world for kids", "color": "amber" },
+        { "at": 3.6, "date": "Kelowna, BC", "title": "Three founders", "sub": "Lance Priebe · Lane Merrifield · Dave Krysko", "color": "amber" }
+      ]
+    },
+    "images": [],
+    "bespoke": false,
+    "note": "Colours are theme C keys. Times are approximate (scene ~8 s); re-time to the VO."
+  },
+  {
+    "id": "s3",
+    "label": "growth curve",
+    "template": "GrowthChart",
+    "props": {
+      "eyebrow": "Accounts created",
+      "points": [
+        { "year": 2007, "value": 12, "label": "12m accounts", "at": 0.8 },
+        { "year": 2013, "value": 200, "label": "200m+ accounts", "at": 5.2 }
+      ],
+      "unit": "m",
+      "yMax": 220,
+      "callout": { "text": "700,000+ paying members", "anchorYear": 2007, "at": 2.6 },
+      "source": "Disney (2007); Club Penguin / Wikipedia (2013)"
+    },
+    "images": [],
+    "bespoke": true,
+    "note": "ShareChart and ValueCounter have their BlackBerry data and labels hard-coded. Build a data-driven line chart (ideally generalise ShareChart into one taking points/yMax/eyebrow). Only two real data points exist: draw two markers joined by a dashed line, not a smooth curve that implies yearly data. Label as 'accounts', never 'players'. The 700k paying members callout is a separate verdigris chip on the 2007 point."
+  },
+  {
+    "id": "s4",
+    "label": "the Disney deal",
+    "template": "DealSplit",
+    "props": {
+      "headline": "Up to $700m",
+      "headlineAt": 0.3,
+      "paid": { "label": "$350m cash up front", "at": 2.6 },
+      "earnout": { "label": "Up to $350m more if profit targets hit", "at": 4.8 },
+      "missed": { "label": "Targets missed · never paid", "at": 8.4 },
+      "source": "TechCrunch / WSJ (2007); Game Developer (2009)"
+    },
+    "images": [],
+    "bespoke": true,
+    "note": "ValueCounter is a single hard-coded RIM counter. Need a split bar: $700m bar divides into a verdigris $350m 'paid' half and an outlined $350m 'earn-out' half, which gets a brick strike-through and 'never paid' stamp on 'It missed both'. No Disney logo; plain text 'Disney' only."
+  },
+  {
+    "id": "s5",
+    "label": "shutdown timeline",
+    "template": "Timeline",
+    "props": {
+      "eyebrow": "The end of the island",
+      "milestones": [
+        { "at": 0.3, "date": "2015", "title": "Around 30 staff laid off", "sub": "Reported job cuts", "color": "brick" },
+        { "at": 3.6, "date": "30 Jan 2017", "title": "Disney announces the end", "sub": "The original game will close", "color": "brick" },
+        { "at": 6.6, "date": "End of Mar 2017", "title": "The original closes", "sub": "Servers go dark", "color": "brick" },
+        { "at": 10.0, "date": "Dec 2018", "title": "Club Penguin Island shuts", "sub": "The mobile-only successor", "color": "brick" }
+      ]
+    },
+    "images": [],
+    "bespoke": false,
+    "note": "Use Timeline directly, not Shutdown (Shutdown is BlackBerry-specific with a KeyboardPhone child). Optional child: a small flat-drawn igloo icon whose window light flickers off at the 'End of Mar 2017' milestone, same trick as Shutdown's glow. Say '2015' with 'reportedly' in VO; keep 'around 30'."
+  },
+  {
+    "id": "s6",
+    "label": "screenshot of the fan copy",
+    "template": "SeizedBrowser",
+    "props": {
+      "url": "fan-run-server.example",
+      "pageTitle": "Fan-run server",
+      "bannerAt": 3.2,
+      "bannerTitle": "THIS SITE HAS BEEN SEIZED",
+      "bannerSub": "April 2022 · City of London Police",
+      "chips": [
+        { "text": "3 arrested on suspicion of copyright offences", "at": 5.6 },
+        { "text": "Released under investigation, not charged", "at": 7.2 }
+      ],
+      "source": "City of London Police (PIPCU) via TechCrunch, PC Gamer"
+    },
+    "images": [],
+    "bespoke": true,
+    "note": "No browser-window template exists (devices.tsx has phones only). Draw an original, generic browser frame (tab bar, placeholder URL, grey wireframe blocks for a game page with a simple penguin-silhouette placeholder). On bannerAt a full-width brick seizure banner slams down. Do not recreate the real police banner, its crest or logos, and no Club Penguin/Disney art or logo; any name appears only as plain text. Second chip is optional on screen but keeps the 'not charged' point accurate."
+  },
+  {
+    "id": "s7",
+    "label": "closing line",
+    "template": "Ending",
+    "props": {
+      "dur": 4.5,
+      "drawer": 1.6,
+      "delisted": 3.0,
+      "line1": "The penguins never left.",
+      "line2": "The servers did."
+    },
+    "images": [],
+    "bespoke": false,
+    "note": "Ending fits, but its two text lines are hard-coded for BlackBerry: add line1/line2 props (small change, not a new scene)."
+  }
+]

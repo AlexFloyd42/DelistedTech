@@ -8,9 +8,10 @@ export type Milestone = { at: number; date: string; title: string; sub: string; 
 const SPACING = 760;
 
 /** Horizontal timeline; the camera glides to each milestone as it is spoken. */
-export const Timeline: React.FC<{ milestones: Milestone[]; eyebrow: string; children?: React.ReactNode }> = ({
+export const Timeline: React.FC<{ milestones: Milestone[]; eyebrow: string; dateSize?: number; children?: React.ReactNode }> = ({
   milestones,
   eyebrow,
+  dateSize = 96,
   children,
 }) => {
   const frame = useCurrentFrame();
@@ -39,7 +40,7 @@ export const Timeline: React.FC<{ milestones: Milestone[]; eyebrow: string; chil
       <div style={{ position: "absolute", left: 560 - camX, top: 560 }}>
         <div style={{ position: "absolute", left: -300, top: -3, height: 6, width: lineLen * lineP, background: C.slate }} />
         {milestones.map((m, i) => (
-          <Node key={i} m={m} x={i * SPACING} />
+          <Node key={i} m={m} x={i * SPACING} dateSize={dateSize} />
         ))}
       </div>
       {children}
@@ -47,7 +48,7 @@ export const Timeline: React.FC<{ milestones: Milestone[]; eyebrow: string; chil
   );
 };
 
-const Node: React.FC<{ m: Milestone; x: number }> = ({ m, x }) => {
+const Node: React.FC<{ m: Milestone; x: number; dateSize: number }> = ({ m, x, dateSize }) => {
   const p = usePop(m.at);
   const col = m.color ?? C.amber;
   return (
@@ -66,7 +67,7 @@ const Node: React.FC<{ m: Milestone; x: number }> = ({ m, x }) => {
         }}
       />
       <div style={{ position: "absolute", left: -2, top: -260, opacity: p, transform: `translateY(${(1 - p) * 30}px)` }}>
-        <div style={{ fontFamily: F.mono, fontWeight: 500, fontSize: 96, color: col, whiteSpace: "nowrap" }}>{m.date}</div>
+        <div style={{ fontFamily: F.mono, fontWeight: 500, fontSize: dateSize, color: col, whiteSpace: "nowrap" }}>{m.date}</div>
       </div>
       <div style={{ position: "absolute", left: -2, top: 60, width: 640, opacity: p, transform: `translateY(${(1 - p) * -20}px)` }}>
         <div style={{ fontFamily: F.head, fontWeight: 800, fontSize: 52, color: C.paper, lineHeight: 1.1 }}>{m.title}</div>

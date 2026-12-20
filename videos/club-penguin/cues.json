@@ -1,0 +1,22 @@
+{
+  "total": 70.24,
+  "fps": 30,
+  "end_hold": 2.5,
+  "scenes": {
+    "s1": 0.0,
+    "s2": 8.0,
+    "s3": 17.3,
+    "s4": 28.0,
+    "s5": 42.0,
+    "s6": 57.6,
+    "s7": 67.2
+  },
+  "beats": {
+    "s1": {"accounts_200m": 0.0, "snowy_island": 3.0, "lights_out": 5.6},
+    "s3": {"accounts_12m": 17.3, "paying_700k": 20.5, "accounts_200m": 23.4},
+    "s4": {"up_to_700m": 28.0, "cash_350m": 31.4, "earnout_350m": 34.5, "missed_both": 38.4, "never_paid": 39.9},
+    "s5": {"layoffs_2015": 42.0, "announce_jan_2017": 45.7, "closed_mar_2017": 49.4, "island_dec_2018": 52.6},
+    "s6": {"fans_alive": 57.6, "seized_apr_2022": 59.5}
+  },
+  "notes": "Cues from ffmpeg silencedetect (-35 dB, 0.25 s) matched to sentence ends. Voice: Christian, eleven_v4, 458 credits."
+}
