@@ -1,0 +1,37 @@
+# Delisted video pipeline
+
+Remotion project for Delisted, a YouTube channel of 10-15 minute animated tech rise-and-fall stories. UK English in all written files.
+
+## How to make a video
+
+Run the main session on **Opus 5.5, effort medium** (`/model opus`, `/effort medium`). It only orchestrates: it calls one subagent per stage and reads the files they write, never the raw research or web pages.
+
+| # | Stage | Subagent | Model | Effort | Writes |
+|---|---|---|---|---|---|
+| 1 | Idea pick | `idea-picker` | Haiku 5.5 | low | `videos/<slug>/brief.md` |
+| 2 | Research | `researcher` | Sonnet 5.5 | medium | `research.md`, `claims.json` |
+| 3 | Fact-check | `fact-checker` | Opus 5.5 | high | `facts.json` |
+| 4 | Script | `scriptwriter` | Opus 5.5 | high | `script.md` |
+| — | **Human: approve script** | | | | |
+| 5 | Scene plan | `scene-planner` | Opus 5.5 | medium | `scenes.json` |
+| 6 | Voiceover + cues | `voiceover` | Haiku 5.5 | low | `public/vo/<slug>.mp3`, `cues.json` |
+| 7 | Images | `image-sourcer` | Sonnet 5.5 | low | `public/img/<slug>/`, `images.json` |
+| 8a | Template scenes | `scene-coder` | Sonnet 5.5 | high | `src/videos/<slug>/` |
+| 8b | Bespoke scenes | main session | Opus 5.5 | high (`/effort high`) | `src/videos/<slug>/` |
+| 9 | Render + QA | `render-qa` | Sonnet 5.5 | low | `out/<slug>.mp4` |
+| — | **Human: watch and approve** | | | | |
+| 10 | Description | `describer` | Haiku 5.5 | low | `description.md` |
+
+Stages 6 and 7 can run in parallel. Agent definitions are in `.claude/agents/`.
+
+## Rules that keep cost down
+
+- **Files are the hand-off.** Each stage reads the previous stage's files and replies in a few lines. Do not paste file contents back into the main session.
+- **One video per session.** Start a fresh session for each video and for each bespoke scene batch; long sessions re-read their whole history every turn.
+- **Escalate, don't start high.** If a Sonnet stage fails twice on the same thing, re-run that stage on Opus (`model: opus` in the call). Use Fable 5.2 only for a scene Opus at high effort cannot get right.
+- **Read narrowly.** For templates, read the props type, not the whole file. For renders, look at stills, not the video.
+- **Keep the session start stable.** Don't edit this file or the agent files mid-video; changing them breaks the prompt cache for every later turn.
+
+## Render in the cloud container
+
+Remotion cannot download its own Chrome there. Add `--browser-executable=/usr/bin/google-chrome` to `remotion render` and `remotion still`.
