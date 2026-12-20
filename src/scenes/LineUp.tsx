@@ -54,9 +54,10 @@ const Column: React.FC<{ x: number; label: string; year: string; opacity?: numbe
   </div>
 );
 
-export const LineUp: React.FC<Props> = (c) => {
+export const LineUp: React.FC<Props & { zoom?: number; origin?: string }> = (c) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
+  const z = interpolate(frame, [0, durationInFrames], [1, c.zoom ?? 1.04]);
   const t = frame / fps;
   const k = (a: number, b: number, from: number, to: number) =>
     interpolate(t, [a, b], [from, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) });
@@ -75,6 +76,7 @@ export const LineUp: React.FC<Props> = (c) => {
       <div style={{ position: "absolute", left: 120, top: 80 }}>
         <Eyebrow>The line-up · 2007–2008</Eyebrow>
       </div>
+      <div style={{ position: "absolute", inset: 0, transform: `scale(${z})`, transformOrigin: c.origin ?? "50% 50%" }}>
       <Column x={bbX} label="BlackBerry" year="keyboard · secure email" opacity={bbDim}>
         <KeyboardPhone width={360} glow={0.4} />
       </Column>
@@ -129,6 +131,7 @@ export const LineUp: React.FC<Props> = (c) => {
           <TouchPhone width={300} glow={1} />
         </div>
       </Column>
+      </div>
     </Ground>
   );
 };

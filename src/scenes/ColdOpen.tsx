@@ -4,7 +4,7 @@ import { Eyebrow, Ground, usePop, useProgress, Wipe } from "../components/kit";
 import { PhotoCard } from "../components/PhotoCard";
 import { C, F } from "../theme";
 
-type Props = { dur: number; presidents: number; wallStreet: number; crackberry: number; photo?: string; credit?: string };
+type Props = { showChips?: boolean; dur: number; presidents: number; wallStreet: number; crackberry: number; photo?: string; credit?: string };
 
 const Chip: React.FC<{ at: number; label: string; sub: string }> = ({ at, label, sub }) => {
   const p = usePop(at);
@@ -16,7 +16,7 @@ const Chip: React.FC<{ at: number; label: string; sub: string }> = ({ at, label,
   );
 };
 
-export const ColdOpen: React.FC<Props> = ({ dur, presidents, wallStreet, crackberry, photo, credit }) => {
+export const ColdOpen: React.FC<Props> = ({ showChips = true, dur, presidents, wallStreet, crackberry, photo, credit }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const push = interpolate(frame, [0, dur * fps], [1, 1.08]);
@@ -33,8 +33,14 @@ export const ColdOpen: React.FC<Props> = ({ dur, presidents, wallStreet, crackbe
             <Eyebrow color={C.amber}>2008 · The business world</Eyebrow>
           </Wipe>
           <div style={{ height: 50 }} />
-          <Chip at={presidents} label="Presidents" sub="carried one" />
-          <Chip at={wallStreet} label="Wall Street" sub="couldn't put it down" />
+          {showChips ? (
+            <>
+              <Chip at={presidents} label="Presidents" sub="carried one" />
+              <Chip at={wallStreet} label="Wall Street" sub="couldn't put it down" />
+            </>
+          ) : (
+            <Chip at={0.5} label="People called it…" sub="a nickname that stuck" />
+          )}
         </div>
       </AbsoluteFill>
       <div

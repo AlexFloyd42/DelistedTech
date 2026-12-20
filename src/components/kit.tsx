@@ -106,7 +106,7 @@ export const Wipe: React.FC<{ at: number; dur?: number; children: React.ReactNod
 
 /** Source line bottom-left */
 export const Source: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div style={{ position: "absolute", left: 80, bottom: 46, fontFamily: F.mono, fontSize: 20, color: C.fog }}>
+  <div style={{ position: "absolute", left: 80, bottom: 24, fontFamily: F.mono, fontSize: 20, color: C.fog }}>
     {children}
   </div>
 );
