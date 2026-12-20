@@ -8,7 +8,7 @@ export const Ending: React.FC<{ delisted: number; drawer: number; dur: number }>
   const { fps } = useVideoConfig();
   const p = usePop(delisted);
   const lineOut = useProgress(delisted - 0.3, 0.4);
-  const shake = frame / fps > delisted && frame / fps < delisted + 0.25 ? Math.sin(frame * 3) * 6 : 0;
+  const shake = 0; // no shake: reads as flicker
   const out = interpolate(frame, [(dur - 0.6) * fps, dur * fps], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <Ground>

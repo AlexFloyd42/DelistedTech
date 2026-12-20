@@ -14,7 +14,7 @@ Run the main session on **Opus 5.5, effort medium** (`/model opus`, `/effort med
 | 4 | Script | `scriptwriter` | Opus 5.5 | high | `script.md` |
 | — | **Human: approve script** | | | | |
 | 5 | Scene plan | `scene-planner` | Opus 5.5 | medium | `scenes.json` |
-| 6 | Voiceover, 2 s gaps, cues | `voiceover` | Haiku 5.5 | low | `public/vo/<slug>.mp3`, `cues.json` |
+| 6 | Voiceover, paragraph gaps, cues, music | `voiceover` | Haiku 5.5 | low | `public/vo/<slug>.mp3`, `cues.json`, `public/music/<slug>.mp3` |
 | 7 | Images | `image-sourcer` | Sonnet 5.5 | low | `public/img/<slug>/`, `images.json` |
 | 8a | Template scenes | `scene-coder` | Sonnet 5.5 | high | `src/videos/<slug>/` |
 | 8b | Bespoke scenes | main session | Opus 5.5 | high (`/effort high`) | `src/videos/<slug>/` |
@@ -29,10 +29,13 @@ Stages 6 and 7 can run in parallel. Agent definitions are in `.claude/agents/`.
 Full detail in `docs/style.md`; every stage agent reads it.
 
 1. One talking point per shot. Split timelines into one shot per event (`TimelineBeat`).
-2. Places get a motion map (`MotionMap`).
-3. Dates get a calendar visual (`CalendarDate`).
-4. People get a 2D avatar (`Avatar2D`).
-5. At least 2 seconds of silence between talking points: the voiceover stage runs `scripts/pad-gaps.mjs`, and render-qa checks it.
+2. Places, and only places, get a motion map (`MotionMap`).
+3. Institutions and companies get a building (`Institution`: bank or office).
+4. Dates get a calendar visual (`CalendarDate`).
+5. People get a 2D avatar (`Avatar2D`).
+6. About 1 second of silence between paragraphs; shots inside a paragraph keep their natural pauses (`scripts/pad-gaps.mjs`, paragraph breaks only).
+7. No flicker: no strobes, shake or drifting 1 px lines.
+8. An ambient instrumental music bed under every video, about 18-20 dB below the voice.
 
 ## Rules that keep cost down
 

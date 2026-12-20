@@ -76,7 +76,7 @@ export const MotionMap: React.FC<MotionMapProps> = ({
   return (
     <Ground>
       <svg width={width} height={height} style={{ position: "absolute", inset: 0, opacity: intro }}>
-        <path d={path(GRATICULE) ?? ""} fill="none" stroke={C.slate} strokeWidth={1} opacity={0.6} />
+        <path d={path(GRATICULE) ?? ""} fill="none" stroke={C.slate} strokeWidth={1.5} opacity={0.5} />
         {COUNTRIES.features.map((f, i) => {
           const hit = country && f.properties.name === country;
           return (
@@ -85,7 +85,7 @@ export const MotionMap: React.FC<MotionMapProps> = ({
               d={path(f) ?? ""}
               fill={hit ? "#3a3326" : "#232a33"}
               stroke={hit ? C.amber : "#3b4450"}
-              strokeWidth={hit ? 2 : 1}
+              strokeWidth={hit ? 2.5 : 1.5}
             />
           );
         })}
