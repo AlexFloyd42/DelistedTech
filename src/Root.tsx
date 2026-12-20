@@ -17,7 +17,7 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1920}
         height={1080}
-        defaultProps={{ voiceover: "", photo: "", photoCredit: "" }}
+        defaultProps={{ voiceover: "vo/blackberry-60.mp3", photo: "", photoCredit: "" }}
       />
     </>
   );

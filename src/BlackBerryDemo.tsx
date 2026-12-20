@@ -57,8 +57,8 @@ export const BlackBerryDemo: React.FC<DemoProps> = ({ voiceover, photo, photoCre
         />
       ))}
       {scene(c.s5, c.s6, (_d, r) => <ShareChart shareFall={r(c.shareFall)} nothing={r(c.nothing)} />)}
-      {scene(c.s6, c.s7, (_d, r) => <Shutdown y2016={r(c.y2016)} y2022={r(c.y2022)} />)}
-      {scene(c.s7, c.total, (dur, r) => <Ending dur={dur} delisted={r(c.delisted)} />, true)}
+      {scene(c.s6, c.s7, (_d, r) => <Shutdown y2016={r(c.y2016)} y2022={r(c.y2022)} off={r(c.switchedOff)} />)}
+      {scene(c.s7, c.total, (dur, r) => <Ending dur={dur} delisted={r(c.delisted)} drawer={r(c.drawer)} />, true)}
       {voiceover ? <Audio src={staticFile(voiceover)} /> : null}
     </AbsoluteFill>
   );

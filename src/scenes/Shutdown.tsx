@@ -4,11 +4,11 @@ import { Timeline } from "./Timeline";
 import { KeyboardPhone } from "../components/devices";
 import { C } from "../theme";
 
-export const Shutdown: React.FC<{ y2016: number; y2022: number }> = ({ y2016, y2022 }) => {
+export const Shutdown: React.FC<{ y2016: number; y2022: number; off: number }> = ({ y2016, y2022, off }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const glow = interpolate(frame / fps, [y2022 + 0.4, y2022 + 1.6], [0.5, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const flick = frame / fps > y2022 + 0.4 && frame / fps < y2022 + 1.0 && frame % 4 < 2 ? 0.25 : 0;
+  const glow = interpolate(frame / fps, [off, off + 1.0], [0.5, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const flick = frame / fps > off && frame / fps < off + 0.6 && frame % 4 < 2 ? 0.25 : 0;
   return (
     <Timeline
       eyebrow="The end of the line"
@@ -18,7 +18,7 @@ export const Shutdown: React.FC<{ y2016: number; y2022: number }> = ({ y2016, y2
       ]}
     >
       <div style={{ position: "absolute", right: 110, top: 260, opacity: 0.95 }}>
-        <KeyboardPhone width={300} glow={glow + flick} screenText={frame / fps > y2022 + 1.2 ? "NO SERVICE" : undefined} />
+        <KeyboardPhone width={300} glow={glow + flick} screenText={frame / fps > off + 0.9 ? "NO SERVICE" : undefined} />
       </div>
     </Timeline>
   );
