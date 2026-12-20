@@ -12,7 +12,7 @@ import { Ending } from "../../scenes/Ending";
 import { CalendarDate } from "../../templates/CalendarDate";
 import { MotionMap } from "../../templates/MotionMap";
 import { Avatar2D } from "../../templates/Avatar2D";
-import { TimelineBeat } from "../../templates/TimelineBeat";
+import { TimelineRail } from "../../templates/TimelineBeat";
 import { Institution } from "../../templates/Institution";
 import { C } from "../../theme";
 
@@ -76,9 +76,21 @@ export const BlackBerryDemo: React.FC<DemoProps> = ({ voiceover, music }) => {
     const dur = end - start + (last ? 0 : 0.25);
     return (
       <Sequence key={id} name={id} from={Math.round(start * fps)} durationInFrames={Math.round(dur * fps)}>
-        <SceneFade dur={dur} inS={i === 0 ? 0.01 : 0.25} outS={last ? 0.01 : 0.25}>
+        {/* the outgoing shot stays opaque; the incoming one fades in on top, so shared elements never dip */}
+        <SceneFade dur={dur} inS={i === 0 ? 0.01 : 0.25} outS={0.01}>
           {render((abs) => abs - start, dur)}
         </SceneFade>
+      </Sequence>
+    );
+  };
+
+  const rail = (ids: Id[], labels: string[], stepsAbs: number[], accent: string) => {
+    const first = cues.scenes[ids[0]];
+    const lastIdx = IDS.indexOf(ids[ids.length - 1]);
+    const end = lastIdx < IDS.length - 1 ? cues.scenes[IDS[lastIdx + 1]] : TOTAL;
+    return (
+      <Sequence name={`rail ${ids[0]}-${ids[ids.length - 1]}`} from={Math.round(first * fps)} durationInFrames={Math.round((end - first) * fps)}>
+        <TimelineRail labels={labels} steps={stepsAbs.map((x) => x - first)} accent={accent} fade={0.25} />
       </Sequence>
     );
   };
@@ -109,27 +121,19 @@ export const BlackBerryDemo: React.FC<DemoProps> = ({ voiceover, music }) => {
       ))}
       {/* s05 "It started in Waterloo, Canada, in 1984," (a place: map) */}
       {shot("s05", (r) => (
-        <TimelineBeat index={1} of={3} labels={ORIGIN_RAIL}>
           <MotionMap lon={-80.52} lat={43.465} label="Waterloo, Ontario" sub="Canada · 1984" country="Canada" toScale={7000} fromCenter={[-60, 45]} zoomStart={0.1} zoomDur={Math.max(1.6, r(W.waterloo) + 0.4)} eyebrow="Where it began" />
-        </TimelineBeat>
       ))}
       {/* s06 "as a small firm called Research In Motion." (a company: office building) */}
       {shot("s06", (r) => (
-        <TimelineBeat index={1} of={3} labels={ORIGIN_RAIL}>
           <Institution kind="office" name="Research In Motion" sub="A small engineering firm" sign="RIM" floors={4} at={r(W.rim)} eyebrow="Waterloo · 1984" />
-        </TimelineBeat>
       ))}
       {/* s07 "In 1999 its email pager put the office in your pocket." */}
       {shot("s07", (r) => (
-        <TimelineBeat index={2} of={3} labels={ORIGIN_RAIL}>
           <CalendarDate year={1999} at={r(cues.speech.s07) + 0.3} caption="The BlackBerry email pager" sub="The office, in your pocket" side={<KeyboardPhone width={200} glow={0.5} />} />
-        </TimelineBeat>
       ))}
       {/* s08 "By June 2008, the company was worth more than eighty billion dollars." */}
       {shot("s08", (r) => (
-        <TimelineBeat index={3} of={3} labels={ORIGIN_RAIL}>
           <ValueCounter value={r(W.eightyBillion) - 1.2} />
-        </TimelineBeat>
       ))}
       {/* s09 "But a year earlier, Apple had unveiled the iPhone." */}
       {shot("s09", (r) => (
@@ -162,18 +166,17 @@ export const BlackBerryDemo: React.FC<DemoProps> = ({ voiceover, music }) => {
       {shot("s14", (r) => <ShareChart shareFall={r(W.fall)} nothing={r(W.nothing)} />)}
       {/* s15 "In 2016 it stopped designing its own phones." */}
       {shot("s15", (r) => (
-        <TimelineBeat index={1} of={2} labels={END_RAIL} accent={C.brick}>
           <CalendarDate year={2016} month={9} day={28} at={r(cues.speech.s15) + 0.4} accent={C.brick} eyebrow="The end of the line" caption="Stops designing its own phones" sub="Announced 28 September 2016" />
-        </TimelineBeat>
       ))}
       {/* s16 "And in January 2022, the old ones were switched off for good." */}
       {shot("s16", (r) => (
-        <TimelineBeat index={2} of={2} labels={END_RAIL} accent={C.brick}>
           <CalendarDate year={2022} month={1} day={4} at={r(W.jan2022)} accent={C.brick} eyebrow="The end of the line" caption="The old phones switched off" sub="Legacy services shut down" side={<DarkPhone off={r(W.switchedOff)} />} />
-        </TimelineBeat>
       ))}
       {/* s17 "From the pocket of every executive, to the back of the drawer." */}
       {shot("s17", (r, dur) => <Ending dur={dur} drawer={r(W.drawer)} delisted={r(W.lastWord) + 0.35} />)}
+      {/* Progress rails: one persistent rail per run of timeline shots, above the shots, so it never crossfades with itself */}
+      {rail(["s05", "s06", "s07", "s08"], ORIGIN_RAIL, [cues.scenes.s05, cues.scenes.s07, cues.scenes.s08], C.amber)}
+      {rail(["s15", "s16"], END_RAIL, [cues.scenes.s15, cues.scenes.s16], C.brick)}
       {voiceover ? <Audio src={staticFile(voiceover)} /> : null}
       {music ? <Audio src={staticFile(music)} volume={(f) => musicVolume(f / fps)} /> : null}
     </AbsoluteFill>
