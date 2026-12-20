@@ -10,7 +10,7 @@ Every video follows these rules. They come from Alex (20 December 2026, updated 
 3. **Dates get a calendar.** Whenever the narration gives a date or year as a key fact, that shot uses `CalendarDate`: a calendar page or year flip landing on the date.
 4. **People get a 2D avatar.** Whenever the narration names a person, that shot uses `Avatar2D`: a flat illustrated avatar with name and role. Avatars are drawn in the house style, not AI faces of real people. A credited Commons photo may appear as a secondary element only.
 5. **About 1 second of silence between paragraphs; natural pauses inside a paragraph.** `scripts/pad-gaps.mjs` pads only breaks marked `"paragraph": true` to 1.0 s or more. Shots that split one paragraph keep the take's own pause. The visual cut sits halfway through the gap.
-6. **No flicker.** No strobing or frame-alternating effects (no `frame % n` toggles), no screen shake, no 1 px lines that drift by sub-pixels (keep background grids static), and map strokes at least 1.5 px. Fades and eased moves only.
+6. **No flicker.** No strobing or frame-alternating effects (no `frame % n` toggles), no screen shake, no 1 px lines that drift by sub-pixels (keep background grids static), and map strokes at least 1.5 px. Fades and eased moves only. Anything that stays on screen across cuts (the `TimelineRail` progress bar) is rendered once in its own Sequence above the shots, never inside each shot. At a cut the outgoing shot stays opaque and the incoming shot fades in on top, so shared elements never dip.
 7. **Ambient music under every video.** One instrumental bed per video that suits its mood (see Music below), mixed about 18-20 dB under the narration (Remotion volume about 0.13), faded in over 1.5 s and out over the last 1.6 s, lifted slightly on the end card.
 
 When one line names a place, a date and a person, split it into separate scenes, or pick the one the line is about and show the others as labels.
@@ -29,7 +29,7 @@ When one line names a place, a date and a person, split it into separate scenes,
 | An institution or company | `Institution` | `bank` for banks, exchanges, Wall Street; `office` for companies |
 | A date or year | `CalendarDate` | Calendar page, month grid or year flip; date in IBM Plex Mono |
 | A person | `Avatar2D` | Flat avatar, name in Archivo, role in Inter |
-| A sequence of events | `TimelineBeat` × n | One event per shot; a small progress rail shows where we are |
+| A sequence of events | one shot per event + `TimelineRail` | One event per shot; one persistent `TimelineRail` spans the run of shots |
 | A number | `KineticNumber` | Counts up to the spoken value |
 | A trend or share | `BarLineChart` | Axes, then data, then label |
 | A product | `PhotoCard` or `LineUp` | Credited Commons image |
