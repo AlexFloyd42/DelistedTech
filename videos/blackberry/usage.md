@@ -9,3 +9,4 @@
 | Doc + media list | main session (Opus 5.5) | (not metered per stage) | ~12 | ~10 m | Claude Doc review copy, MEDIA-NEEDED.md, reused 4 demo files |
 
 Subagent total so far: 533,708 tokens (stages 2-4). Main-session orchestration not split out by the harness.
+| 5 Scene plan | Opus 5.5 / medium | 118,795 | 10 | 3 m 39 s | 94 scenes, 7 acts, 16 bespoke (BarLineChart, KineticNumber, QuoteCard, KineticText, PushDiagram, film card) |

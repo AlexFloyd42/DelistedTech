@@ -1,0 +1,1966 @@
+[
+  {
+    "id": "s01",
+    "act": "hook",
+    "label": "worth 83 billion",
+    "template": "CalendarDate",
+    "props": {
+      "year": 2008,
+      "month": 6,
+      "caption": "Worth about $83 billion",
+      "eyebrow": "Research In Motion",
+      "accent": "#3C9A8F",
+      "motion": "month page flips to June 2008, then a slow 5% push; caption counts in"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s02",
+    "act": "hook",
+    "label": "the president's phone",
+    "template": "PhotoShot",
+    "props": {
+      "src": "media/blackberry/i01.jpg",
+      "caption": "He wouldn't give it up",
+      "credit": "Photo: Yahoo",
+      "layout": "card",
+      "cardAspect": 1.454,
+      "cardWidth": 1150,
+      "motion": "framed print (photo is only 785 px wide), Ken Burns push 1.04 to 1.12 toward the phone; caption slides up"
+    },
+    "images": [
+      "i01 Obama with his BlackBerry"
+    ],
+    "bespoke": false
+  },
+  {
+    "id": "s03",
+    "act": "hook",
+    "label": "no keyboard",
+    "template": "CalendarDate",
+    "props": {
+      "year": 2007,
+      "month": 1,
+      "day": 9,
+      "caption": "A phone with no keyboard",
+      "accent": "#C2523C",
+      "motion": "day circles in brick, slow push; caption staggers in"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s04",
+    "act": "hook",
+    "label": "network down",
+    "template": "CalendarDate",
+    "props": {
+      "year": 2011,
+      "month": 10,
+      "caption": "The network went down",
+      "accent": "#C2523C",
+      "motion": "year rolls 2007 to 2011, month lands, slow push"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s05",
+    "act": "hook",
+    "label": "no more phones",
+    "template": "CalendarDate",
+    "props": {
+      "year": 2016,
+      "month": 9,
+      "day": 28,
+      "caption": "No more BlackBerry phones",
+      "accent": "#C2523C",
+      "motion": "year rolls to 2016, day circles in brick, slow push"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s06",
+    "act": "hook",
+    "label": "the question",
+    "template": "KineticText",
+    "props": {
+      "lines": [
+        "How do you lose",
+        "the market you built?"
+      ],
+      "accent": "#E8A33D",
+      "motion": "words stagger in over a slow 5% push; ends on a hold"
+    },
+    "images": [],
+    "bespoke": true,
+    "note": "no template fits: an untagged statement beat with no place, company, date, person, number or photo; needs a reusable kinetic text card (KineticText: words stagger in over a slow push)"
+  },
+  {
+    "id": "s07",
+    "act": "origins",
+    "label": "Waterloo",
+    "template": "MotionMap",
+    "props": {
+      "lon": -80.52,
+      "lat": 43.46,
+      "label": "Waterloo, Ontario",
+      "fromScale": 320,
+      "toScale": 9000,
+      "sub": "West of Toronto",
+      "country": "Canada",
+      "motion": "zoom world to Canada to Waterloo, amber pin drops, label slides in"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s08",
+    "act": "origins",
+    "label": "the student",
+    "template": "PhotoShot",
+    "props": {
+      "src": "media/blackberry/i02.jpg",
+      "caption": "Mike Lazaridis",
+      "credit": "Photo: Wikimedia Commons",
+      "layout": "card",
+      "eyebrow": "University of Waterloo dropout, 1984",
+      "cardAspect": 0.667,
+      "cardWidth": 640,
+      "motion": "framed print slides in, Ken Burns push inside the frame"
+    },
+    "images": [
+      "i02 Mike Lazaridis portrait"
+    ],
+    "bespoke": false
+  },
+  {
+    "id": "s09",
+    "act": "origins",
+    "label": "founding",
+    "template": "Institution",
+    "props": {
+      "kind": "office",
+      "name": "Research In Motion",
+      "sub": "RIM, founded March 1984",
+      "eyebrow": "March 1984",
+      "sign": "RIM",
+      "floors": 4,
+      "accent": "#E8A33D",
+      "motion": "office tower builds up, windows light one by one, slow push"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s10",
+    "act": "origins",
+    "label": "first contract",
+    "template": "Institution",
+    "props": {
+      "kind": "office",
+      "name": "General Motors",
+      "sub": "RIM's first contract",
+      "floors": 8,
+      "accent": "#E8A33D",
+      "motion": "tower builds, windows light, slow push; sub fades in"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s11",
+    "act": "origins",
+    "label": "Balsillie buys in",
+    "template": "Avatar2D",
+    "props": {
+      "people": [
+        {
+          "name": "Jim Balsillie",
+          "role": "Businessman",
+          "skin": "#e8c0a0",
+          "hair": "receding",
+          "hairColour": "#3a2f28",
+          "suit": "#1f2630",
+          "tie": "#E8A33D"
+        }
+      ],
+      "eyebrow": "1992",
+      "caption": "C$125,000 for about a third",
+      "motion": "avatar pops in, 5% push; caption counts in"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s12",
+    "act": "origins",
+    "label": "two CEOs",
+    "template": "PhotoShot",
+    "props": {
+      "src": "media/blackberry/i03.jpg",
+      "caption": "One engineer, one dealmaker",
+      "credit": "Photo: The Globe and Mail",
+      "layout": "card",
+      "eyebrow": "Two co-CEOs for twenty years",
+      "cardAspect": 1.491,
+      "cardWidth": 1100,
+      "motion": "framed black-and-white print slides in, slow push inside the frame"
+    },
+    "images": [
+      "i03 Lazaridis and Balsillie with an early RIM device"
+    ],
+    "bespoke": false
+  },
+  {
+    "id": "s13",
+    "act": "origins",
+    "label": "Mobitex",
+    "template": "MotionMap",
+    "props": {
+      "lon": 15.0,
+      "lat": 62.0,
+      "label": "Sweden",
+      "fromScale": 320,
+      "toScale": 1800,
+      "sub": "Mobitex, live from 1986",
+      "country": "Sweden",
+      "motion": "pan and zoom from Canada across the Atlantic to Sweden, pin drops"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s14",
+    "act": "origins",
+    "label": "always-on",
+    "template": "PushDiagram",
+    "props": {
+      "from": "Network",
+      "to": "Device",
+      "caption": "Push it to them",
+      "accent": "#3C9A8F",
+      "motion": "envelope travels from mast to device on an eased path; slow push"
+    },
+    "images": [],
+    "bespoke": true,
+    "note": "no template fits: needs a reusable push-mail diagram (PushDiagram: server or mast, envelope, handset); also used by the old way and the server"
+  },
+  {
+    "id": "s15",
+    "act": "origins",
+    "label": "venture money",
+    "template": "CalendarDate",
+    "props": {
+      "year": 1995,
+      "caption": "C$5 million raised",
+      "sub": "Led by Working Ventures Canadian Fund",
+      "accent": "#3C9A8F",
+      "motion": "year flips to 1995, slow push; caption and sub stagger in"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s16",
+    "act": "origins",
+    "label": "going public",
+    "template": "Institution",
+    "props": {
+      "kind": "bank",
+      "name": "Toronto Stock Exchange",
+      "sub": "More than C$105 million raised",
+      "eyebrow": "Late 1990s",
+      "ticker": [
+        "RIM  C$105M+",
+        "IPO"
+      ],
+      "accent": "#3C9A8F",
+      "motion": "columns build, ticker scrolls, slow push"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s17",
+    "act": "origins",
+    "label": "handover to rise",
+    "template": "KineticText",
+    "props": {
+      "lines": [
+        "Now it needed",
+        "the product"
+      ],
+      "accent": "#E8A33D",
+      "motion": "words stagger in over a slow push"
+    },
+    "images": [],
+    "bespoke": true,
+    "note": "no template fits: an untagged statement beat with no place, company, date, person, number or photo; needs a reusable kinetic text card (KineticText: words stagger in over a slow push)"
+  },
+  {
+    "id": "s18",
+    "act": "rise",
+    "label": "the 850",
+    "template": "PhotoShot",
+    "props": {
+      "src": "media/blackberry/i04.jpg",
+      "caption": "BlackBerry 850",
+      "credit": "Photo: Wikimedia Commons",
+      "layout": "card",
+      "eyebrow": "January 1999 · runs on one AA",
+      "cardAspect": 1.499,
+      "cardWidth": 1100,
+      "motion": "framed print slides in, Ken Burns push"
+    },
+    "images": [
+      "i04 BlackBerry 850 pager"
+    ],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s19",
+    "act": "rise",
+    "label": "mail follows you",
+    "template": "KineticText",
+    "props": {
+      "lines": [
+        "On the train.",
+        "In the airport.",
+        "At dinner."
+      ],
+      "accent": "#E8A33D",
+      "motion": "three lines stagger in one per sentence, slow push"
+    },
+    "images": [],
+    "bespoke": true,
+    "note": "no template fits: a list of everyday settings with no place or date; needs KineticText (or a small illustrated vignette)"
+  },
+  {
+    "id": "s20",
+    "act": "rise",
+    "label": "Nasdaq",
+    "template": "Institution",
+    "props": {
+      "kind": "bank",
+      "name": "Nasdaq",
+      "sub": "RIM lists in New York",
+      "eyebrow": "1999",
+      "ticker": [
+        "RIMM",
+        "NASDAQ"
+      ],
+      "accent": "#3C9A8F",
+      "motion": "columns build, ticker scrolls, slow push"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s21",
+    "act": "rise",
+    "label": "the old way",
+    "template": "PushDiagram",
+    "props": {
+      "mode": "pull",
+      "caption": "Sync, or keep asking",
+      "accent": "#7C8590",
+      "motion": "device repeatedly polls a desktop, grey dashed arrows ease in and out; slow push"
+    },
+    "images": [],
+    "bespoke": true,
+    "para": true,
+    "note": "no template fits: needs PushDiagram in 'pull' mode (desktop sync and polling)"
+  },
+  {
+    "id": "s22",
+    "act": "rise",
+    "label": "the server",
+    "template": "PushDiagram",
+    "props": {
+      "mode": "push",
+      "from": "Company server",
+      "to": "Handset",
+      "caption": "It just arrived",
+      "accent": "#E8A33D",
+      "motion": "server watches a mailbox, envelope travels to handset; slow push"
+    },
+    "images": [],
+    "bespoke": true,
+    "note": "no template fits: needs PushDiagram in 'push' mode"
+  },
+  {
+    "id": "s23",
+    "act": "rise",
+    "label": "the 957",
+    "template": "TimelineBeat",
+    "props": {
+      "index": 1,
+      "of": 6,
+      "labels": [
+        "2000",
+        "2002",
+        "2005",
+        "Mar 2006",
+        "Sep 2006",
+        "2007"
+      ],
+      "accent": "#E8A33D",
+      "inner": {
+        "template": "PhotoShot",
+        "props": {
+          "src": "media/blackberry/i05.jpg",
+          "caption": "BlackBerry 957",
+          "credit": "Photo: Wikimedia Commons",
+          "layout": "card",
+          "eyebrow": "2000 · a bigger screen",
+          "cardAspect": 0.78,
+          "cardWidth": 640
+        }
+      },
+      "motion": "framed print slides in, Ken Burns push; rail (rendered once above the run) steps to 2000"
+    },
+    "images": [
+      "i05 BlackBerry 957"
+    ],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s24",
+    "act": "rise",
+    "label": "the 5810",
+    "template": "TimelineBeat",
+    "props": {
+      "index": 2,
+      "of": 6,
+      "labels": [
+        "2000",
+        "2002",
+        "2005",
+        "Mar 2006",
+        "Sep 2006",
+        "2007"
+      ],
+      "accent": "#E8A33D",
+      "inner": {
+        "template": "PhotoShot",
+        "props": {
+          "src": "media/blackberry/i06.jpg",
+          "caption": "BlackBerry 5810",
+          "credit": "Photo: Clipground",
+          "layout": "card",
+          "eyebrow": "2002 · the first that made calls",
+          "cardAspect": 0.761,
+          "cardWidth": 640
+        }
+      },
+      "motion": "framed print slides in, Ken Burns push; rail steps to 2002"
+    },
+    "images": [
+      "i06 BlackBerry 5810"
+    ],
+    "bespoke": false
+  },
+  {
+    "id": "s25",
+    "act": "rise",
+    "label": "BBM",
+    "template": "TimelineBeat",
+    "props": {
+      "index": 3,
+      "of": 6,
+      "labels": [
+        "2000",
+        "2002",
+        "2005",
+        "Mar 2006",
+        "Sep 2006",
+        "2007"
+      ],
+      "accent": "#E8A33D",
+      "inner": {
+        "template": "CalendarDate",
+        "props": {
+          "year": 2005,
+          "month": 8,
+          "caption": "BlackBerry Messenger",
+          "sub": "43 million users by 2011",
+          "accent": "#E8A33D"
+        }
+      },
+      "motion": "month page lands on August 2005, slow push; rail steps to 2005"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s26",
+    "act": "rise",
+    "label": "NTP",
+    "template": "TimelineBeat",
+    "props": {
+      "index": 4,
+      "of": 6,
+      "labels": [
+        "2000",
+        "2002",
+        "2005",
+        "Mar 2006",
+        "Sep 2006",
+        "2007"
+      ],
+      "accent": "#E8A33D",
+      "inner": {
+        "template": "Institution",
+        "props": {
+          "kind": "office",
+          "name": "NTP",
+          "sub": "$612.5 million settlement",
+          "eyebrow": "March 2006",
+          "floors": 3,
+          "accent": "#C2523C"
+        }
+      },
+      "motion": "tower builds, windows light, slow push; rail steps to Mar 2006"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s27",
+    "act": "rise",
+    "label": "the Pearl",
+    "template": "TimelineBeat",
+    "props": {
+      "index": 5,
+      "of": 6,
+      "labels": [
+        "2000",
+        "2002",
+        "2005",
+        "Mar 2006",
+        "Sep 2006",
+        "2007"
+      ],
+      "accent": "#E8A33D",
+      "inner": {
+        "template": "PhotoShot",
+        "props": {
+          "src": "media/blackberry/i07.jpg",
+          "caption": "BlackBerry Pearl",
+          "credit": "Photo: Wikimedia Commons",
+          "layout": "card",
+          "eyebrow": "September 2006 · for everyone",
+          "cardAspect": 1.224,
+          "cardWidth": 1100
+        }
+      },
+      "motion": "framed print slides in, Ken Burns push; rail steps to Sep 2006"
+    },
+    "images": [
+      "i07 BlackBerry Pearl"
+    ],
+    "bespoke": false
+  },
+  {
+    "id": "s28",
+    "act": "rise",
+    "label": "stock options",
+    "template": "TimelineBeat",
+    "props": {
+      "index": 6,
+      "of": 6,
+      "labels": [
+        "2000",
+        "2002",
+        "2005",
+        "Mar 2006",
+        "Sep 2006",
+        "2007"
+      ],
+      "accent": "#E8A33D",
+      "inner": {
+        "template": "CalendarDate",
+        "props": {
+          "year": 2007,
+          "month": 3,
+          "caption": "$250m+ in option errors",
+          "sub": "Balsillie gives up chairman's title",
+          "accent": "#C2523C"
+        }
+      },
+      "motion": "month page lands on March 2007, slow push; rail completes"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s29",
+    "act": "rise",
+    "label": "the regulator",
+    "template": "Institution",
+    "props": {
+      "kind": "office",
+      "name": "Ontario Securities Commission",
+      "sub": "“A fundamental failure of governance”",
+      "eyebrow": "February 2009",
+      "floors": 6,
+      "accent": "#C2523C",
+      "motion": "tower builds, windows light, slow push; quote fades in"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s30",
+    "act": "rise",
+    "label": "consumer brand",
+    "template": "CalendarDate",
+    "props": {
+      "year": 2008,
+      "caption": "A consumer brand",
+      "eyebrow": "From email pager",
+      "accent": "#E8A33D",
+      "motion": "year flips to 2008, slow push; caption staggers in"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "c01",
+    "act": "rise",
+    "label": "BlackBerry advert",
+    "template": "MediaClip",
+    "props": {
+      "src": "media/blackberry/c01.mp4",
+      "caption": "BlackBerry TV advert, 2008",
+      "credit": "Source: BlackBerry TV advert (Bold), 2008",
+      "eyebrow": "2008",
+      "layout": "framed",
+      "volume": 1,
+      "motion": "framed card eases in, 3% push over the clip; narration pauses, music ducks"
+    },
+    "images": [],
+    "bespoke": false,
+    "seconds": 6.31
+  },
+  {
+    "id": "s31",
+    "act": "peak",
+    "label": "Canada's biggest",
+    "template": "Institution",
+    "props": {
+      "kind": "bank",
+      "name": "Royal Bank of Canada",
+      "sub": "RIM passes it: $67bn+",
+      "eyebrow": "October 2007",
+      "ticker": [
+        "RIM $67B+ ▲",
+        "RY"
+      ],
+      "accent": "#3C9A8F",
+      "motion": "columns build, ticker scrolls with RIM rising, slow push"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s32",
+    "act": "peak",
+    "label": "record share price",
+    "template": "CalendarDate",
+    "props": {
+      "year": 2008,
+      "month": 6,
+      "day": 19,
+      "caption": "$147.55 a share",
+      "sub": "Worth about $83 billion",
+      "accent": "#3C9A8F",
+      "motion": "day circles 19 June 2008, slow push; price counts in"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s33",
+    "act": "peak",
+    "label": "41 million",
+    "template": "CalendarDate",
+    "props": {
+      "year": 2010,
+      "month": 2,
+      "caption": "41 million subscribers",
+      "accent": "#3C9A8F",
+      "motion": "year rolls to 2010, month lands, slow push"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s34",
+    "act": "peak",
+    "label": "a third of America",
+    "template": "MotionMap",
+    "props": {
+      "lon": -98.0,
+      "lat": 39.0,
+      "label": "United States",
+      "fromScale": 320,
+      "toScale": 900,
+      "sub": "22 million users, over a third",
+      "country": "United States of America",
+      "motion": "zoom world to the US, country fills amber, pin drops"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s35",
+    "act": "peak",
+    "label": "the famous user",
+    "template": "PhotoShot",
+    "props": {
+      "src": "media/blackberry/i01.jpg",
+      "caption": "Its most famous user",
+      "credit": "Photo: Yahoo",
+      "layout": "card",
+      "eyebrow": "January 2009",
+      "cardAspect": 1.454,
+      "cardWidth": 1050,
+      "motion": "framed print, smaller and tilted the other way from the hook, Ken Burns push"
+    },
+    "images": [
+      "i01 Obama with his BlackBerry (reused)"
+    ],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s36",
+    "act": "peak",
+    "label": "Obama quote",
+    "template": "Avatar2D",
+    "props": {
+      "people": [
+        {
+          "name": "Barack Obama",
+          "role": "President-elect",
+          "skin": "#8d5a3b",
+          "hair": "short",
+          "hairColour": "#2b2b2b",
+          "suit": "#2A313B",
+          "tie": "#3b5b8c",
+          "says": "“They're going to pry it out of my hands.”",
+          "saysAt": 0.8
+        }
+      ],
+      "eyebrow": "CNBC and the New York Times, January 2009",
+      "motion": "avatar pops in, speech bubble appears, 5% push"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s37",
+    "act": "peak",
+    "label": "the compromise",
+    "template": "CalendarDate",
+    "props": {
+      "year": 2009,
+      "month": 1,
+      "day": 22,
+      "caption": "He keeps his BlackBerry",
+      "sub": "Limited use, extra security",
+      "accent": "#3C9A8F",
+      "motion": "day circles 22 January 2009, slow push"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s38",
+    "act": "peak",
+    "label": "the endorsement",
+    "template": "KineticNumber",
+    "props": {
+      "range": [
+        25,
+        50
+      ],
+      "prefix": "$",
+      "suffix": " million",
+      "label": "A presidential endorsement",
+      "accent": "#3C9A8F",
+      "motion": "number counts up to the range, slow push"
+    },
+    "images": [],
+    "bespoke": true,
+    "note": "template missing: KineticNumber"
+  },
+  {
+    "id": "s39",
+    "act": "peak",
+    "label": "handover to turn",
+    "template": "Institution",
+    "props": {
+      "kind": "office",
+      "name": "Research In Motion",
+      "eyebrow": "On top of the world",
+      "sign": "BlackBerry",
+      "floors": 12,
+      "accent": "#E8A33D",
+      "motion": "tall tower, every window lit, slow push up the facade"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s40",
+    "act": "turn",
+    "label": "Macworld date",
+    "template": "CalendarDate",
+    "props": {
+      "year": 2007,
+      "month": 1,
+      "day": 9,
+      "caption": "Rewind",
+      "eyebrow": "Two years earlier",
+      "accent": "#C2523C",
+      "motion": "year rolls back from 2009 to 2007, day circles 9 January in brick"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s41",
+    "act": "turn",
+    "label": "San Francisco",
+    "template": "MotionMap",
+    "props": {
+      "lon": -122.42,
+      "lat": 37.77,
+      "label": "San Francisco",
+      "fromScale": 320,
+      "toScale": 9000,
+      "sub": "Macworld 2007",
+      "country": "United States of America",
+      "motion": "zoom world to California to San Francisco, pin drops"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s42",
+    "act": "turn",
+    "label": "Steve Jobs",
+    "template": "Avatar2D",
+    "props": {
+      "people": [
+        {
+          "name": "Steve Jobs",
+          "role": "CEO, Apple",
+          "skin": "#e6c3a5",
+          "hair": "receding",
+          "hairColour": "#5a5a5a",
+          "suit": "#101010",
+          "glasses": true,
+          "beard": true
+        }
+      ],
+      "caption": "“Three new devices”",
+      "eyebrow": "Macworld, 9 January 2007",
+      "motion": "avatar pops in, 5% push; caption fades in"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "c02",
+    "act": "turn",
+    "label": "iPhone reveal",
+    "template": "MediaClip",
+    "props": {
+      "src": "media/blackberry/c02.mp4",
+      "caption": "Steve Jobs unveils the iPhone",
+      "credit": "Source: Apple, Macworld 2007 keynote",
+      "eyebrow": "9 January 2007",
+      "layout": "framed",
+      "volume": 1,
+      "motion": "framed card eases in, 3% push over the clip; narration pauses, music ducks"
+    },
+    "images": [],
+    "bespoke": false,
+    "seconds": 14.7
+  },
+  {
+    "id": "s43",
+    "act": "turn",
+    "label": "Ballmer setup",
+    "template": "Avatar2D",
+    "props": {
+      "people": [
+        {
+          "name": "Steve Ballmer",
+          "role": "CEO, Microsoft",
+          "skin": "#e8c0a0",
+          "hair": "bald",
+          "suit": "#2A313B",
+          "tie": "#3b5b8c"
+        }
+      ],
+      "eyebrow": "CNBC, January 2007",
+      "motion": "avatar pops in, 5% push"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "c03",
+    "act": "turn",
+    "label": "Ballmer laughs",
+    "template": "MediaClip",
+    "props": {
+      "src": "media/blackberry/c03.mp4",
+      "caption": "Steve Ballmer on the iPhone",
+      "credit": "Source: CNBC, January 2007",
+      "eyebrow": "January 2007",
+      "layout": "framed",
+      "volume": 1,
+      "motion": "framed card eases in, 3% push over the clip; narration pauses, music ducks"
+    },
+    "images": [],
+    "bespoke": false,
+    "seconds": 11.29
+  },
+  {
+    "id": "s44",
+    "act": "turn",
+    "label": "no keyboard, no business",
+    "template": "PhotoShot",
+    "props": {
+      "src": "media/blackberry/i14.jpg",
+      "caption": "No keyboard. No business.",
+      "credit": "Photo: Wikimedia Commons",
+      "layout": "card",
+      "eyebrow": "How BlackBerry saw the world",
+      "cardAspect": 1.333,
+      "cardWidth": 1100,
+      "motion": "framed print slides in, Ken Burns push onto the keyboard"
+    },
+    "images": [
+      "i14 BlackBerry Bold 9000 in hand (reused)"
+    ],
+    "bespoke": false
+  },
+  {
+    "id": "s45",
+    "act": "turn",
+    "label": "how did they do that",
+    "template": "Avatar2D",
+    "props": {
+      "people": [
+        {
+          "name": "Mike Lazaridis",
+          "role": "Co-founder, RIM",
+          "skin": "#e0b89a",
+          "hair": "swept",
+          "hairColour": "#c9c9c9",
+          "suit": "#2A313B",
+          "tie": "#7C8590"
+        }
+      ],
+      "eyebrow": "According to Losing the Signal",
+      "caption": "How did they do that?",
+      "attribution": "reported thought, not an on-camera quote",
+      "motion": "avatar pops in, 5% push; caption (no speech bubble) fades in"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s46",
+    "act": "turn",
+    "label": "collapse the network",
+    "template": "Institution",
+    "props": {
+      "kind": "office",
+      "name": "Cingular",
+      "sub": "“It's going to collapse the network”",
+      "eyebrow": "Losing the Signal",
+      "floors": 8,
+      "accent": "#C2523C",
+      "motion": "tower builds, windows flicker on then dim to brick (eased, no strobe), slow push"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s47",
+    "act": "turn",
+    "label": "we'll be fine",
+    "template": "Avatar2D",
+    "props": {
+      "people": [
+        {
+          "name": "Jim Balsillie",
+          "role": "Co-CEO, RIM",
+          "skin": "#e8c0a0",
+          "hair": "receding",
+          "hairColour": "#3a2f28",
+          "suit": "#1f2630",
+          "tie": "#E8A33D"
+        }
+      ],
+      "eyebrow": "According to Losing the Signal",
+      "caption": "“It's OK. We'll be fine.”",
+      "motion": "avatar pops in, 5% push; caption fades in"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s48",
+    "act": "turn",
+    "label": "no threat",
+    "template": "QuoteCard",
+    "props": {
+      "quote": [
+        "“It wasn't secure.”",
+        "“Rapid battery drain and a lousy keyboard.”"
+      ],
+      "attribution": "A top RIM lieutenant, Losing the Signal",
+      "accent": "#C2523C",
+      "motion": "two quote lines stagger in, slow push"
+    },
+    "images": [],
+    "bespoke": true,
+    "note": "template missing: QuoteCard (unnamed speaker, so no Avatar2D)"
+  },
+  {
+    "id": "s49",
+    "act": "turn",
+    "label": "a Mac, not a Nokia",
+    "template": "Avatar2D",
+    "props": {
+      "people": [
+        {
+          "name": "Mike Lazaridis",
+          "role": "Co-founder, RIM",
+          "skin": "#e0b89a",
+          "hair": "swept",
+          "hairColour": "#c9c9c9",
+          "suit": "#2A313B",
+          "tie": "#7C8590"
+        }
+      ],
+      "eyebrow": "The Globe and Mail",
+      "caption": "“A Mac, not a Nokia”",
+      "motion": "avatar pops in, 5% push; caption fades in"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s50",
+    "act": "turn",
+    "label": "beat: a computer that makes calls",
+    "template": "KineticText",
+    "props": {
+      "lines": [
+        "Not a phone that did email.",
+        "A computer that made calls."
+      ],
+      "accent": "#C2523C",
+      "motion": "first line in, struck through in Fog, second line lands in amber; slow push"
+    },
+    "images": [],
+    "bespoke": true,
+    "note": "no template fits: an untagged statement beat with no place, company, date, person, number or photo; needs a reusable kinetic text card (KineticText: words stagger in over a slow push)"
+  },
+  {
+    "id": "s51",
+    "act": "turn",
+    "label": "iPhone killer",
+    "template": "Institution",
+    "props": {
+      "kind": "office",
+      "name": "Verizon",
+      "sub": "“An iPhone killer”",
+      "eyebrow": "June 2007",
+      "floors": 10,
+      "accent": "#C2523C",
+      "motion": "tower builds, windows light, slow push; quote fades in"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s52",
+    "act": "turn",
+    "label": "the Storm",
+    "template": "PhotoShot",
+    "props": {
+      "src": "media/blackberry/i08.jpg",
+      "caption": "BlackBerry Storm",
+      "credit": "Photo: Wikimedia Commons",
+      "layout": "card",
+      "eyebrow": "21 November 2008",
+      "cardAspect": 1.115,
+      "cardWidth": 640,
+      "motion": "framed print slides in, Ken Burns push onto the screen"
+    },
+    "images": [
+      "i08 BlackBerry Storm"
+    ],
+    "bespoke": false
+  },
+  {
+    "id": "s53",
+    "act": "turn",
+    "label": "overwhelming success",
+    "template": "Avatar2D",
+    "props": {
+      "people": [
+        {
+          "name": "Jim Balsillie",
+          "role": "Co-CEO, RIM",
+          "skin": "#e8c0a0",
+          "hair": "receding",
+          "hairColour": "#3a2f28",
+          "suit": "#1f2630",
+          "tie": "#E8A33D",
+          "says": "“An overwhelming success”",
+          "saysAt": 0.8
+        }
+      ],
+      "motion": "avatar pops in, speech bubble appears, 5% push"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s54",
+    "act": "turn",
+    "label": "the Edsel",
+    "template": "Avatar2D",
+    "props": {
+      "people": [
+        {
+          "name": "Stephen Fry",
+          "role": "Writer and broadcaster",
+          "skin": "#f0cdb0",
+          "hair": "short",
+          "hairColour": "#6b5a4a",
+          "suit": "#3a2f28",
+          "says": "“The Edsel of smartphones”",
+          "saysAt": 0.8
+        }
+      ],
+      "motion": "avatar pops in, speech bubble appears, 5% push"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s55",
+    "act": "turn",
+    "label": "replacing every Storm",
+    "template": "Institution",
+    "props": {
+      "kind": "office",
+      "name": "Verizon",
+      "sub": "Virtually every Storm replaced",
+      "eyebrow": "According to Losing the Signal",
+      "floors": 10,
+      "accent": "#C2523C",
+      "motion": "tower builds, windows go dark one by one (eased), slow push"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s56",
+    "act": "turn",
+    "label": "tried to do too much",
+    "template": "CalendarDate",
+    "props": {
+      "year": 2015,
+      "caption": "“With Storm we tried to do too much”",
+      "eyebrow": "Jim Balsillie",
+      "accent": "#C2523C",
+      "motion": "year rolls forward to 2015, slow push; quote fades in"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s57",
+    "act": "turn",
+    "label": "still climbing",
+    "template": "BarLineChart",
+    "props": {
+      "data": "facts.json chart_os_share",
+      "years": [
+        2007,
+        2009
+      ],
+      "series": [
+        "blackberry",
+        "ios",
+        "android"
+      ],
+      "highlight": "blackberry 19.9% (2009)",
+      "source": "Gartner (sales to end users); 2011: Canalys; 2015-16: Q4",
+      "accent": "#3C9A8F",
+      "motion": "axes draw, BlackBerry line climbs to 19.9% and holds; slow push"
+    },
+    "images": [],
+    "bespoke": true,
+    "para": true,
+    "note": "template missing: BarLineChart"
+  },
+  {
+    "id": "s58",
+    "act": "turn",
+    "label": "Android passes",
+    "template": "BarLineChart",
+    "props": {
+      "data": "facts.json chart_os_share",
+      "years": [
+        2007,
+        2010
+      ],
+      "series": [
+        "blackberry",
+        "ios",
+        "android"
+      ],
+      "highlight": "android 22.7% passes blackberry 16.0% (2010)",
+      "source": "Gartner (sales to end users); 2011: Canalys; 2015-16: Q4",
+      "accent": "#C2523C",
+      "motion": "continues the chart: Android line shoots past BlackBerry in 2010"
+    },
+    "images": [],
+    "bespoke": true,
+    "note": "template missing: BarLineChart"
+  },
+  {
+    "id": "s59",
+    "act": "turn",
+    "label": "the PlayBook",
+    "template": "PhotoShot",
+    "props": {
+      "src": "media/blackberry/i09.jpg",
+      "caption": "BlackBerry PlayBook",
+      "credit": "Photo: Wikimedia Commons",
+      "layout": "card",
+      "eyebrow": "April 2011 · no email app",
+      "cardAspect": 1.333,
+      "cardWidth": 1100,
+      "motion": "framed print slides in, Ken Burns push"
+    },
+    "images": [
+      "i09 BlackBerry PlayBook"
+    ],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s60",
+    "act": "turn",
+    "label": "scrambling",
+    "template": "Avatar2D",
+    "props": {
+      "people": [
+        {
+          "name": "Walt Mossberg",
+          "role": "The Wall Street Journal",
+          "skin": "#f0cdb0",
+          "hair": "receding",
+          "hairColour": "#9a9a9a",
+          "suit": "#2A313B",
+          "glasses": true,
+          "beard": true
+        }
+      ],
+      "caption": "“RIM is scrambling”",
+      "eyebrow": "Wall Street Journal review, 2011",
+      "motion": "avatar pops in, 5% push; caption fades in"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s61",
+    "act": "turn",
+    "label": "handover to fall",
+    "template": "CalendarDate",
+    "props": {
+      "year": 2011,
+      "month": 10,
+      "day": 10,
+      "caption": "The network breaks",
+      "accent": "#C2523C",
+      "motion": "day circles 10 October 2011 in brick, slow push"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s62",
+    "act": "fall",
+    "label": "the outage",
+    "template": "MotionMap",
+    "props": {
+      "lon": 30.0,
+      "lat": 25.0,
+      "label": "Europe, Middle East, Africa, India",
+      "fromScale": 320,
+      "toScale": 700,
+      "sub": "Email and BBM down",
+      "motion": "slow zoom onto the EMEA and India region, brick pin"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s63",
+    "act": "fall",
+    "label": "North America",
+    "template": "MotionMap",
+    "props": {
+      "lon": -98.0,
+      "lat": 45.0,
+      "label": "United States and Canada",
+      "fromScale": 700,
+      "toScale": 900,
+      "sub": "Three to four days",
+      "eyebrow": "12 October 2011",
+      "fromCenter": [
+        30,
+        25
+      ],
+      "motion": "pan west across the Atlantic to North America, brick pin"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s64",
+    "act": "fall",
+    "label": "setup for news",
+    "template": "Institution",
+    "props": {
+      "kind": "office",
+      "name": "Research In Motion",
+      "eyebrow": "The lead story",
+      "sign": "BlackBerry",
+      "floors": 12,
+      "accent": "#C2523C",
+      "motion": "tower windows go dark one by one (eased), slow push"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "c04",
+    "act": "fall",
+    "label": "outage on the news",
+    "template": "MediaClip",
+    "props": {
+      "src": "media/blackberry/c04.mp4",
+      "caption": "The outage on the news",
+      "credit": "Source: TV news report, October 2011",
+      "eyebrow": "October 2011",
+      "layout": "framed",
+      "volume": 1,
+      "motion": "framed card eases in, 3% push over the clip; narration pauses, music ducks"
+    },
+    "images": [],
+    "bespoke": false,
+    "seconds": 11.9
+  },
+  {
+    "id": "s65",
+    "act": "fall",
+    "label": "the founders step down",
+    "template": "Avatar2D",
+    "props": {
+      "people": [
+        {
+          "name": "Mike Lazaridis",
+          "role": "Co-founder, RIM",
+          "skin": "#e0b89a",
+          "hair": "swept",
+          "hairColour": "#c9c9c9",
+          "suit": "#2A313B",
+          "tie": "#7C8590"
+        },
+        {
+          "name": "Jim Balsillie",
+          "role": "Co-CEO, RIM",
+          "skin": "#e8c0a0",
+          "hair": "receding",
+          "hairColour": "#3a2f28",
+          "suit": "#1f2630",
+          "tie": "#E8A33D"
+        },
+        {
+          "name": "Thorsten Heins",
+          "role": "New CEO",
+          "skin": "#f0cdb0",
+          "hair": "short",
+          "hairColour": "#8a7a6a",
+          "suit": "#2A313B",
+          "tie": "#C2523C",
+          "glasses": true
+        }
+      ],
+      "eyebrow": "22 January 2012",
+      "caption": "“Pass the baton”",
+      "motion": "founders fade back while Heins steps forward, 5% push"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s66",
+    "act": "fall",
+    "label": "6 billion",
+    "template": "CalendarDate",
+    "props": {
+      "year": 2012,
+      "month": 5,
+      "caption": "Worth about $6 billion",
+      "sub": "A year earlier: $30 billion",
+      "accent": "#C2523C",
+      "motion": "month page lands on May 2012, slow push"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s67",
+    "act": "fall",
+    "label": "the world moves on",
+    "template": "BarLineChart",
+    "props": {
+      "data": "facts.json chart_os_share",
+      "years": [
+        2010,
+        2014
+      ],
+      "series": [
+        "blackberry",
+        "ios",
+        "android"
+      ],
+      "highlight": "2012: android 66.4%, blackberry 5.0% (2011 from Canalys, footnoted)",
+      "source": "Gartner (sales to end users); 2011: Canalys; 2015-16: Q4",
+      "accent": "#C2523C",
+      "motion": "chart extends to 2014, Android line climbs while BlackBerry sinks; slow push"
+    },
+    "images": [],
+    "bespoke": true,
+    "note": "template missing: BarLineChart"
+  },
+  {
+    "id": "s68",
+    "act": "fall",
+    "label": "BlackBerry 10",
+    "template": "CalendarDate",
+    "props": {
+      "year": 2013,
+      "month": 1,
+      "day": 30,
+      "caption": "BlackBerry 10",
+      "sub": "RIM renames itself BlackBerry",
+      "accent": "#C2523C",
+      "motion": "day circles 30 January 2013, slow push"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s69",
+    "act": "fall",
+    "label": "two phones",
+    "template": "PhotoShot",
+    "props": {
+      "src": "media/blackberry/i10.jpg",
+      "caption": "The Z10 and the Q10",
+      "credit": "Photo: IBTimes UK",
+      "layout": "card",
+      "eyebrow": "Thorsten Heins, 30 January 2013",
+      "cardAspect": 1.5,
+      "cardWidth": 1100,
+      "motion": "framed print slides in, Ken Burns push"
+    },
+    "images": [
+      "i10 BlackBerry Q10 and Z10"
+    ],
+    "bespoke": false
+  },
+  {
+    "id": "c05",
+    "act": "fall",
+    "label": "BB10 launch",
+    "template": "MediaClip",
+    "props": {
+      "src": "media/blackberry/c05.mp4",
+      "caption": "BlackBerry 10 and the Z10",
+      "credit": "Source: BlackBerry 10 launch, 30 January 2013",
+      "eyebrow": "30 January 2013",
+      "layout": "framed",
+      "volume": 1,
+      "motion": "framed card eases in, 3% push over the clip; narration pauses, music ducks"
+    },
+    "images": [],
+    "bespoke": false,
+    "seconds": 15.57
+  },
+  {
+    "id": "s70",
+    "act": "fall",
+    "label": "4,500 jobs",
+    "template": "TimelineBeat",
+    "props": {
+      "index": 1,
+      "of": 4,
+      "labels": [
+        "20 Sep",
+        "23 Sep",
+        "27 Sep",
+        "4 Nov"
+      ],
+      "accent": "#C2523C",
+      "inner": {
+        "template": "CalendarDate",
+        "props": {
+          "year": 2013,
+          "month": 9,
+          "day": 20,
+          "caption": "4,500 job cuts",
+          "sub": "About 40% of staff",
+          "accent": "#C2523C"
+        }
+      },
+      "motion": "day circles, slow push; rail (rendered once above the run) steps to 20 Sep"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s71",
+    "act": "fall",
+    "label": "the buyout",
+    "template": "TimelineBeat",
+    "props": {
+      "index": 2,
+      "of": 4,
+      "labels": [
+        "20 Sep",
+        "23 Sep",
+        "27 Sep",
+        "4 Nov"
+      ],
+      "accent": "#C2523C",
+      "inner": {
+        "template": "Institution",
+        "props": {
+          "kind": "office",
+          "name": "Fairfax Financial",
+          "sub": "Offers $9 a share",
+          "eyebrow": "23 September 2013",
+          "floors": 8,
+          "accent": "#C2523C"
+        }
+      },
+      "motion": "tower builds, windows light, slow push; rail steps to 23 Sep"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s72",
+    "act": "fall",
+    "label": "the Z10 charge",
+    "template": "TimelineBeat",
+    "props": {
+      "index": 3,
+      "of": 4,
+      "labels": [
+        "20 Sep",
+        "23 Sep",
+        "27 Sep",
+        "4 Nov"
+      ],
+      "accent": "#C2523C",
+      "inner": {
+        "template": "CalendarDate",
+        "props": {
+          "year": 2013,
+          "month": 9,
+          "day": 27,
+          "caption": "$965 million quarterly loss",
+          "sub": "~$934m charge, mostly unsold Z10s",
+          "accent": "#C2523C"
+        }
+      },
+      "motion": "day circles, slow push; rail steps to 27 Sep"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s73",
+    "act": "fall",
+    "label": "deal collapses",
+    "template": "TimelineBeat",
+    "props": {
+      "index": 4,
+      "of": 4,
+      "labels": [
+        "20 Sep",
+        "23 Sep",
+        "27 Sep",
+        "4 Nov"
+      ],
+      "accent": "#C2523C",
+      "inner": {
+        "template": "CalendarDate",
+        "props": {
+          "year": 2013,
+          "month": 11,
+          "day": 4,
+          "caption": "Deal off. Heins out.",
+          "accent": "#C2523C"
+        }
+      },
+      "motion": "month turns to November, day circles, slow push; rail completes"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s74",
+    "act": "fall",
+    "label": "John Chen",
+    "template": "PhotoShot",
+    "props": {
+      "src": "media/blackberry/i11.jpg",
+      "caption": "John Chen",
+      "credit": "Photo: iPhone in Canada",
+      "layout": "card",
+      "eyebrow": "Ran Sybase from 1998",
+      "cardAspect": 1.651,
+      "cardWidth": 1100,
+      "motion": "framed print slides in, Ken Burns push"
+    },
+    "images": [
+      "i11 John Chen portrait"
+    ],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s75",
+    "act": "fall",
+    "label": "the Priv",
+    "template": "PhotoShot",
+    "props": {
+      "src": "media/blackberry/i12.jpg",
+      "caption": "BlackBerry Priv",
+      "credit": "Photo: Wikimedia Commons",
+      "layout": "card",
+      "eyebrow": "November 2015 · runs Android",
+      "cardAspect": 1.495,
+      "cardWidth": 1100,
+      "motion": "framed print slides in, Ken Burns push"
+    },
+    "images": [
+      "i12 BlackBerry Priv"
+    ],
+    "bespoke": false
+  },
+  {
+    "id": "s76",
+    "act": "fall",
+    "label": "no more phones",
+    "template": "CalendarDate",
+    "props": {
+      "year": 2016,
+      "month": 9,
+      "day": 28,
+      "caption": "No more in-house phones",
+      "accent": "#C2523C",
+      "motion": "day circles 28 September 2016, slower push (fall pacing)"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s77",
+    "act": "fall",
+    "label": "zero per cent",
+    "template": "BarLineChart",
+    "props": {
+      "data": "facts.json chart_os_share",
+      "years": [
+        2007,
+        2016
+      ],
+      "series": [
+        "blackberry",
+        "ios",
+        "android"
+      ],
+      "highlight": "Q4 2016: blackberry 0.0% (about 208,000 phones)",
+      "source": "Gartner (sales to end users); 2011: Canalys; 2015-16: Q4",
+      "accent": "#C2523C",
+      "motion": "full chart 2007-2016, BlackBerry line lands on zero; slow push"
+    },
+    "images": [],
+    "bespoke": true,
+    "note": "template missing: BarLineChart"
+  },
+  {
+    "id": "s78",
+    "act": "fall",
+    "label": "TCL",
+    "template": "Institution",
+    "props": {
+      "kind": "office",
+      "name": "TCL Communication",
+      "sub": "Builds BlackBerry-branded phones",
+      "eyebrow": "15 December 2016",
+      "floors": 10,
+      "accent": "#C2523C",
+      "motion": "tower builds, windows light, slow push"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s79",
+    "act": "fall",
+    "label": "the lights go out",
+    "template": "CalendarDate",
+    "props": {
+      "year": 2022,
+      "month": 1,
+      "day": 4,
+      "caption": "The old services shut down",
+      "sub": "No calls, texts, or 911",
+      "accent": "#C2523C",
+      "motion": "year rolls to 2022, day circles, slow push"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s80",
+    "act": "fall",
+    "label": "handover to aftermath",
+    "template": "KineticText",
+    "props": {
+      "lines": [
+        "The phones were gone.",
+        "The company wasn't."
+      ],
+      "accent": "#C2523C",
+      "motion": "two lines stagger in, slow push"
+    },
+    "images": [],
+    "bespoke": true,
+    "note": "no template fits: an untagged statement beat with no place, company, date, person, number or photo; needs a reusable kinetic text card (KineticText: words stagger in over a slow push)"
+  },
+  {
+    "id": "s81",
+    "act": "aftermath",
+    "label": "a software company",
+    "template": "Institution",
+    "props": {
+      "kind": "office",
+      "name": "BlackBerry",
+      "sub": "A software company now",
+      "floors": 8,
+      "accent": "#C2523C",
+      "motion": "tower builds, a few windows light, slow push"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s82",
+    "act": "aftermath",
+    "label": "buying security",
+    "template": "CalendarDate",
+    "props": {
+      "year": 2018,
+      "month": 11,
+      "caption": "Cylance: $1.4 billion",
+      "sub": "Good Technology, $425m, 2015",
+      "accent": "#C2523C",
+      "motion": "year rolls 2015 to 2018, slow push"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s83",
+    "act": "aftermath",
+    "label": "selling Cylance",
+    "template": "Institution",
+    "props": {
+      "kind": "office",
+      "name": "Arctic Wolf",
+      "sub": "Buys Cylance assets: $160m plus shares",
+      "eyebrow": "December 2024",
+      "floors": 8,
+      "accent": "#C2523C",
+      "motion": "tower builds, windows light, slow push"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s84",
+    "act": "aftermath",
+    "label": "the patents",
+    "template": "CalendarDate",
+    "props": {
+      "year": 2022,
+      "caption": "$600m patent sale collapses",
+      "accent": "#C2523C",
+      "motion": "year flips to 2022, slow push"
+    },
+    "images": [],
+    "bespoke": false,
+    "para": true
+  },
+  {
+    "id": "s85",
+    "act": "aftermath",
+    "label": "Malikie",
+    "template": "Institution",
+    "props": {
+      "kind": "office",
+      "name": "Malikie Innovations",
+      "sub": "~32,000 patents, $170m up front",
+      "eyebrow": "2023",
+      "floors": 6,
+      "accent": "#C2523C",
+      "motion": "tower builds, windows light, slow push"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s86",
+    "act": "aftermath",
+    "label": "Chen leaves",
+    "template": "Avatar2D",
+    "props": {
+      "people": [
+        {
+          "name": "John Chen",
+          "role": "Executive chairman and CEO",
+          "skin": "#e3b88f",
+          "hair": "short",
+          "hairColour": "#3a3a3a",
+          "suit": "#2A313B",
+          "tie": "#3C9A8F",
+          "glasses": true
+        }
+      ],
+      "eyebrow": "November 2023",
+      "caption": "Chen steps down",
+      "motion": "avatar pops in, 5% push"
+    },
+    "images": [],
+    "bespoke": false
+  },
+  {
+    "id": "s87",
+    "act": "aftermath",
+    "label": "the film",
+    "template": "FilmTitleCard",
+    "props": {
+      "title": "BlackBerry",
+      "year": 2023,
+      "director": "Matt Johnson",
+      "sub": "A record 14 Canadian Screen Awards",
+      "accent": "#C2523C",
+      "motion": "drawn title card: letters stagger in over a slow push, award count fades in"
+    },
+    "images": [],
+    "bespoke": true,
+    "para": true,
+    "note": "no template fits: drawn film title card (no poster photo, i13 dropped); could be a KineticText variant"
+  },
+  {
+    "id": "s88",
+    "act": "aftermath",
+    "label": "the lesson",
+    "template": "KineticText",
+    "props": {
+      "lines": [
+        "A very good phone,",
+        "for a world that moved on."
+      ],
+      "accent": "#C2523C",
+      "motion": "lines stagger in slowly, long hold"
+    },
+    "images": [],
+    "bespoke": true,
+    "para": true,
+    "note": "no template fits: an untagged statement beat with no place, company, date, person, number or photo; needs a reusable kinetic text card (KineticText: words stagger in over a slow push)"
+  },
+  {
+    "id": "s89",
+    "act": "aftermath",
+    "label": "closing line",
+    "template": "PhotoShot",
+    "props": {
+      "src": "media/blackberry/i14.jpg",
+      "caption": "It put the office in your pocket",
+      "credit": "Photo: Wikimedia Commons",
+      "layout": "card",
+      "cardAspect": 1.333,
+      "cardWidth": 1150,
+      "motion": "large framed print (960 px source), slow Ken Burns push, held into the end card"
+    },
+    "images": [
+      "i14 BlackBerry Bold 9000 in hand"
+    ],
+    "bespoke": false
+  }
+]
