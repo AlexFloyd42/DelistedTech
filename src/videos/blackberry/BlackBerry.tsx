@@ -255,7 +255,7 @@ export const BlackBerry: React.FC<BlackBerryProps> = ({ voiceover, music }) => {
       <ChapterMarks acts={ACTS} total={TOTAL} />
       {voiceover && has(voiceover) ? <Audio src={staticFile(voiceover)} /> : null}
       {music ? (
-        <MusicCurve tracks={tracks} total={TOTAL} crossfade={musicJson.crossfade} ducks={CLIPS.map(({ from, to }) => ({ from, to }))} liftAt={cues.total + 0.4} />
+        <MusicCurve tracks={tracks} base={0.091} total={TOTAL} crossfade={musicJson.crossfade} ducks={CLIPS.map(({ from, to }) => ({ from, to }))} liftAt={cues.total + 0.4} />
       ) : null}
     </AbsoluteFill>
   );
