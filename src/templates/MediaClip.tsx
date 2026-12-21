@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing } from "remotion";
-import { Video } from "@remotion/media";
+import { OffthreadVideo as Video } from "remotion";
 import { Eyebrow, Ground, useProgress } from "../components/kit";
 import { C, F } from "../theme";
 

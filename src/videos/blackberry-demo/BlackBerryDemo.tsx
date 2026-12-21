@@ -119,7 +119,7 @@ export const BlackBerryDemo: React.FC<DemoProps> = ({ voiceover, music }) => {
       {/* s02 "Presidents carried it." */}
       {shot("s02", () =>
         ready("i02") ? (
-          <PhotoShot src={ready("i02")!.src} caption="Presidents carried one" credit={ready("i02")!.credit} focus={[50, 35]} />
+          <PhotoShot src={ready("i02")!.src} layout="card" cardWidth={560} cardAspect={300 / 320} eyebrow="Who used it" caption="Presidents carried one" credit={ready("i02")!.credit || undefined} focus={[50, 35]} />
         ) : (
         <Avatar2D
           enterAt={0.1}
@@ -134,7 +134,7 @@ export const BlackBerryDemo: React.FC<DemoProps> = ({ voiceover, music }) => {
       ))}
       {/* s04 "People called it the CrackBerry." */}
       {shot("s04", (r, dur) => (
-        <ColdOpen showChips={false} dur={dur} presidents={past} wallStreet={past} crackberry={r(W.crackberry)} photo={ready("i01")?.src ? staticFile(ready("i01")!.src!) : undefined} credit={ready("i01")?.credit} />
+        <ColdOpen showChips={false} dur={dur} presidents={past} wallStreet={past} crackberry={r(W.crackberry)} photo={ready("i01")?.src ? staticFile(ready("i01")!.src!) : undefined} credit={ready("i01")?.credit || undefined} />
       ))}
       {/* s05 "It started in Waterloo, Canada, in 1984," (a place: map) */}
       {shot("s05", (r) => (
@@ -146,7 +146,7 @@ export const BlackBerryDemo: React.FC<DemoProps> = ({ voiceover, music }) => {
       ))}
       {/* s07 "In 1999 its email pager put the office in your pocket." */}
       {shot("s07", (r) => (
-          <CalendarDate year={1999} at={r(cues.speech.s07) + 0.3} caption="The BlackBerry email pager" sub="The office, in your pocket" side={ready("i03") ? <PhotoCard src={staticFile(ready("i03")!.src!)} caption="BlackBerry 850, 1999" credit={ready("i03")!.credit} width={300} tilt={2} /> : <KeyboardPhone width={200} glow={0.5} />} />
+          <CalendarDate year={1999} at={r(cues.speech.s07) + 0.3} caption="The BlackBerry email pager" sub="The office, in your pocket" side={ready("i03") ? <PhotoCard src={staticFile(ready("i03")!.src!)} caption="BlackBerry 850, 1999" credit={ready("i03")!.credit || undefined} width={440} tilt={2} aspect="3 / 2" /> : <KeyboardPhone width={200} glow={0.5} />} />
       ))}
       {/* s08 "By June 2008, the company was worth more than eighty billion dollars." */}
       {shot("s08", (r) => (

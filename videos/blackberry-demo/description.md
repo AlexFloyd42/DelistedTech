@@ -5,9 +5,9 @@ In 2008, BlackBerry ran the business world. By 2016 it had stopped making its ow
 0:00 The CrackBerry
 0:10 Waterloo, 1984
 0:21 An $80bn company
-0:27 The iPhone arrives
-0:47 One in five to almost nothing
-0:53 Switched off
+0:26 The iPhone arrives
+0:56 One in five to almost nothing
+1:02 Switched off
 
 Sources
 - Smartphone market share: Gartner, worldwide smartphone sales by operating system (2007–2016).
@@ -15,6 +15,10 @@ Sources
 
 Media credits
 - Map data: Natural Earth (public domain), naturalearthdata.com
-- All other graphics, avatars, buildings, device illustrations and music are original.
+- Steve Jobs, Macworld keynote, 9 January 2007: [CREDIT + LINK NEEDED]
+- BlackBerry Bold 9000 photo: [CREDIT + LICENCE + LINK NEEDED]
+- Barack Obama with his BlackBerry: [CREDIT + LICENCE + LINK NEEDED]
+- BlackBerry 850 pager photo: [CREDIT + LICENCE + LINK NEEDED]
+- All other graphics, avatars, buildings and music are original.
 
 #BlackBerry #TechHistory #Delisted

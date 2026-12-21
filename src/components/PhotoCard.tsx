@@ -10,7 +10,9 @@ export const PhotoCard: React.FC<{
   credit?: string;
   width?: number;
   tilt?: number;
-}> = ({ src, caption, credit, width = 620, tilt = -2 }) => (
+  /** CSS aspect ratio of the photo window, e.g. "4 / 5" (default) or "3 / 2" */
+  aspect?: string;
+}> = ({ src, caption, credit, width = 620, tilt = -2, aspect = "4 / 5" }) => (
   <div
     style={{
       width,
@@ -24,7 +26,7 @@ export const PhotoCard: React.FC<{
     <div
       style={{
         width: "100%",
-        aspectRatio: "4 / 5",
+        aspectRatio: aspect,
         background: C.slate,
         display: "flex",
         alignItems: "center",
