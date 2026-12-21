@@ -17,6 +17,8 @@ export type Person = {
   says?: string;
   /** Seconds (scene-relative) the bubble appears */
   saysAt?: number;
+  /** Wrap a long quote at this width in px (default: one line) */
+  sayWidth?: number;
   /** Small prop held up beside the head */
   holding?: React.ReactNode;
 };
@@ -77,13 +79,13 @@ export const AvatarFigure: React.FC<{ p: Person; size?: number; phase?: number }
   );
 };
 
-const Bubble: React.FC<{ text: string; at: number }> = ({ text, at }) => {
+const Bubble: React.FC<{ text: string; at: number; width?: number }> = ({ text, at, width }) => {
   const p = usePop(at);
   return (
     <div
       style={{
         position: "absolute",
-        top: -40,
+        top: width ? -100 : -40,
         left: "58%",
         transform: `scale(${p})`,
         transformOrigin: "0% 100%",
@@ -94,7 +96,9 @@ const Bubble: React.FC<{ text: string; at: number }> = ({ text, at }) => {
         fontSize: 46,
         padding: "14px 28px",
         borderRadius: 26,
-        whiteSpace: "nowrap",
+        whiteSpace: width ? "normal" : "nowrap",
+        width,
+        lineHeight: width ? 1.2 : undefined,
         boxShadow: "0 20px 40px rgba(0,0,0,.45)",
       }}
     >
@@ -136,7 +140,7 @@ const Slot: React.FC<{ p: Person; i: number; size: number; at: number }> = ({ p,
   const e = usePop(at);
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", opacity: e, transform: `translateY(${(1 - e) * 60}px)`, position: "relative" }}>
-      {p.says ? <Bubble text={p.says} at={p.saysAt ?? at + 1} /> : null}
+      {p.says ? <Bubble text={p.says} at={p.saysAt ?? at + 1} width={p.sayWidth} /> : null}
       <div style={{ position: "relative" }}>
         <AvatarFigure p={p} size={size} phase={i * 1.7} />
         {p.holding ? <div style={{ position: "absolute", right: -size * 0.18, bottom: size * 0.12 }}>{p.holding}</div> : null}

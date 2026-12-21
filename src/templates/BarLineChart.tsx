@@ -6,7 +6,7 @@ import { C, F } from "../theme";
 
 export type SeriesDef = { key: string; label: string; color: string };
 export type Row = { x: number; label?: string; [k: string]: number | string | undefined };
-export type Callout = { x: number; key: string; title: string; sub?: string; at?: number; side?: "above" | "below" | "left"; dx?: number; dy?: number };
+export type Callout = { x: number; key: string; title: string; sub?: string; at?: number; side?: "above" | "below" | "left"; dx?: number; dy?: number; leader?: boolean };
 
 export type BarLineChartProps = {
   title: string;
@@ -81,9 +81,17 @@ export const BarLineChart: React.FC<BarLineChartProps> = ({ title, rows, series,
             const pts = rows.filter((r) => typeof r[s.key] === "number" && r.x >= x0 && r.x <= drawTo);
             if (pts.length < 2) return null;
             const d = "M " + pts.map((r) => `${sx(r.x)},${sy(r[s.key] as number)}`).join(" L ");
-            // fraction of path length to show = fraction of x-span reached (x is monotonic, so close enough for drawing on)
-            const span = pts[pts.length - 1].x - pts[0].x;
-            const frac = Math.max(0, Math.min(1, (reach - pts[0].x) / span));
+            // fraction of path length up to `reach`, so a later shot opens exactly where the last one ended
+            let done = 0;
+            let len = 0;
+            for (let i = 1; i < pts.length; i++) {
+              const a = pts[i - 1];
+              const b = pts[i];
+              const seg = Math.hypot(sx(b.x) - sx(a.x), sy(b[s.key] as number) - sy(a[s.key] as number));
+              len += seg;
+              done += seg * Math.max(0, Math.min(1, (reach - a.x) / (b.x - a.x)));
+            }
+            const frac = done / len;
             const ev = evolvePath(frac, d);
             const last = pts.filter((r) => r.x <= reach + 0.001).pop();
             const w = focus && focus !== s.key ? 7 : 12;
@@ -121,9 +129,17 @@ const CalloutLabel: React.FC<{ c: Callout; sx: (v: number) => number; sy: (v: nu
   const left = (side === "left" ? sx(c.x) - 420 : sx(c.x) - 60) + (c.dx ?? 0);
   const top = (side === "below" ? sy(v) + 40 : sy(v) - 150) + (c.dy ?? 0);
   return (
+    <>
+    {c.leader ? (
+      // ties a label that had to sit away from its point back to it
+      <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, opacity: pop }}>
+        <line x1={sx(c.x)} x2={sx(c.x)} y1={top + 128} y2={sy(v) - 22} stroke={color} strokeWidth={3} strokeDasharray="4 10" strokeLinecap="round" />
+      </svg>
+    ) : null}
     <div style={{ position: "absolute", left, top, width: 400, textAlign: side === "left" ? "right" : "left", opacity: pop, transform: `translateY(${(1 - pop) * 16}px)` }}>
       <div style={{ fontFamily: F.head, fontWeight: 900, fontSize: 68, color }}>{c.title}</div>
       {c.sub ? <div style={{ fontFamily: F.mono, fontSize: 26, color: C.paper }}>{c.sub}</div> : null}
     </div>
+    </>
   );
 };

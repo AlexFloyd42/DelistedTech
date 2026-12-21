@@ -18,10 +18,14 @@ export type PhotoShotProps = {
   /** Card layout: print width in px and photo aspect (width / height). Keep small photos small. */
   cardWidth?: number;
   cardAspect?: number;
+  /** Card layout: fixed top of the print in px (default: just above centre) */
+  cardTop?: number;
+  /** Distance of the caption block from the bottom edge, e.g. raised above a timeline rail */
+  captionBottom?: number;
 };
 
 /** A real photo, full-bleed with a slow push or as a framed print, with caption and credit. */
-export const PhotoShot: React.FC<PhotoShotProps> = ({ src, caption, credit, eyebrow, need, layout = "full", focus = [50, 45], cardWidth = 1200, cardAspect = 1200 / 760 }) => {
+export const PhotoShot: React.FC<PhotoShotProps> = ({ src, caption, credit, eyebrow, need, layout = "full", focus = [50, 45], cardWidth = 1200, cardAspect = 1200 / 760, cardTop, captionBottom = 70 }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const enter = useProgress(0, 0.6, Easing.out(Easing.cubic));
@@ -37,7 +41,7 @@ export const PhotoShot: React.FC<PhotoShotProps> = ({ src, caption, credit, eyeb
   );
 
   const cap = (
-    <div style={{ position: "absolute", left: 120, bottom: 70, opacity: enter }}>
+    <div style={{ position: "absolute", left: 120, bottom: captionBottom, opacity: enter }}>
       {eyebrow ? <Eyebrow color={C.amber} style={{ marginBottom: 12 }}>{eyebrow}</Eyebrow> : null}
       <div style={{ fontFamily: F.head, fontWeight: 800, fontSize: 56, color: C.paper }}>{caption}</div>
       {credit ? <div style={{ fontFamily: F.mono, fontSize: 20, color: C.fog, marginTop: 8 }}>Photo: {credit}</div> : null}
@@ -47,7 +51,7 @@ export const PhotoShot: React.FC<PhotoShotProps> = ({ src, caption, credit, eyeb
   if (layout === "card") {
     return (
       <Ground>
-        <div style={{ position: "absolute", left: (1920 - cardWidth) / 2, top: Math.max(60, (1080 - cardWidth / cardAspect) / 2 - 70), width: cardWidth, height: cardWidth / cardAspect, background: C.paper, padding: 16, transform: `rotate(-1.5deg) translateY(${(1 - enter) * 40}px)`, opacity: enter, boxShadow: "0 40px 80px rgba(0,0,0,.6)" }}>
+        <div style={{ position: "absolute", left: (1920 - cardWidth) / 2, top: cardTop ?? Math.max(60, (1080 - cardWidth / cardAspect) / 2 - 70), width: cardWidth, height: cardWidth / cardAspect, background: C.paper, padding: 16, transform: `rotate(-1.5deg) translateY(${(1 - enter) * 40}px)`, opacity: enter, boxShadow: "0 40px 80px rgba(0,0,0,.6)" }}>
           <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden" }}>{img}</div>
         </div>
         {cap}

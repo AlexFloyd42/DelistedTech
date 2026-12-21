@@ -17,18 +17,25 @@ export type InstitutionProps = {
   at?: number;
   /** bank: scrolling ticker values */
   ticker?: string[];
+  /** bank: loop the tape without ever jumping or running empty */
+  seamlessTicker?: boolean;
   /** office: number of floors */
   floors?: number;
   accent?: string;
 };
 
 /** Classical bank / exchange front with a stock ticker running across it. */
-const Bank: React.FC<{ sign: string; ticker: string[]; accent: string }> = ({ sign, ticker, accent }) => {
+const Bank: React.FC<{ sign: string; ticker: string[]; accent: string; seamless?: boolean }> = ({ sign, ticker, accent, seamless }) => {
   const frame = useCurrentFrame();
   const build = useProgress(0, 0.9, Easing.out(Easing.cubic));
   const cols = 6;
   const tape = ticker.join("     ▲  ");
   const scroll = (frame * 4 + 700) % 1800;
+  // seamless: one unit is the tape plus its separator (IBM Plex Mono advances 0.6 em = 18 px at 30 px)
+  const unit = tape + "     ▲  ";
+  const unitW = unit.length * 18;
+  const left = seamless ? -((frame * 4) % unitW) : 860 - scroll;
+  const text = seamless ? unit.repeat(Math.ceil(860 / unitW) + 1) : tape + "     ▲  " + tape;
   return (
     <div>
     <svg width={900} height={620} viewBox="0 0 900 620" style={{ overflow: "visible" }}>
@@ -61,8 +68,8 @@ const Bank: React.FC<{ sign: string; ticker: string[]; accent: string }> = ({ si
       </g>
     </svg>
     <div style={{ width: 860, marginLeft: 20, marginTop: 18, height: 60, background: C.ink, border: `2px solid ${C.slate}`, overflow: "hidden", position: "relative", opacity: build }}>
-      <div style={{ position: "absolute", left: 860 - scroll, top: 10, whiteSpace: "nowrap", fontFamily: F.mono, fontWeight: 500, fontSize: 30, color: accent }}>
-        {tape + "     ▲  " + tape}
+      <div style={{ position: "absolute", left, top: 10, whiteSpace: seamless ? "pre" : "nowrap", fontFamily: F.mono, fontWeight: 500, fontSize: 30, color: accent }}>
+        {text}
       </div>
     </div>
     </div>
@@ -107,7 +114,7 @@ export const Office: React.FC<{ sign: string; floors: number; accent: string }> 
 };
 
 /** An institution or company as a building: a bank/exchange or an office tower. */
-export const Institution: React.FC<InstitutionProps> = ({ kind, name, sub, eyebrow, sign, at = 0.6, ticker = ["RIMM 147.55", "DOW 12,141", "NASDAQ 2,476"], floors = 8, accent = C.amber }) => {
+export const Institution: React.FC<InstitutionProps> = ({ kind, name, sub, eyebrow, sign, at = 0.6, ticker = ["RIMM 147.55", "DOW 12,141", "NASDAQ 2,476"], floors = 8, accent = C.amber, seamlessTicker }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const push = interpolate(frame, [0, durationInFrames], [1, 1.05]);
@@ -120,7 +127,7 @@ export const Institution: React.FC<InstitutionProps> = ({ kind, name, sub, eyebr
         </div>
       ) : null}
       <div style={{ position: "absolute", left: kind === "bank" ? 120 : 160, bottom: kind === "bank" ? 110 : 190, transform: `scale(${push})`, transformOrigin: "50% 100%" }}>
-        {kind === "bank" ? <Bank sign={sign ?? name} ticker={ticker} accent={accent} /> : <Office sign={sign ?? name} floors={floors} accent={accent} />}
+        {kind === "bank" ? <Bank sign={sign ?? name} ticker={ticker} accent={accent} seamless={seamlessTicker} /> : <Office sign={sign ?? name} floors={floors} accent={accent} />}
       </div>
       <div style={{ position: "absolute", left: kind === "bank" ? 1100 : 980, top: 420, width: 720, opacity: label, transform: `translateY(${(1 - label) * 24}px)` }}>
         <div style={{ fontFamily: F.head, fontWeight: 800, fontSize: 76, lineHeight: 1.05, color: C.paper }}>{name}</div>

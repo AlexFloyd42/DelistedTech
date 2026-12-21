@@ -92,7 +92,8 @@
       "credit": "Yahoo",
       "url": "",
       "ready": true,
-      "src": "media/blackberry/i01.jpg"
+      "src": "media/blackberry/i01.jpg",
+      "link": "https://www.yahoo.com/entertainment/blackberry-smartphone-barack-obama-jay-baruchel-glenn-howerton-153853661.html"
     },
     {
       "id": "i02",
@@ -116,7 +117,8 @@
       "credit": "The Globe and Mail",
       "url": "",
       "ready": true,
-      "src": "media/blackberry/i03.jpg"
+      "src": "media/blackberry/i03.jpg",
+      "link": "https://www.theglobeandmail.com/report-on-business/excerpt-how-blackberrys-bid-to-one-up-the-iphone-failed/article24555365/"
     },
     {
       "id": "i04",
@@ -152,7 +154,8 @@
       "credit": "Clipground",
       "url": "",
       "ready": true,
-      "src": "media/blackberry/i06.jpg"
+      "src": "media/blackberry/i06.jpg",
+      "link": "https://clipground.com/blackberry-phone-clipart.html"
     },
     {
       "id": "i07",
@@ -200,7 +203,8 @@
       "credit": "IBTimes UK",
       "url": "",
       "ready": true,
-      "src": "media/blackberry/i10.jpg"
+      "src": "media/blackberry/i10.jpg",
+      "link": "https://www.ibtimes.co.uk/blackberry-q10-vs-z10-comparison-design-keyboard-466283"
     },
     {
       "id": "i11",
@@ -212,7 +216,8 @@
       "credit": "iPhone in Canada",
       "url": "",
       "ready": true,
-      "src": "media/blackberry/i11.jpg"
+      "src": "media/blackberry/i11.jpg",
+      "link": "https://www.iphoneincanada.ca/2023/10/31/blackberry-ceo-john-chen-announces-retirement/"
     },
     {
       "id": "i12",
