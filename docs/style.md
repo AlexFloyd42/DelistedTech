@@ -25,7 +25,7 @@ Every video is told as a curve: the intro gives the whole story in miniature, th
 
 | Act | Share of runtime (12.5 min) | Energy (start → end) | What the script does | Music |
 | --- | --- | --- | --- | --- |
-| `hook` | 5-8% (40-60 s) | high, flat (0.85) | The whole arc in miniature: the peak, a hint of the fall, the question. Ends on the hook line. | Confident, polished opener; ends on a held chord |
+| `hook` | at most 30 s (Alex, 21 Dec 2026) | high, flat (0.85) | The whole arc in miniature: the peak, a hint of the fall, the question. Ends on the hook line. About 60-75 words. | Confident, polished opener; ends on a held chord |
 | `origins` | 10-15% | low, rising (0.25 → 0.45) | The curve drops and starts again: founders, the place, the first product | Sparse and curious: solo piano or plucks, light pulse |
 | `rise` | 15-20% | rising (0.45 → 0.85) | Breakthroughs, growth, milestones (dated `TimelineBeat` run) | Building: percussion and strings join, optimistic |
 | `peak` | 8-12% | top (0.9 → 0.95) | The high point in numbers: value, share, famous users | Full and triumphant, but steady |

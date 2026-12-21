@@ -1,0 +1,650 @@
+[
+ {
+  "id": "c001",
+  "claim": "Research In Motion founded in Waterloo, Ontario by Mike Lazaridis and Douglas Fregin",
+  "value": "7 March 1984",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c002",
+  "claim": "Lazaridis was a student who dropped out to start RIM after answering a 1984 General Motors call for proposals (network computer control display system)",
+  "value": "1984",
+  "source_url": "https://en.wikipedia.org/wiki/Mike_Lazaridis"
+ },
+ {
+  "id": "c003",
+  "claim": "RIM's first venture round raised C$5 million",
+  "value": "1995 / C$5m",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c004",
+  "claim": "RIM's IPO on the Toronto Stock Exchange",
+  "value": "January 1998",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c005",
+  "claim": "Balsillie joined RIM as co-CEO with an investment of C$125,000 (Wikipedia; other sources vary)",
+  "value": "1992 / C$125,000",
+  "source_url": "https://en.wikipedia.org/wiki/Jim_Balsillie"
+ },
+ {
+  "id": "c006",
+  "claim": "Mobitex, the network RIM's first devices used, was described as the first wireless network to offer always-on push email",
+  "value": "developed early 1980s, Sweden",
+  "source_url": "https://en.wikipedia.org/wiki/Mobitex"
+ },
+ {
+  "id": "c007",
+  "claim": "BlackBerry 850 pager, the first device on the BlackBerry OS, introduced",
+  "value": "1999",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c008",
+  "claim": "BlackBerry 957, the first BlackBerry smartphone",
+  "value": "April 2000",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c009",
+  "claim": "Enterprise Server watched a user's mailbox and relayed new mail to the handset immediately: 'push' email rather than manual sync or polling",
+  "value": "n/a",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry"
+ },
+ {
+  "id": "c010",
+  "claim": "BlackBerry subscribers",
+  "value": "2.51 million (26 Feb 2005)",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry"
+ },
+ {
+  "id": "c011",
+  "claim": "BlackBerry subscribers",
+  "value": "4.9 million (4 Mar 2006)",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry"
+ },
+ {
+  "id": "c012",
+  "claim": "BlackBerry Pearl, start of mainstream consumer uptake",
+  "value": "September 2006",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry"
+ },
+ {
+  "id": "c013",
+  "claim": "BlackBerry Messenger launched",
+  "value": "1 August 2005",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Messenger"
+ },
+ {
+  "id": "c014",
+  "claim": "RIM claimed 43 million active BBM users",
+  "value": "May 2011",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Messenger"
+ },
+ {
+  "id": "c015",
+  "claim": "RIM settled with NTP (patent dispute) for US$612.5 million",
+  "value": "3 March 2006",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c016",
+  "claim": "RIM reported over US$250 million in past stock-option accounting errors; Balsillie resigned as chairman but stayed co-CEO",
+  "value": "March 2007",
+  "source_url": "https://en.wikipedia.org/wiki/Jim_Balsillie"
+ },
+ {
+  "id": "c017",
+  "claim": "Ontario Securities Commission called it a 'fundamental failure of governance'; Balsillie forced off board as director",
+  "value": "February 2009",
+  "source_url": "https://en.wikipedia.org/wiki/Jim_Balsillie"
+ },
+ {
+  "id": "c018",
+  "claim": "Steve Jobs unveiled the iPhone at Macworld, San Francisco",
+  "value": "9 January 2007",
+  "source_url": "https://www.weforum.org/stories/2017/01/the-iphone-is-10-years-old-watch-as-steve-jobs-unveils-the-very-first/"
+ },
+ {
+  "id": "c019",
+  "claim": "QUOTE, Steve Jobs, 9 Jan 2007: 'Every once in a while, a revolutionary product comes along that changes everything.'",
+  "value": "9 Jan 2007",
+  "source_url": "https://www.weforum.org/stories/2017/01/the-iphone-is-10-years-old-watch-as-steve-jobs-unveils-the-very-first/"
+ },
+ {
+  "id": "c020",
+  "claim": "QUOTE, Steve Jobs, 9 Jan 2007: 'These are not three separate devices, this is one device, and we are calling it iPhone.'",
+  "value": "9 Jan 2007",
+  "source_url": "https://www.weforum.org/stories/2017/01/the-iphone-is-10-years-old-watch-as-steve-jobs-unveils-the-very-first/"
+ },
+ {
+  "id": "c021",
+  "claim": "QUOTE, Mike Lazaridis, on seeing the iPhone demo (reported thought, per Losing the Signal): 'How did they do that?'",
+  "value": "2007",
+  "source_url": "https://fortune.com/2015/05/25/what-the-blackberry-guys-said-when-they-saw-apples-iphone/"
+ },
+ {
+  "id": "c022",
+  "claim": "QUOTE, Lazaridis on learning Cingular had exclusivity (reported thought): 'It's going to collapse the network.'",
+  "value": "2007",
+  "source_url": "https://fortune.com/2015/05/25/what-the-blackberry-guys-said-when-they-saw-apples-iphone/"
+ },
+ {
+  "id": "c023",
+  "claim": "QUOTE, Jim Balsillie reassuring Lazaridis after the demo (per Losing the Signal): 'It's OK... We'll be fine.'",
+  "value": "2007",
+  "source_url": "https://fortune.com/2015/05/25/what-the-blackberry-guys-said-when-they-saw-apples-iphone/"
+ },
+ {
+  "id": "c024",
+  "claim": "QUOTE, unnamed senior BlackBerry executive on why the first iPhone seemed no threat: 'It wasn't secure... rapid battery drain and a lousy keyboard.'",
+  "value": "2007",
+  "source_url": "https://fortune.com/2015/05/25/what-the-blackberry-guys-said-when-they-saw-apples-iphone/"
+ },
+ {
+  "id": "c025",
+  "claim": "QUOTE, Lazaridis to staff (Globe and Mail): 'If that thing catches on, we're competing with a Mac, not a Nokia.' (Globe also reports he said Apple had 'stuffed a Mac computer into a cellphone')",
+  "value": "2007",
+  "source_url": "https://theglobeandmail.com/report-on-business/the-inside-story-of-why-blackberry-is-failing/article14563602?page=all"
+ },
+ {
+  "id": "c026",
+  "claim": "Publicly, Lazaridis and Balsillie belittled the iPhone's battery life, security and lack of email",
+  "value": "2007",
+  "source_url": "https://theglobeandmail.com/report-on-business/the-inside-story-of-why-blackberry-is-failing/article14563602?page=all"
+ },
+ {
+  "id": "c027",
+  "claim": "QUOTE, Steve Ballmer (Microsoft CEO) on the iPhone: 'Five hundred dollars? Fully subsidized with a plan? ... the most expensive phone in the world... doesn't appeal to business customers because it doesn't have a keyboard.' (context quote, not RIM)",
+  "value": "April 2007 (year inferred; page undated)",
+  "source_url": "https://www.cnbc.com/id/16671712"
+ },
+ {
+  "id": "c028",
+  "claim": "QUOTE, Jim Balsillie, Toronto Q&A: 'It was difficult. It was a real shock to the company.' (on the iPhone arriving in 2007; first public remarks since leaving in 2012)",
+  "value": "9 June 2015",
+  "source_url": "https://www.ibtimes.com/apples-iphone-killed-blackberry-former-ceo-concedes-first-public-remarks-leaving-1961026"
+ },
+ {
+  "id": "c029",
+  "claim": "QUOTE, Balsillie on the Storm: 'With Storm we tried to do too much.' and 'That was the time I knew we couldn't compete on high-end hardware.'",
+  "value": "9 June 2015",
+  "source_url": "https://www.ibtimes.com/apples-iphone-killed-blackberry-former-ceo-concedes-first-public-remarks-leaving-1961026"
+ },
+ {
+  "id": "c030",
+  "claim": "QUOTE, President-elect Obama on keeping his BlackBerry (CNBC/NYT interview): 'I'm still clinging to my BlackBerry. They're going to pry it out of my hands.'",
+  "value": "8 January 2009 (published)",
+  "source_url": "https://gizmodo.com/obama-still-steadfast-on-keeping-his-blackberry-they-5126576"
+ },
+ {
+  "id": "c031",
+  "claim": "Obama reached a compromise: contact with senior staff and a small group of friends, limited use, enhanced security (Gibbs, press conference)",
+  "value": "22 January 2009",
+  "source_url": "https://www.npr.org/transcripts/99790788"
+ },
+ {
+  "id": "c032",
+  "claim": "Obama campaign-era BlackBerry endorsement estimated at $25-50 million in value (Wikipedia estimate)",
+  "value": "2008-09",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry"
+ },
+ {
+  "id": "c033",
+  "claim": "RIM share price 2008 high of $148 (Maclean's); CBC says around $150 in summer 2008",
+  "value": "2008",
+  "source_url": "https://macleans.ca/economy/business/blackberry-blues/"
+ },
+ {
+  "id": "c034",
+  "claim": "RIM market value about $77 billion at end of 2008 (the highest figure CBC cites; not an exact peak)",
+  "value": "end 2008",
+  "source_url": "https://amp.cbc.ca/news/business/rim-s-shrinking-value-1.1245406"
+ },
+ {
+  "id": "c035",
+  "claim": "RIM named Fortune's fastest-growing company",
+  "value": "August 2009",
+  "source_url": "https://theglobeandmail.com/report-on-business/the-inside-story-of-why-blackberry-is-failing/article14563602?page=all"
+ },
+ {
+  "id": "c036",
+  "claim": "RIM market value fell to about $6 billion from about $30 billion a year earlier",
+  "value": "May 2012",
+  "source_url": "https://macleans.ca/economy/business/blackberry-blues/"
+ },
+ {
+  "id": "c037",
+  "claim": "RIM share price down nearly 90% in two years, below $11",
+  "value": "May 2012",
+  "source_url": "https://macleans.ca/economy/business/blackberry-blues/"
+ },
+ {
+  "id": "c038",
+  "claim": "RIM global smartphone share estimated under 7%",
+  "value": "May 2012",
+  "source_url": "https://macleans.ca/economy/business/blackberry-blues/"
+ },
+ {
+  "id": "c039",
+  "claim": "RIM R&D spending $1.6 billion in the last fiscal year, more than IBM, Magna and Bombardier combined",
+  "value": "FY2012",
+  "source_url": "https://macleans.ca/economy/business/blackberry-blues/"
+ },
+ {
+  "id": "c040",
+  "claim": "Subscribers reached 41 million; US peak about 22 million users (analysts)",
+  "value": "2010",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c041",
+  "claim": "Subscribers 70 million (Aug 2011) and 80 million (Dec 2012) in Wikipedia's table; sources disagree on peak (intro says 85 million Sept 2011)",
+  "value": "2011-2012",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry"
+ },
+ {
+  "id": "c042",
+  "claim": "In June 2007 Verizon asked RIM for an 'iPhone killer' with touchscreen and no keyboard",
+  "value": "June 2007",
+  "source_url": "https://theglobeandmail.com/report-on-business/the-inside-story-of-why-blackberry-is-failing/article14563602?page=all"
+ },
+ {
+  "id": "c043",
+  "claim": "BlackBerry Storm launched in the UK, then the US via Verizon",
+  "value": "14 Nov 2008 (UK); 21 Nov 2008 (US)",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Storm"
+ },
+ {
+  "id": "c044",
+  "claim": "Storm sold about 500,000 units in its first month and 1 million by January 2009",
+  "value": "Jan 2009",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Storm"
+ },
+ {
+  "id": "c045",
+  "claim": "Storm used the 'SurePress' clickable touchscreen; Verizon reportedly had to replace almost all of the roughly one million sold (Wikipedia; Verizon claimed $500m in losses)",
+  "value": "2008-09",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Storm"
+ },
+ {
+  "id": "c046",
+  "claim": "QUOTE, Stephen Fry called the Storm 'the Edsel of smartphones' (per Wikipedia)",
+  "value": "2008-09",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Storm"
+ },
+ {
+  "id": "c047",
+  "claim": "Storm was months late, slow, buggy and had high returns; Balsillie called launch 'an overwhelming success'",
+  "value": "Nov 2008",
+  "source_url": "https://theglobeandmail.com/report-on-business/the-inside-story-of-why-blackberry-is-failing/article14563602?page=all"
+ },
+ {
+  "id": "c048",
+  "claim": "Verizon then turned to Google's Android and Motorola's Droid",
+  "value": "2009",
+  "source_url": "https://theglobeandmail.com/report-on-business/the-inside-story-of-why-blackberry-is-failing/article14563602?page=all"
+ },
+ {
+  "id": "c049",
+  "claim": "Comscore: four of the top five smartphones US buyers intended to buy were BlackBerrys, about a year after Storm launch",
+  "value": "late 2009",
+  "source_url": "https://theglobeandmail.com/report-on-business/the-inside-story-of-why-blackberry-is-failing/article14563602?page=all"
+ },
+ {
+  "id": "c050",
+  "claim": "US share: Android 23.5%, RIM 31.6% (Dec 2010); Android 47.3%, RIM 16% (late 2011)",
+  "value": "2010-2011",
+  "source_url": "https://theglobeandmail.com/report-on-business/the-inside-story-of-why-blackberry-is-failing/article14563602?page=all"
+ },
+ {
+  "id": "c051",
+  "claim": "RIM bought Documents To Go from DataViz for US$50 million",
+  "value": "8 Sept 2010",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c052",
+  "claim": "PlayBook announced",
+  "value": "27 September 2010",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c053",
+  "claim": "PlayBook released in Canada and US",
+  "value": "19 April 2011",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_PlayBook"
+ },
+ {
+  "id": "c054",
+  "claim": "PlayBook needed a BlackBerry phone for native email/calendar at launch; native apps came with OS 2.0",
+  "value": "21 Feb 2012",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_PlayBook"
+ },
+ {
+  "id": "c055",
+  "claim": "QUOTE, Walt Mossberg (WSJ) on PlayBook: 'I got the strong impression RIM is scrambling to get the product to market.'",
+  "value": "April 2011",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_PlayBook"
+ },
+ {
+  "id": "c056",
+  "claim": "PlayBook lifetime shipments 2,465,000 (shipments, not sales)",
+  "value": "1 June 2013",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_PlayBook"
+ },
+ {
+  "id": "c057",
+  "claim": "PlayBook write-down of US$485 million to reflect price discounts",
+  "value": "December 2011",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_PlayBook"
+ },
+ {
+  "id": "c058",
+  "claim": "Outage began at 10:00 UTC; multi-day in EMEA, then North America by 12 Oct; blamed on switch failures at Waterloo and Slough data centres; losses est. $50-54 million",
+  "value": "10-12 October 2011",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry"
+ },
+ {
+  "id": "c059",
+  "claim": "QUOTE, Lazaridis on the outage: 'We have apologized to our customers and we will work tirelessly to restore their confidence.'",
+  "value": "17 October 2011",
+  "source_url": "https://techcrunch.com/2011/10/17/rim-apologizes-with-free-apps-technical-support-for-three-days-of-downtime"
+ },
+ {
+  "id": "c060",
+  "claim": "RIM offered over $100 of premium apps free, 19 Oct to 31 Dec 2011, plus one month support",
+  "value": "17 October 2011",
+  "source_url": "https://techcrunch.com/2011/10/17/rim-apologizes-with-free-apps-technical-support-for-three-days-of-downtime"
+ },
+ {
+  "id": "c061",
+  "claim": "2,000 jobs cut, staff down from 19,000 to 17,000",
+  "value": "July 2011",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c062",
+  "claim": "Lazaridis and Balsillie resigned as co-CEOs; Thorsten Heins named CEO",
+  "value": "22 January 2012",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023512000008/pr012212.htm"
+ },
+ {
+  "id": "c063",
+  "claim": "QUOTE, Lazaridis, release: 'the founders recognize the need to pass the baton to new leadership'",
+  "value": "22 Jan 2012",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023512000008/pr012212.htm"
+ },
+ {
+  "id": "c064",
+  "claim": "QUOTE, Balsillie, release: 'I agree this is the right time to pass the baton to new leadership'",
+  "value": "22 Jan 2012",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023512000008/pr012212.htm"
+ },
+ {
+  "id": "c065",
+  "claim": "Lazaridis became Vice Chair and chair of Innovation Committee and planned to buy $50m more RIM shares; Balsillie stayed a director",
+  "value": "22 Jan 2012",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023512000008/pr012212.htm"
+ },
+ {
+  "id": "c066",
+  "claim": "Balsillie left the board over strategy differences (Heins dropped his licensing plan)",
+  "value": "29 March 2012",
+  "source_url": "https://en.wikipedia.org/wiki/Jim_Balsillie"
+ },
+ {
+  "id": "c067",
+  "claim": "Balsillie championed 'SMS 2.0' (BBM across rival platforms); Heins killed it with Lazaridis's support",
+  "value": "2012",
+  "source_url": "https://theglobeandmail.com/report-on-business/the-inside-story-of-why-blackberry-is-failing/article14563602?page=all"
+ },
+ {
+  "id": "c068",
+  "claim": "Lazaridis in a board meeting on keyboard vs touchscreen: 'I get this' vs 'I don't get this.'",
+  "value": "2012",
+  "source_url": "https://theglobeandmail.com/report-on-business/the-inside-story-of-why-blackberry-is-failing/article14563602?page=all"
+ },
+ {
+  "id": "c069",
+  "claim": "BlackBerry 10, Z10 and Q10 launched; company renamed BlackBerry",
+  "value": "30 January 2013",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c070",
+  "claim": "Z10 UK launch 31 Jan 2013, Canada 5 Feb, US (AT&T) 22 March 2013",
+  "value": "2013",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Z10"
+ },
+ {
+  "id": "c071",
+  "claim": "About 70,000 third-party apps at BB10 release",
+  "value": "Jan 2013",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_10"
+ },
+ {
+  "id": "c072",
+  "claim": "BBM on iOS and Android: 5 million downloads in 8 hours, over 10 million first day",
+  "value": "21 October 2013",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Messenger"
+ },
+ {
+  "id": "c073",
+  "claim": "Q2 FY2014: net loss $965m, revenue about $1.6bn (down 49%), inventory write-down about $934m mainly Z10",
+  "value": "27 September 2013",
+  "source_url": "https://www.blackberry.com/us/en/company/newsroom/press-releases/2013/blackberry-reports-second-quarter-fiscal-2014-results"
+ },
+ {
+  "id": "c074",
+  "claim": "Layoffs of 4,500, about 40% of staff",
+  "value": "20 Sept 2013",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c075",
+  "claim": "Letter of intent to be bought by Fairfax-led group at US$9 per share (reported value $4.7bn)",
+  "value": "23 September 2013",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c076",
+  "claim": "Fairfax deal abandoned for $1 billion convertible notes; Chen to be interim CEO, Heins out",
+  "value": "4 November 2013",
+  "source_url": "https://www.npr.org/sections/thetwo-way/2013/11/04/242946967/blackberry-abandons-sales-plans-replaces-ceo"
+ },
+ {
+  "id": "c077",
+  "claim": "Heins received about US$22 million exit package",
+  "value": "Nov 2013",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c078",
+  "claim": "Chen was Sybase CEO for 14 years from 1998",
+  "value": "1998-2012",
+  "source_url": "https://en.wikipedia.org/wiki/John_S._Chen"
+ },
+ {
+  "id": "c079",
+  "claim": "BlackBerry Priv, first BlackBerry running Android",
+  "value": "September 2015",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c080",
+  "claim": "Good Technology bought for US$425 million",
+  "value": "4 September 2015",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c081",
+  "claim": "BlackBerry stops designing its own phones (announced via COO Ralph Pini blog post)",
+  "value": "28 September 2016",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c082",
+  "claim": "Software and licensing revenue $166m vs devices $152m in fiscal Q1 2017",
+  "value": "Q1 FY2017",
+  "source_url": "https://csmonitor.com/Technology/2016/0928/Why-BlackBerry-will-stop-making-its-own-phones"
+ },
+ {
+  "id": "c083",
+  "claim": "TCL long-term licensing deal for BlackBerry-branded phones",
+  "value": "15 December 2016",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c084",
+  "claim": "QUOTE, John Chen: 'no longer just about the smartphone, but the smart in the phone'",
+  "value": "15 Dec 2016",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c085",
+  "claim": "BBM licensing to Emtek for $207 million over six years",
+  "value": "27 June 2016",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Messenger"
+ },
+ {
+  "id": "c086",
+  "claim": "Qualcomm arbitration deal: total US$940 million",
+  "value": "26 May 2017",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c087",
+  "claim": "Cylance acquired for US$1.4 billion cash",
+  "value": "16 Nov 2018",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c088",
+  "claim": "Last BlackBerry-branded smartphone (Key2 LE)",
+  "value": "2018",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c089",
+  "claim": "BBM consumer service closed",
+  "value": "31 May 2019",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Messenger"
+ },
+ {
+  "id": "c090",
+  "claim": "Legacy services (email, BBM, BlackBerry World) and BB10 support ended; Android BlackBerrys unaffected",
+  "value": "4 January 2022",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry"
+ },
+ {
+  "id": "c091",
+  "claim": "Agreed to sell patents for $600m ($450m at closing) to Catapult IP Innovations",
+  "value": "31 January 2022",
+  "source_url": "https://www.mobileworldlive.com/devices/news-devices/blackberry-to-sell-mobile-patents-for-600m/"
+ },
+ {
+  "id": "c092",
+  "claim": "Catapult deal terminated for lack of financing; new sale of about 32,000 patents to Malikie Innovations (Key Patent Innovations)",
+  "value": "20 Dec 2022 / 21 Mar 2023",
+  "source_url": "https://www.newswire.ca/news-releases/blackberry-announces-new-patent-sale-transaction-with-leading-patent-monetization-company-for-up-to-900-million-846565099.html"
+ },
+ {
+  "id": "c093",
+  "claim": "Malikie deal: $170m upfront plus $30m within three years, contingent royalties, up to $900m total",
+  "value": "21 March 2023",
+  "source_url": "https://www.newswire.ca/news-releases/blackberry-announces-new-patent-sale-transaction-with-leading-patent-monetization-company-for-up-to-900-million-846565099.html"
+ },
+ {
+  "id": "c094",
+  "claim": "Chen announced resignation as CEO, effective 4 Nov 2023",
+  "value": "30 October 2023",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c095",
+  "claim": "Film 'BlackBerry' (dir. Matt Johnson; Jay Baruchel, Glenn Howerton) premiered at Berlin, released in Canada",
+  "value": "17 Feb 2023 / 12 May 2023",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_(film)"
+ },
+ {
+  "id": "c096",
+  "claim": "Film won 14 of 17 Canadian Screen Award nominations incl. Best Motion Picture",
+  "value": "2024",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_(film)"
+ },
+ {
+  "id": "c097",
+  "claim": "FY2024 revenue US$853m, operating loss US$125m, 2,647 employees; Cylance sold to Arctic Wolf for US$160m (Dec 2024)",
+  "value": "2024",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c098",
+  "claim": "Headcount shrank: staff 6,225 in Feb 2015, 3,225 in Feb 2022",
+  "value": "2015/2022",
+  "source_url": "https://en.wikipedia.org/wiki/BlackBerry_Limited"
+ },
+ {
+  "id": "c099",
+  "claim": "Worldwide mobile OS share 2007 (Wikipedia table, source unnamed, ref column blank - DO NOT chart without verifying against Gartner/IDC): Android 0%, iOS 2%, BlackBerry 8%",
+  "value": "2007",
+  "source_url": "https://en.wikipedia.org/wiki/Mobile_operating_system"
+ },
+ {
+  "id": "c100",
+  "claim": "Worldwide mobile OS share 2008 (Wikipedia table, source unnamed, ref column blank - DO NOT chart without verifying against Gartner/IDC): Android 0%, iOS 13%, BlackBerry 16%",
+  "value": "2008",
+  "source_url": "https://en.wikipedia.org/wiki/Mobile_operating_system"
+ },
+ {
+  "id": "c101",
+  "claim": "Worldwide mobile OS share 2009 (Wikipedia table, source unnamed, ref column blank - DO NOT chart without verifying against Gartner/IDC): Android 2%, iOS 34%, BlackBerry 8%",
+  "value": "2009",
+  "source_url": "https://en.wikipedia.org/wiki/Mobile_operating_system"
+ },
+ {
+  "id": "c102",
+  "claim": "Worldwide mobile OS share 2010 (Wikipedia table, source unnamed, ref column blank - DO NOT chart without verifying against Gartner/IDC): Android 9%, iOS 25%, BlackBerry 17%",
+  "value": "2010",
+  "source_url": "https://en.wikipedia.org/wiki/Mobile_operating_system"
+ },
+ {
+  "id": "c103",
+  "claim": "Worldwide mobile OS share 2011 (Wikipedia table, source unnamed, ref column blank - DO NOT chart without verifying against Gartner/IDC): Android 19%, iOS 22%, BlackBerry 12%",
+  "value": "2011",
+  "source_url": "https://en.wikipedia.org/wiki/Mobile_operating_system"
+ },
+ {
+  "id": "c104",
+  "claim": "Worldwide mobile OS share 2012 (Wikipedia table, source unnamed, ref column blank - DO NOT chart without verifying against Gartner/IDC): Android 27%, iOS 24%, BlackBerry 5%",
+  "value": "2012",
+  "source_url": "https://en.wikipedia.org/wiki/Mobile_operating_system"
+ },
+ {
+  "id": "c105",
+  "claim": "Worldwide mobile OS share 2013 (Wikipedia table, source unnamed, ref column blank - DO NOT chart without verifying against Gartner/IDC): Android 39%, iOS 24%, BlackBerry 4%",
+  "value": "2013",
+  "source_url": "https://en.wikipedia.org/wiki/Mobile_operating_system"
+ },
+ {
+  "id": "c106",
+  "claim": "Worldwide mobile OS share 2014 (Wikipedia table, source unnamed, ref column blank - DO NOT chart without verifying against Gartner/IDC): Android 54%, iOS 24%, BlackBerry 2%",
+  "value": "2014",
+  "source_url": "https://en.wikipedia.org/wiki/Mobile_operating_system"
+ },
+ {
+  "id": "c107",
+  "claim": "Worldwide mobile OS share 2015 (Wikipedia table, source unnamed, ref column blank - DO NOT chart without verifying against Gartner/IDC): Android 64%, iOS 20%, BlackBerry 1%",
+  "value": "2015",
+  "source_url": "https://en.wikipedia.org/wiki/Mobile_operating_system"
+ },
+ {
+  "id": "c108",
+  "claim": "Worldwide mobile OS share 2016 (Wikipedia table, source unnamed, ref column blank - DO NOT chart without verifying against Gartner/IDC): Android 69%, iOS 19%, BlackBerry 1%",
+  "value": "2016",
+  "source_url": "https://en.wikipedia.org/wiki/Mobile_operating_system"
+ }
+]

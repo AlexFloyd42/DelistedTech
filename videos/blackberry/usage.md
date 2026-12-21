@@ -1,0 +1,11 @@
+# Claude usage per stage: blackberry (first full-length, measured test)
+
+| Stage | Model / effort | Subagent tokens | Tool calls | Wall time | Notes |
+|---|---|---|---|---|---|
+| 1 Brief | main session (Opus 5.5) | (in main) | – | – | Written by main session, idea-picker skipped (topic already chosen) |
+| 2 Research | Sonnet 5.5 / medium | 115,104 | 54 | 3 m 43 s | 108 claims, 10 quotes |
+| 3 Fact-check | Opus 5.5 / high | 254,238 | 170 | 13 m 16 s | 71 verified, 30 corrected, 7 unverifiable; OS-share chart rebuilt from Gartner |
+| 4 Script | Opus 5.5 / high | 164,366 | 20 | 9 m 7 s | 1,621 words, 94 scenes, 33 paragraphs, 5 clips, 14 photos |
+| Doc + media list | main session (Opus 5.5) | (not metered per stage) | ~12 | ~10 m | Claude Doc review copy, MEDIA-NEEDED.md, reused 4 demo files |
+
+Subagent total so far: 533,708 tokens (stages 2-4). Main-session orchestration not split out by the harness.
