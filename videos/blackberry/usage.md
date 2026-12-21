@@ -12,3 +12,5 @@ Subagent total so far: 533,708 tokens (stages 2-4). Main-session orchestration n
 | 5 Scene plan | Opus 5.5 / medium | 118,795 | 10 | 3 m 39 s | 94 scenes, 7 acts, 16 bespoke (BarLineChart, KineticNumber, QuoteCard, KineticText, PushDiagram, film card) |
 | 8 Scene code | Sonnet 5.5 / high | 205,368 | 30 | 5 m 32 s | 94 shots wired, provisional cues; ~40 stills checked |
 | 8b Bespoke templates | main session (Opus 5.5) | (main) | ~10 | ~15 m | 6 new reusable templates |
+| 6 Voiceover + cues | main (MCP) + Sonnet 5.5 / medium | 95,811 | 6 | 1 m 22 s | VO 648.6 s raw, 4,682 credits; padded 732.3 s; music 7 tracks 5,910 credits; s20 cut fixed from transcript |
+| 10 Description | Haiku 5.5 / low | 109,582 | 7 | 21 s | chapters + credits |
