@@ -9,12 +9,14 @@
       "what": "Steve Jobs unveils the iPhone on stage, Macworld, 9 January 2007",
       "find": "The moment he says \"an iPod, a phone, and an internet communicator\" and reveals they are one device (\"are you getting it?\"), near the start of the iPhone section of the keynote",
       "source": "Apple's Macworld 2007 keynote (search: \"Steve Jobs iPhone introduction 2007 full keynote\")",
-      "seconds": 7,
+      "seconds": 9,
       "start": null,
       "end": null,
       "credit": "",
       "url": "",
-      "ready": false
+      "ready": true,
+      "duration": 9,
+      "src": "media/blackberry-demo/c01.mp4"
     },
     {
       "id": "i01",
@@ -25,7 +27,8 @@
       "source": "https://commons.wikimedia.org/wiki/File:BlackBerryBold9000.JPG",
       "credit": "",
       "url": "",
-      "ready": false
+      "ready": true,
+      "src": "media/blackberry-demo/i01.jpg"
     },
     {
       "id": "i02",
@@ -36,7 +39,8 @@
       "source": "Wikimedia Commons or the Obama White House Flickr archive",
       "credit": "",
       "url": "",
-      "ready": false
+      "ready": true,
+      "src": "media/blackberry-demo/i02.jpg"
     },
     {
       "id": "i03",
@@ -47,7 +51,8 @@
       "source": "https://commons.wikimedia.org",
       "credit": "",
       "url": "",
-      "ready": false
+      "ready": true,
+      "src": "media/blackberry-demo/i03.jpg"
     }
   ]
 }

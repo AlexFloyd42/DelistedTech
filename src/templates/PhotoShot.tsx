@@ -15,10 +15,13 @@ export type PhotoShotProps = {
   layout?: "full" | "card";
   /** Ken Burns focus point, 0-100 % */
   focus?: [number, number];
+  /** Card layout: print width in px and photo aspect (width / height). Keep small photos small. */
+  cardWidth?: number;
+  cardAspect?: number;
 };
 
 /** A real photo, full-bleed with a slow push or as a framed print, with caption and credit. */
-export const PhotoShot: React.FC<PhotoShotProps> = ({ src, caption, credit, eyebrow, need, layout = "full", focus = [50, 45] }) => {
+export const PhotoShot: React.FC<PhotoShotProps> = ({ src, caption, credit, eyebrow, need, layout = "full", focus = [50, 45], cardWidth = 1200, cardAspect = 1200 / 760 }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const enter = useProgress(0, 0.6, Easing.out(Easing.cubic));
@@ -44,7 +47,7 @@ export const PhotoShot: React.FC<PhotoShotProps> = ({ src, caption, credit, eyeb
   if (layout === "card") {
     return (
       <Ground>
-        <div style={{ position: "absolute", left: 360, top: 90, width: 1200, height: 760, background: C.paper, padding: 16, transform: `rotate(-1.5deg) translateY(${(1 - enter) * 40}px)`, opacity: enter, boxShadow: "0 40px 80px rgba(0,0,0,.6)" }}>
+        <div style={{ position: "absolute", left: (1920 - cardWidth) / 2, top: Math.max(60, (1080 - cardWidth / cardAspect) / 2 - 70), width: cardWidth, height: cardWidth / cardAspect, background: C.paper, padding: 16, transform: `rotate(-1.5deg) translateY(${(1 - enter) * 40}px)`, opacity: enter, boxShadow: "0 40px 80px rgba(0,0,0,.6)" }}>
           <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden" }}>{img}</div>
         </div>
         {cap}
