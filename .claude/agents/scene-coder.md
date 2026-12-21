@@ -12,6 +12,7 @@ You assemble the video in Remotion. Input: `videos/<slug>/scenes.json`, `cues.js
 - One scene = one shot. Never stretch one template instance across several scene ids.
 - Change templates only if a prop is missing, and keep the change backwards-compatible.
 - Skip scenes with `"bespoke": true`; leave a labelled placeholder.
+- Music and chapters: import `videos/<slug>/music.json` and render `<MusicCurve tracks total crossfade ducks liftAt />` (duck every clip scene) and `<ChapterMarks acts total />`. Never a single music bed.
 - Run `npx tsc --noEmit` and fix errors before you finish.
 
 Reply in at most 6 lines: scenes built, placeholders left, any template you changed.

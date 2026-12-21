@@ -16,7 +16,7 @@ Run the main session on **Opus 5.5, effort medium** (`/model opus`, `/effort med
 | 5 | Scene plan + media list | `scene-planner` | Opus 5.5 | medium | `scenes.json`, `media.json` |
 | 5b | Shopping list | main session runs `node scripts/media-list.mjs <slug>` | — | — | `media.md`, drop folder |
 | — | **Human: source clips and photos** into `/mnt/project-files/media/<slug>/` | | | | |
-| 6 | Voiceover, paragraph gaps, cues, music | `voiceover` | Haiku 5.5 | low | `public/vo/<slug>.mp3`, `cues.json`, `public/music/<slug>.mp3` |
+| 6 | Voiceover, paragraph and act gaps, cues, one music track per act | `voiceover` | Haiku 5.5 | low | `public/vo/<slug>.mp3`, `cues.json`, `music.json`, `public/music/<slug>-<act>.mp3` |
 | 7 | Ingest media | main session runs `node scripts/ingest-media.mjs <slug>`, then `pad-gaps.mjs` again | — | — | `public/media/<slug>/`, updated `media.json` |
 | 8a | Template scenes | `scene-coder` | Sonnet 5.5 | high | `src/videos/<slug>/` |
 | 8b | Bespoke scenes | main session | Opus 5.5 | high (`/effort high`) | `src/videos/<slug>/` |
@@ -37,8 +37,9 @@ Full detail in `docs/style.md`; every stage agent reads it.
 5. People get a 2D avatar (`Avatar2D`).
 6. About 1 second of silence between paragraphs; shots inside a paragraph keep their natural pauses (`scripts/pad-gaps.mjs`, paragraph breaks only).
 7. No flicker: no strobes, shake or drifting 1 px lines.
-8. An ambient instrumental music bed under every video, about 18-20 dB below the voice.
+8. Music follows the story curve: one instrumental track per act, crossfaded in the 2 s act breaks, about 18-20 dB below the voice (`MusicCurve`).
 9. Real media where it beats a drawing: short credited clips (`MediaClip`, narration pauses) and photos (`PhotoShot`), sourced by Alex from the media list.
+10. Every video follows the story curve: hook, origins, rise, peak, turn, fall, aftermath (`docs/style.md`, Story curve; `curve.json`, `ChapterMarks`).
 
 ## Rules that keep cost down
 

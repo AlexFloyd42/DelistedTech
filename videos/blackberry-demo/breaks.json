@@ -1,5 +1,6 @@
 {
   "first": "s01",
+  "firstAct": "hook",
   "breaks": [
     {
       "id": "s02",
@@ -20,7 +21,8 @@
       "id": "s05",
       "pauseStart": 9.58,
       "pauseEnd": 10.17,
-      "paragraph": true
+      "paragraph": true,
+      "act": "rise"
     },
     {
       "id": "s06",
@@ -41,7 +43,8 @@
       "id": "s09",
       "pauseStart": 25.81,
       "pauseEnd": 26.32,
-      "paragraph": true
+      "paragraph": true,
+      "act": "turn"
     },
     {
       "id": "s10",
@@ -72,7 +75,8 @@
       "id": "s14",
       "pauseStart": 45.01,
       "pauseEnd": 45.48,
-      "paragraph": true
+      "paragraph": true,
+      "act": "fall"
     },
     {
       "id": "s15",

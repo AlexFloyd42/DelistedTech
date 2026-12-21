@@ -3,11 +3,9 @@
 In 2008, BlackBerry ran the business world. By 2016 it had stopped making its own phones. Here's how the "CrackBerry" went from the pocket of every executive to the back of the drawer.
 
 0:00 The CrackBerry
-0:10 Waterloo, 1984
-0:21 An $80bn company
-0:26 The iPhone arrives
-0:56 One in five to almost nothing
-1:02 Switched off
+0:10 The rise
+0:28 The turn
+0:59 The fall
 
 Sources
 - Smartphone market share: Gartner, worldwide smartphone sales by operating system (2007–2016).

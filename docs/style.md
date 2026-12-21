@@ -11,11 +11,32 @@ Every video follows these rules. They come from Alex (20 December 2026, updated 
 4. **People get a 2D avatar.** Whenever the narration names a person, that shot uses `Avatar2D`: a flat illustrated avatar with name and role. Avatars are drawn in the house style, not AI faces of real people. A credited Commons photo may appear as a secondary element only.
 5. **About 1 second of silence between paragraphs; natural pauses inside a paragraph.** `scripts/pad-gaps.mjs` pads only breaks marked `"paragraph": true` to 1.0 s or more. Shots that split one paragraph keep the take's own pause. The visual cut sits halfway through the gap.
 6. **No flicker.** No strobing or frame-alternating effects (no `frame % n` toggles), no screen shake, no 1 px lines that drift by sub-pixels (keep background grids static), and map strokes at least 1.5 px. Fades and eased moves only. Anything that stays on screen across cuts (the `TimelineRail` progress bar) is rendered once in its own Sequence above the shots, never inside each shot. At a cut the outgoing shot stays opaque and the incoming shot fades in on top, so shared elements never dip.
-7. **Ambient music under every video.** One instrumental bed per video that suits its mood (see Music below), mixed about 18-20 dB under the narration (Remotion volume about 0.13), faded in over 1.5 s and out over the last 1.6 s, lifted slightly on the end card.
+7. **Music follows the story curve.** One instrumental track per act, not one bed under everything (see Story curve and Music below). Mixed about 18-20 dB under the narration (Remotion volume about 0.13, nudged ±2 dB by the act's energy), handed over with a 2.5 s equal-power crossfade in the act break, faded in over 1.5 s and out over the last 1.6 s, lifted slightly on the end card.
 
 When one line names a place, a date and a person, split it into separate scenes, or pick the one the line is about and show the others as labels.
 
 8. **Use real media where it beats a drawing.** Real footage and photos go in where the real thing matters: an iconic moment (a keynote reveal, an advert, a news report), someone saying it on camera, or the actual product, person or building. See Real media below.
+
+9. **Every video follows the story curve.** The script, the pacing, the visuals and the music all follow the company's rise and fall in acts (see Story curve below).
+
+## Story curve (Alex, 21 December 2026)
+
+Every video is told as a curve: the intro gives the whole story in miniature, then the curve drops and starts again from the beginning, climbs to the peak, turns, and falls. Each act has its own music track, so the soundtrack rises and falls with the story.
+
+| Act | Share of runtime (12.5 min) | Energy (start → end) | What the script does | Music |
+| --- | --- | --- | --- | --- |
+| `hook` | 5-8% (40-60 s) | high, flat (0.85) | The whole arc in miniature: the peak, a hint of the fall, the question. Ends on the hook line. | Confident, polished opener; ends on a held chord |
+| `origins` | 10-15% | low, rising (0.25 → 0.45) | The curve drops and starts again: founders, the place, the first product | Sparse and curious: solo piano or plucks, light pulse |
+| `rise` | 15-20% | rising (0.45 → 0.85) | Breakthroughs, growth, milestones (dated `TimelineBeat` run) | Building: percussion and strings join, optimistic |
+| `peak` | 8-12% | top (0.9 → 0.95) | The high point in numbers: value, share, famous users | Full and triumphant, but steady |
+| `turn` | 15-20% | high, slipping (0.9 → 0.6) | The conflict: a competitor, a scandal, a bad bet, denial. Usually where the key clip sits | Tense: low ostinato, ticking percussion, minor key |
+| `fall` | 15-20% | falling (0.55 → 0.15) | The numbers fall, the layoffs, the sale or shutdown | Melancholic and thinning out |
+| `aftermath` | 5-10% | low (0.15), or rising again for a comeback | Where it is now, what it left behind, the closing line | Quiet resolve (or a lift if there is a comeback) |
+
+- Acts can merge in short videos (the 60 s demos use `hook`, `rise`, `turn`, `fall`) and `aftermath` can rise again for a comeback story; the order never changes.
+- Every act break is a paragraph break and gets a 2 s breath (`"act"` on the break in `breaks.json`, padded by `pad-gaps.mjs`), where the music hands over.
+- Visuals follow the curve too: amber and verdigris lead in `origins` to `peak`, brick takes over from `turn`; shots get longer and calmer in `fall`. A `ChapterMark` (the story curve with the current act lit, plus "Part n" and the act's label) shows for 3.6 s at each act break, and the act labels become the YouTube chapters.
+- Files: the script marks acts with `[[act: <id> | <label>]]`; the scene planner writes `videos/<slug>/curve.json` (`acts`: id, label, energy `[start, end]`, music prompt; `endHold`, `crossfade`); `node scripts/music-plan.mjs <slug>` turns it and `cues.json` into `music.json` (one track per act with times and generation length); the composition plays it with `MusicCurve` and `ChapterMarks`.
 
 ## Real media (clips and photos)
 
@@ -59,8 +80,9 @@ Templates live in `src/templates/`. If a template in this table does not exist y
 
 ## Music
 
-- Generate one instrumental bed per video with the ElevenLabs connector (`creative_generate_in_flow`, node_type `music`, model `eleven_music_v2_5`, `instrumental: true`, `duration_seconds` = video length + 5 s, up to the model's limit; loop or chain beds for longer videos). Prompt the sound, not the story: genre, mood, instruments, tempo and how energy evolves. Default: slow ambient documentary underscore, soft synth pads, muted piano pulse, light ticking percussion, no vocals.
-- Save to `public/music/<slug>.mp3`. Cost measured 20 December 2026: 675 credits for 90 s (about 7.5 credits a second).
+- One track per act. Run `node scripts/music-plan.mjs <slug>` after `pad-gaps.mjs`; for each track in `music.json`, generate its `prompt` with the ElevenLabs connector (`creative_generate_in_flow`, node_type `music`, model `eleven_music_v2_5`, `model_parameters: { duration_seconds: generateSeconds, instrumental: true }`, one take) and save it to `public/<rawSrc>`. Run `music-plan.mjs` again: it levels each raw track to -16 LUFS with a single gain (a building track keeps its build) into `public/<src>`.
+- Prompt the sound, not the story: genre, mood, instruments, tempo and how the energy moves across the track (for a building act, say when it should peak: about 2 s before the track's act ends). Keep the key family and tempo close between neighbouring acts so the crossfades sit well.
+- Cost measured 21 December 2026: 7.5 credits a second, the same as one bed. Per-act tracks add about 7 s per act for the crossfade overlaps, so a 12.5 min video with 7 acts is about 800 s, roughly 6,000 credits (about $1.20 at Creator's $22 for 121,000 credits), against about 5,600 for one bed.
 - Licence: commercial online use of Eleven Music needs a paid plan; Starter is "individual use" and excludes "streaming distribution", so move to Creator or above before monetising, or swap in a YouTube Audio Library track (free, cleared for monetised YouTube; credit it if the track asks).
 
 ## Description rule

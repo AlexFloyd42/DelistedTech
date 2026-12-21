@@ -3,6 +3,9 @@ import { AbsoluteFill, Sequence, interpolate, staticFile, useCurrentFrame, useVi
 import { Audio } from "@remotion/media";
 import cues from "../../../videos/blackberry-demo/cues.json";
 import media from "../../../videos/blackberry-demo/media.json";
+import music from "../../../videos/blackberry-demo/music.json";
+import { MusicCurve } from "../../templates/MusicCurve";
+import { ChapterMarks } from "../../templates/ChapterMark";
 import { SceneFade } from "../../components/kit";
 import { KeyboardPhone } from "../../components/devices";
 import { ColdOpen } from "../../scenes/ColdOpen";
@@ -66,19 +69,10 @@ const END_RAIL = ["2016", "2022"];
 
 export type DemoProps = { voiceover: string; music: string };
 
-/** Music bed: fades in, sits about 18 dB under the voice, lifts for the end card, fades out. */
-const clipIn = cues.scenes.c01;
-const clipOut = cues.scenes.s10;
-const musicVolume = (t: number) =>
-  interpolate(t, [0, 1.5, W.lastWord, W.lastWord + 0.8, TOTAL - 1.6, TOTAL], [0, 0.13, 0.13, 0.22, 0.22, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  }) *
-  // duck under real clips so their own audio is clear
-  interpolate(t, [clipIn - 0.3, clipIn + 0.2, clipOut - 0.2, clipOut + 0.3], [1, 0.4, 0.4, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+/** Story-curve music: one track per act, crossfaded at the act breaks, ducked under the clip. */
+const ducks = [{ from: cues.scenes.c01, to: cues.scenes.s10 }];
 
-
-export const BlackBerryDemo: React.FC<DemoProps> = ({ voiceover, music }) => {
+export const BlackBerryDemo: React.FC<DemoProps> = ({ voiceover, music: musicOn }) => {
   const { fps } = useVideoConfig();
 
   const shot = (id: Id, render: (r: (abs: number) => number, dur: number) => React.ReactNode) => {
@@ -198,8 +192,10 @@ export const BlackBerryDemo: React.FC<DemoProps> = ({ voiceover, music }) => {
       {/* Progress rails: one persistent rail per run of timeline shots, above the shots, so it never crossfades with itself */}
       {rail(["s05", "s06", "s07", "s08"], ORIGIN_RAIL, [cues.scenes.s05, cues.scenes.s07, cues.scenes.s08], C.amber)}
       {rail(["s15", "s16"], END_RAIL, [cues.scenes.s15, cues.scenes.s16], C.brick)}
+      {/* Story-curve chapter marks at each act break */}
+      <ChapterMarks acts={music.tracks.map((t) => ({ id: t.act, label: t.label, start: t.start, end: t.end, energy: t.energy }))} total={TOTAL} />
       {voiceover ? <Audio src={staticFile(voiceover)} /> : null}
-      {music ? <Audio src={staticFile(music)} volume={(f) => musicVolume(f / fps)} /> : null}
+      {musicOn ? <MusicCurve tracks={music.tracks} total={TOTAL} crossfade={music.crossfade} ducks={ducks} liftAt={W.lastWord + 0.4} /> : null}
     </AbsoluteFill>
   );
 };
