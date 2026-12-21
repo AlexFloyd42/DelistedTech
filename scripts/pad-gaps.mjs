@@ -15,6 +15,11 @@
 // Paragraph breaks become at least paragraphGapSeconds of silence. Other breaks
 // keep the take's own pause (a "minGap" on a break overrides this for that break).
 //
+// Story-curve acts: put "act": "<act id>" on the break where a new act begins
+// (and "firstAct" at the top level). An act break is a paragraph break that
+// becomes at least ACT_GAP (2 s) of silence, so the music can hand over to the
+// next act's track in the breath. cues.json then gets "acts": { "<id>": seconds }.
+//
 // Real-media clips: put "clip": { "id": "c01", "seconds": 7.2 } on the break the
 // clip sits in. The script inserts that much extra silence (plus a paragraph gap),
 // and cues.json gets a scene "c01" that starts in the pause and lasts exactly
@@ -39,7 +44,8 @@ if (!inMp3 || !breaksPath || !outMp3 || !cuesPath) {
 const minGap = Number(minGapArg ?? 1);
 const cutAt = Number(cutAtArg ?? 0.5);
 
-const { first, breaks } = JSON.parse(readFileSync(breaksPath, "utf8"));
+const ACT_GAP = 2;
+const { first, firstAct, breaks } = JSON.parse(readFileSync(breaksPath, "utf8"));
 const duration = Number(
   execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", inMp3]).toString().trim(),
 );
@@ -60,13 +66,14 @@ const filters = [];
 const labels = [];
 const scenes = { [first]: 0 };
 const speech = { [first]: 0 };
+const acts = firstAct ? { [firstAct]: 0 } : {};
 const shifts = []; // { from: original seconds, add: seconds } to move any original timestamp
 let cursor = 0; // position in the source
 let shift = 0; // seconds added so far
 
 breaks.forEach((b, i) => {
   const gap = b.pauseEnd - b.pauseStart;
-  const want = b.minGap ?? (b.paragraph || b.clip ? minGap : 0);
+  const want = Math.max(b.minGap ?? (b.paragraph || b.clip || b.act ? minGap : 0), b.act ? ACT_GAP : 0);
   // A clip break also inserts the clip's own length of silence, so the clip plays with its own audio.
   const clipLen = b.clip ? Number(b.clip.seconds) : 0;
   const extra = Math.max(0, want - gap) + clipLen;
@@ -89,6 +96,7 @@ breaks.forEach((b, i) => {
   } else {
     scenes[b.id] = +(newStart + newGap * cutAt).toFixed(2);
   }
+  if (b.act) acts[b.act] = scenes[b.id];
   shift += extra;
   shifts.push({ from: +mid.toFixed(3), add: +shift.toFixed(3) });
   speech[b.id] = +(b.pauseEnd + shift).toFixed(2);
@@ -110,5 +118,5 @@ execFileSync(
 const total = Number(
   execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", outMp3]).toString().trim(),
 );
-writeFileSync(cuesPath, JSON.stringify({ total: +total.toFixed(2), minGap, scenes, speech, shifts }, null, 2) + "\n");
-console.log(`Padded ${breaks.filter((b) => b.paragraph || b.minGap || b.clip).length} of ${breaks.length} breaks, added ${shift.toFixed(2)} s. ${duration.toFixed(2)} s -> ${total.toFixed(2)} s. Cues: ${cuesPath}`);
+writeFileSync(cuesPath, JSON.stringify({ total: +total.toFixed(2), minGap, scenes, speech, shifts, ...(Object.keys(acts).length ? { acts } : {}) }, null, 2) + "\n");
+console.log(`Padded ${breaks.filter((b) => b.paragraph || b.minGap || b.clip || b.act).length} of ${breaks.length} breaks, added ${shift.toFixed(2)} s. ${duration.toFixed(2)} s -> ${total.toFixed(2)} s. Cues: ${cuesPath}`);

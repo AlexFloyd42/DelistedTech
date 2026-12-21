@@ -1,0 +1,31 @@
+{
+  "slug": "blackberry-demo",
+  "endHold": 3.2,
+  "crossfade": 2.5,
+  "acts": [
+    {
+      "id": "hook",
+      "label": "The CrackBerry",
+      "energy": [0.85, 0.85],
+      "music": "Confident, sleek modern documentary opener. Pulsing synth arpeggio, tight muted electronic drums, warm bass, bright major key, 108 bpm. Steady energy throughout, ends on a held chord. Instrumental, no vocals."
+    },
+    {
+      "id": "rise",
+      "label": "The rise",
+      "energy": [0.3, 0.95],
+      "music": "Starts sparse and quiet with a single soft piano motif over warm pads, then builds steadily: light pulse percussion enters, then strings and a driving synth bass, swelling to an optimistic, triumphant peak in the final seconds. Major key, 100 bpm. Instrumental, no vocals."
+    },
+    {
+      "id": "turn",
+      "label": "The turn",
+      "energy": [0.9, 0.55],
+      "music": "Tense suspense underscore. Low pulsing bass ostinato, ticking clock-like percussion, uneasy staccato strings, dark minor key, 96 bpm. Restless and steady, no big drops, slowly darkening. Instrumental, no vocals."
+    },
+    {
+      "id": "fall",
+      "label": "The fall",
+      "energy": [0.45, 0.1],
+      "music": "Melancholic sparse ambient. Slow descending piano notes, cold reverb-heavy pads, distant low drone, minor key, 68 bpm. Gradually thins out and fades into a soft, unresolved final chord. Instrumental, no vocals."
+    }
+  ]
+}
