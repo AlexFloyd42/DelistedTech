@@ -14,3 +14,7 @@ Subagent total so far: 533,708 tokens (stages 2-4). Main-session orchestration n
 | 8b Bespoke templates | main session (Opus 5.5) | (main) | ~10 | ~15 m | 6 new reusable templates |
 | 6 Voiceover + cues | main (MCP) + Sonnet 5.5 / medium | 95,811 | 6 | 1 m 22 s | VO 648.6 s raw, 4,682 credits; padded 732.3 s; music 7 tracks 5,910 credits; s20 cut fixed from transcript |
 | 10 Description | Haiku 5.5 / low | 109,582 | 7 | 21 s | chapters + credits |
+| 9 Render + QA | cloud render (42 min, 4 cores) + Sonnet 5.5 / low QA | 93,883 | 15 | 2 m 14 s | flicker clean; loudness -23.7 LUFS fixed to -14.1 by two-pass loudnorm on audio only |
+
+Subagent total: 1,357,609 tokens across stages 2-10 (plus main-session orchestration, not split out).
+ElevenLabs: voice 4,682 + music 5,910 = 10,592 credits.
