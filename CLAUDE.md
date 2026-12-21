@@ -13,16 +13,18 @@ Run the main session on **Opus 5.5, effort medium** (`/model opus`, `/effort med
 | 3 | Fact-check | `fact-checker` | Opus 5.5 | high | `facts.json` |
 | 4 | Script | `scriptwriter` | Opus 5.5 | high | `script.md` |
 | — | **Human: approve script** | | | | |
-| 5 | Scene plan | `scene-planner` | Opus 5.5 | medium | `scenes.json` |
+| 5 | Scene plan + media list | `scene-planner` | Opus 5.5 | medium | `scenes.json`, `media.json` |
+| 5b | Shopping list | main session runs `node scripts/media-list.mjs <slug>` | — | — | `media.md`, drop folder |
+| — | **Human: source clips and photos** into `/mnt/project-files/media/<slug>/` | | | | |
 | 6 | Voiceover, paragraph gaps, cues, music | `voiceover` | Haiku 5.5 | low | `public/vo/<slug>.mp3`, `cues.json`, `public/music/<slug>.mp3` |
-| 7 | Images | `image-sourcer` | Sonnet 5.5 | low | `public/img/<slug>/`, `images.json` |
+| 7 | Ingest media | main session runs `node scripts/ingest-media.mjs <slug>`, then `pad-gaps.mjs` again | — | — | `public/media/<slug>/`, updated `media.json` |
 | 8a | Template scenes | `scene-coder` | Sonnet 5.5 | high | `src/videos/<slug>/` |
 | 8b | Bespoke scenes | main session | Opus 5.5 | high (`/effort high`) | `src/videos/<slug>/` |
 | 9 | Render + QA | `render-qa` | Sonnet 5.5 | low | `out/<slug>.mp4` |
 | — | **Human: watch and approve** | | | | |
 | 10 | Description | `describer` | Haiku 5.5 | low | `description.md` |
 
-Stages 6 and 7 can run in parallel. Agent definitions are in `.claude/agents/`.
+Stage 6 can run while Alex sources media; stage 8 builds with placeholders until stage 7 runs. Agent definitions are in `.claude/agents/` (`image-sourcer` is now only a fallback for Commons photos Alex asks Claude to find).
 
 ## Build rules (every video)
 
@@ -36,6 +38,7 @@ Full detail in `docs/style.md`; every stage agent reads it.
 6. About 1 second of silence between paragraphs; shots inside a paragraph keep their natural pauses (`scripts/pad-gaps.mjs`, paragraph breaks only).
 7. No flicker: no strobes, shake or drifting 1 px lines.
 8. An ambient instrumental music bed under every video, about 18-20 dB below the voice.
+9. Real media where it beats a drawing: short credited clips (`MediaClip`, narration pauses) and photos (`PhotoShot`), sourced by Alex from the media list.
 
 ## Rules that keep cost down
 

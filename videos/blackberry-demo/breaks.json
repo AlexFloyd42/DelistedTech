@@ -1,21 +1,94 @@
 {
   "first": "s01",
   "breaks": [
-    { "id": "s02", "pauseStart": 3.65, "pauseEnd": 4.07 },
-    { "id": "s03", "pauseStart": 5.19, "pauseEnd": 5.55 },
-    { "id": "s04", "pauseStart": 7.19, "pauseEnd": 7.67 },
-    { "id": "s05", "pauseStart": 9.58, "pauseEnd": 10.17, "paragraph": true },
-    { "id": "s06", "pauseStart": 13.28, "pauseEnd": 13.47 },
-    { "id": "s07", "pauseStart": 15.94, "pauseEnd": 16.54 },
-    { "id": "s08", "pauseStart": 20.66, "pauseEnd": 21.09 },
-    { "id": "s09", "pauseStart": 25.81, "pauseEnd": 26.32, "paragraph": true },
-    { "id": "s10", "pauseStart": 29.29, "pauseEnd": 29.79 },
-    { "id": "s11", "pauseStart": 32.08, "pauseEnd": 32.62 },
-    { "id": "s12", "pauseStart": 36.86, "pauseEnd": 37.33, "paragraph": true },
-    { "id": "s13", "pauseStart": 40.93, "pauseEnd": 41.49 },
-    { "id": "s14", "pauseStart": 45.01, "pauseEnd": 45.48, "paragraph": true },
-    { "id": "s15", "pauseStart": 50.42, "pauseEnd": 51.01 },
-    { "id": "s16", "pauseStart": 54.06, "pauseEnd": 54.36 },
-    { "id": "s17", "pauseStart": 58.37, "pauseEnd": 58.96, "paragraph": true }
+    {
+      "id": "s02",
+      "pauseStart": 3.65,
+      "pauseEnd": 4.07
+    },
+    {
+      "id": "s03",
+      "pauseStart": 5.19,
+      "pauseEnd": 5.55
+    },
+    {
+      "id": "s04",
+      "pauseStart": 7.19,
+      "pauseEnd": 7.67
+    },
+    {
+      "id": "s05",
+      "pauseStart": 9.58,
+      "pauseEnd": 10.17,
+      "paragraph": true
+    },
+    {
+      "id": "s06",
+      "pauseStart": 13.28,
+      "pauseEnd": 13.47
+    },
+    {
+      "id": "s07",
+      "pauseStart": 15.94,
+      "pauseEnd": 16.54
+    },
+    {
+      "id": "s08",
+      "pauseStart": 20.66,
+      "pauseEnd": 21.09
+    },
+    {
+      "id": "s09",
+      "pauseStart": 25.81,
+      "pauseEnd": 26.32,
+      "paragraph": true
+    },
+    {
+      "id": "s10",
+      "pauseStart": 29.29,
+      "pauseEnd": 29.79,
+      "clip": {
+        "id": "c01",
+        "seconds": 7
+      }
+    },
+    {
+      "id": "s11",
+      "pauseStart": 32.08,
+      "pauseEnd": 32.62
+    },
+    {
+      "id": "s12",
+      "pauseStart": 36.86,
+      "pauseEnd": 37.33,
+      "paragraph": true
+    },
+    {
+      "id": "s13",
+      "pauseStart": 40.93,
+      "pauseEnd": 41.49
+    },
+    {
+      "id": "s14",
+      "pauseStart": 45.01,
+      "pauseEnd": 45.48,
+      "paragraph": true
+    },
+    {
+      "id": "s15",
+      "pauseStart": 50.42,
+      "pauseEnd": 51.01
+    },
+    {
+      "id": "s16",
+      "pauseStart": 54.06,
+      "pauseEnd": 54.36
+    },
+    {
+      "id": "s17",
+      "pauseStart": 58.37,
+      "pauseEnd": 58.96,
+      "paragraph": true
+    }
   ]
 }
