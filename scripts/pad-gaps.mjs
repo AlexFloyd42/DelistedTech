@@ -14,6 +14,11 @@
 //
 // Paragraph breaks become at least paragraphGapSeconds of silence. Other breaks
 // keep the take's own pause (a "minGap" on a break overrides this for that break).
+//
+// Real-media clips: put "clip": { "id": "c01", "seconds": 7.2 } on the break the
+// clip sits in. The script inserts that much extra silence (plus a paragraph gap),
+// and cues.json gets a scene "c01" that starts in the pause and lasts exactly
+// "seconds", so the clip plays with its own audio and narration resumes after it.
 // The scene's cue (the visual cut) is placed at cutAt × the gap, so the old shot
 // settles and the new shot is on screen before its narration starts.
 //
@@ -61,8 +66,10 @@ let shift = 0; // seconds added so far
 
 breaks.forEach((b, i) => {
   const gap = b.pauseEnd - b.pauseStart;
-  const want = b.minGap ?? (b.paragraph ? minGap : 0);
-  const extra = Math.max(0, want - gap);
+  const want = b.minGap ?? (b.paragraph || b.clip ? minGap : 0);
+  // A clip break also inserts the clip's own length of silence, so the clip plays with its own audio.
+  const clipLen = b.clip ? Number(b.clip.seconds) : 0;
+  const extra = Math.max(0, want - gap) + clipLen;
   const mid = (b.pauseStart + b.pauseEnd) / 2;
 
   filters.push(`[0:a]atrim=start=${cursor}:end=${mid},asetpts=PTS-STARTPTS[a${i}]`);
@@ -73,8 +80,15 @@ breaks.forEach((b, i) => {
   }
 
   const newStart = b.pauseStart + shift;
-  const newGap = gap + extra;
-  scenes[b.id] = +(newStart + newGap * cutAt).toFixed(2);
+  const newGap = gap + extra - clipLen;
+  if (b.clip) {
+    // cut into the clip halfway through the lead-in pause, cut out of it the same distance before speech resumes
+    scenes[b.clip.id] = +(newStart + newGap * cutAt).toFixed(2);
+    scenes[b.id] = +(scenes[b.clip.id] + clipLen).toFixed(2);
+    speech[b.clip.id] = scenes[b.clip.id];
+  } else {
+    scenes[b.id] = +(newStart + newGap * cutAt).toFixed(2);
+  }
   shift += extra;
   shifts.push({ from: +mid.toFixed(3), add: +shift.toFixed(3) });
   speech[b.id] = +(b.pauseEnd + shift).toFixed(2);
@@ -97,4 +111,4 @@ const total = Number(
   execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", outMp3]).toString().trim(),
 );
 writeFileSync(cuesPath, JSON.stringify({ total: +total.toFixed(2), minGap, scenes, speech, shifts }, null, 2) + "\n");
-console.log(`Padded ${breaks.filter((b) => b.paragraph || b.minGap).length} of ${breaks.length} breaks, added ${shift.toFixed(2)} s. ${duration.toFixed(2)} s -> ${total.toFixed(2)} s. Cues: ${cuesPath}`);
+console.log(`Padded ${breaks.filter((b) => b.paragraph || b.minGap || b.clip).length} of ${breaks.length} breaks, added ${shift.toFixed(2)} s. ${duration.toFixed(2)} s -> ${total.toFixed(2)} s. Cues: ${cuesPath}`);

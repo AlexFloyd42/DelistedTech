@@ -16,6 +16,10 @@ Apply the build rules from `docs/style.md`:
 - Sequences of events → one `TimelineBeat` per scene, with `props.index` and `props.of` for the progress rail.
 - Every scene must carry visible motion for its whole length (push, parallax or staggered entries); note it in `props.motion`.
 
+Real media: every `clip:` tag becomes its own scene (`c01`, `c02`, ... right after the scene it follows) using `MediaClip`, and every `photo:` tag uses `PhotoShot` or a `PhotoCard` beside the scene's main template. Also write `videos/<slug>/media.json`:
+`{ "slug", "dropFolder": "/mnt/project-files/media/<slug>/", "items": [ { "id": "c01"|"i01", "type": "clip"|"image", "scene", "what", "find", "source", "seconds" (clips, 5-10), "start": null, "end": null, "credit": "", "url": "", "ready": false } ] }`.
+`find` says exactly what to look for (the quote or moment, the angle, the era); `source` suggests where (an official channel, Wikimedia Commons, a press archive). Do not guess timestamps you have not checked.
+
 Use an existing template wherever one fits. If the template the rules call for is not in `src/templates/` yet, set `"bespoke": true` and `"note": "template missing: <Name>"`. Otherwise set `"bespoke": true` only when no template can show the beat, and say why in `"note"`.
 
-Reply in at most 6 lines: scene count, templates used, missing templates, the bespoke scenes.
+Reply in at most 6 lines: scene count, templates used, missing templates, the bespoke scenes, media items (clips, photos).

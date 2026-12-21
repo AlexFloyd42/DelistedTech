@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Audio } from "@remotion/media";
 import cues from "../../../videos/blackberry-demo/cues.json";
+import media from "../../../videos/blackberry-demo/media.json";
 import { SceneFade } from "../../components/kit";
 import { KeyboardPhone } from "../../components/devices";
 import { ColdOpen } from "../../scenes/ColdOpen";
@@ -14,6 +15,9 @@ import { MotionMap } from "../../templates/MotionMap";
 import { Avatar2D } from "../../templates/Avatar2D";
 import { TimelineRail } from "../../templates/TimelineBeat";
 import { Institution } from "../../templates/Institution";
+import { MediaClip } from "../../templates/MediaClip";
+import { PhotoShot } from "../../templates/PhotoShot";
+import { PhotoCard } from "../../components/PhotoCard";
 import { C } from "../../theme";
 
 /** Seconds the end card holds after the last word */
@@ -52,17 +56,26 @@ const W = {
   lastWord: at(62.37),
 };
 
+/** Real media supplied for this video (videos/blackberry-demo/media.json); undefined until ingested */
+type MediaItem = { id: string; ready?: boolean; src?: string; credit?: string; what: string };
+const M = (id: string) => (media.items as MediaItem[]).find((i) => i.id === id);
+const ready = (id: string) => (M(id)?.ready ? M(id) : undefined);
+
 const ORIGIN_RAIL = ["1984", "1999", "2008"];
 const END_RAIL = ["2016", "2022"];
 
 export type DemoProps = { voiceover: string; music: string };
 
 /** Music bed: fades in, sits about 18 dB under the voice, lifts for the end card, fades out. */
+const clipIn = cues.scenes.c01;
+const clipOut = cues.scenes.s10;
 const musicVolume = (t: number) =>
   interpolate(t, [0, 1.5, W.lastWord, W.lastWord + 0.8, TOTAL - 1.6, TOTAL], [0, 0.13, 0.13, 0.22, 0.22, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-  });
+  }) *
+  // duck under real clips so their own audio is clear
+  interpolate(t, [clipIn - 0.3, clipIn + 0.2, clipOut - 0.2, clipOut + 0.3], [1, 0.4, 0.4, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
 
 export const BlackBerryDemo: React.FC<DemoProps> = ({ voiceover, music }) => {
@@ -104,20 +117,24 @@ export const BlackBerryDemo: React.FC<DemoProps> = ({ voiceover, music }) => {
         <CalendarDate year={2008} at={r(W.y2008)} eyebrow="The business world" caption="One gadget ran it" side={<KeyboardPhone width={220} glow={0.4} />} />
       ))}
       {/* s02 "Presidents carried it." */}
-      {shot("s02", () => (
+      {shot("s02", () =>
+        ready("i02") ? (
+          <PhotoShot src={ready("i02")!.src} caption="Presidents carried one" credit={ready("i02")!.credit} focus={[50, 35]} />
+        ) : (
         <Avatar2D
           enterAt={0.1}
           people={[{ name: "Presidents", role: "carried one", hair: "short", hairColour: "#8a8f96", skin: "#C98E64", suit: "#1f2a3a", tie: C.brick, holding: <KeyboardPhone width={90} glow={0.5} /> }]}
           eyebrow="Who used it"
         />
-      ))}
+        ),
+      )}
       {/* s03 "Wall Street couldn't put it down." (an institution, not a place: bank visual) */}
       {shot("s03", () => (
         <Institution kind="bank" name="Wall Street" sub="couldn't put it down" sign="Stock Exchange" at={0.3} ticker={["BLACKBERRY ▲", "MARKETS OPEN", "EMAIL ON THE MOVE"]} />
       ))}
       {/* s04 "People called it the CrackBerry." */}
       {shot("s04", (r, dur) => (
-        <ColdOpen showChips={false} dur={dur} presidents={past} wallStreet={past} crackberry={r(W.crackberry)} />
+        <ColdOpen showChips={false} dur={dur} presidents={past} wallStreet={past} crackberry={r(W.crackberry)} photo={ready("i01")?.src ? staticFile(ready("i01")!.src!) : undefined} credit={ready("i01")?.credit} />
       ))}
       {/* s05 "It started in Waterloo, Canada, in 1984," (a place: map) */}
       {shot("s05", (r) => (
@@ -129,7 +146,7 @@ export const BlackBerryDemo: React.FC<DemoProps> = ({ voiceover, music }) => {
       ))}
       {/* s07 "In 1999 its email pager put the office in your pocket." */}
       {shot("s07", (r) => (
-          <CalendarDate year={1999} at={r(cues.speech.s07) + 0.3} caption="The BlackBerry email pager" sub="The office, in your pocket" side={<KeyboardPhone width={200} glow={0.5} />} />
+          <CalendarDate year={1999} at={r(cues.speech.s07) + 0.3} caption="The BlackBerry email pager" sub="The office, in your pocket" side={ready("i03") ? <PhotoCard src={staticFile(ready("i03")!.src!)} caption="BlackBerry 850, 1999" credit={ready("i03")!.credit} width={300} tilt={2} /> : <KeyboardPhone width={200} glow={0.5} />} />
       ))}
       {/* s08 "By June 2008, the company was worth more than eighty billion dollars." */}
       {shot("s08", (r) => (
@@ -138,6 +155,10 @@ export const BlackBerryDemo: React.FC<DemoProps> = ({ voiceover, music }) => {
       {/* s09 "But a year earlier, Apple had unveiled the iPhone." */}
       {shot("s09", (r) => (
         <LineUp iphone={r(W.iphone)} noKeyboard={99} browser={99} toy={99} wrong={99} apps={99} android={99} officeToo={99} />
+      ))}
+      {/* c01 real footage: Jobs unveils the iPhone. Narration pauses; the clip plays with its own audio. */}
+      {shot("c01", () => (
+        <MediaClip src={ready("c01")?.src} caption="Steve Jobs unveils the iPhone" credit={ready("c01")?.credit || undefined} eyebrow="9 January 2007 · Macworld" need={M("c01")?.what} />
       ))}
       {/* s10 "No keyboard. A real web browser." */}
       {shot("s10", (r) => (

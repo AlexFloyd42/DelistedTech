@@ -15,6 +15,17 @@ Every video follows these rules. They come from Alex (20 December 2026, updated 
 
 When one line names a place, a date and a person, split it into separate scenes, or pick the one the line is about and show the others as labels.
 
+8. **Use real media where it beats a drawing.** Real footage and photos go in where the real thing matters: an iconic moment (a keynote reveal, an advert, a news report), someone saying it on camera, or the actual product, person or building. See Real media below.
+
+## Real media (clips and photos)
+
+- **Who sources it:** Alex. The scene planner writes `videos/<slug>/media.json`; `node scripts/media-list.mjs <slug>` turns it into a shopping list (`media.md`, also copied to the drop folder `/mnt/project-files/media/<slug>/MEDIA-NEEDED.md`). Alex drops files named by id (`c01.mp4`, `i01.jpg`) and gives the credit and link for each.
+- **Ingest:** `node scripts/ingest-media.mjs <slug>` trims clips (start/end), normalises them (1920x1080, 30 fps, -20 LUFS), converts photos, marks them ready and resizes clip slots in `breaks.json`. Then re-run `pad-gaps.mjs`. Anything missing renders as a labelled placeholder.
+- **How much:** roughly one clip every 2-3 minutes and a photo wherever the real object, person or place is the point. Clips 5-10 s each, never more than about 10% of runtime: short, credited, and talked around keeps the use transformative and lowers Content ID risk.
+- **Clips:** `MediaClip`, framed on the ink ground with caption and "Source:" credit. Narration pauses: the clip sits in its own slot (`"clip": { "id", "seconds" }` on its break in `breaks.json`), plays its own audio, and the music ducks under it.
+- **Photos:** `PhotoShot` (full-bleed with a slow push, or a framed print) or `PhotoCard` beside a calendar or label, always with a "Photo:" credit. A real photo of a person can replace their `Avatar2D` shot; draw the avatar only when no usable photo exists.
+- **Credits:** every item's credit and link go in `media.json` and from there into the description.
+
 ## Pacing that follows from the rules
 
 - A scene is one talking point: usually 1 to 3 sentences. A paragraph can span several short shots.
@@ -32,7 +43,9 @@ When one line names a place, a date and a person, split it into separate scenes,
 | A sequence of events | one shot per event + `TimelineRail` | One event per shot; one persistent `TimelineRail` spans the run of shots |
 | A number | `KineticNumber` | Counts up to the spoken value |
 | A trend or share | `BarLineChart` | Axes, then data, then label |
-| A product | `PhotoCard` or `LineUp` | Credited Commons image |
+| A product | `PhotoCard`, `PhotoShot` or `LineUp` | Real photo from media.json when supplied |
+| An iconic real moment (keynote, advert, interview, news) | `MediaClip` | 5-10 s, own audio, narration pauses |
+| A real photo of a person, place or thing | `PhotoShot` | Full-bleed or framed print, credited |
 | A quote | `QuoteCard` | Avatar2D of the speaker beside it |
 
 Templates live in `src/templates/`. If a template in this table does not exist yet, the scene planner marks the scene `"bespoke": true` with `"note": "template missing: <Name>"`, and the main session builds the template once in `src/templates/` so every later video can reuse it.
