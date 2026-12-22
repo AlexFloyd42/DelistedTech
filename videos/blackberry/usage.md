@@ -18,3 +18,5 @@ Subagent total so far: 533,708 tokens (stages 2-4). Main-session orchestration n
 
 Subagent total: 1,357,609 tokens across stages 2-10 (plus main-session orchestration, not split out).
 ElevenLabs: voice 4,682 + music 5,910 = 10,592 credits.
+| 11 Revision (Alex review 22 Dec) | Opus 5.5 / medium, 9 new templates + re-plan | 269,561 | 81 | 16 m 38 s | calendars 18 to 10, buildings 15 to 2, avatar-first |
+| 12 Re-render | single-threaded (--concurrency=1), 36 min | - | - | - | first parallel render dropped the StockBoard caption on random frames |
