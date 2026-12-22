@@ -16,7 +16,7 @@ Apply the build rules from `docs/style.md`:
 - The first shot of each person is their `Avatar2D`, hook included. A `photo:` of a person goes in a later shot, never before their avatar.
 - Variety (build rule 9a): after drafting, count templates. No template above about 12% of shots, none twice in a row outside a TimelineBeat run, no repeated three-template sequence, and at least one story-specific animated scene per act. A date is often better shown as what happened on it; a calendar only when the date itself is the point. Fix the plan before writing it, and list the counts in your reply.
 - Sequences of events → one `TimelineBeat` per scene, with `props.index` and `props.of` for the progress rail.
-- Every scene must carry visible motion for its whole length (push, parallax or staggered entries); note it in `props.motion`.
+- Every scene must carry visible motion for its whole length, and a new animation beat at least every 4-5 s of narration (build rule 9b): one beat per sentence where possible, landing at the sentence's natural pause. List them in `props.beats` (what appears and on which sentence); a slow push alone does not count.
 
 Real media: every `clip:` tag becomes its own scene (`c01`, `c02`, ... right after the scene it follows) using `MediaClip`, and every `photo:` tag uses `PhotoShot` or a `PhotoCard` beside the scene's main template. Also write `videos/<slug>/media.json`:
 `{ "slug", "dropFolder": "/mnt/project-files/media/<slug>/", "items": [ { "id": "c01"|"i01", "type": "clip"|"image", "scene", "what", "find", "source", "seconds" (clips, 5-10), "start": null, "end": null, "credit": "", "url": "", "ready": false } ] }`.

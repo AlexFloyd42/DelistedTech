@@ -19,6 +19,8 @@ When one line names a place, a date and a person, split it into separate scenes,
 
 9a. **Keep the visuals varied (Alex, 22 Dec 2026).** Don't fall into a loop of calendar, map, photo and building. No template may carry more than about 12% of the shots (about 10 in a 90-shot video), the same template never runs in two shots back to back outside a `TimelineBeat` run, and no run of three templates repeats in the same order. Every act needs at least one scene built for that story (a product demo on an animated device, a courtroom, a newsroom, a network failing), not just a template with new labels. Each video should add at least two new reusable templates to `src/templates/`. When a beat is about how something worked or felt (messaging, a lawsuit, an outage), animate the thing itself rather than a date or a building.
 
+9b. **No visual dead time (Alex, 22 Dec 2026).** While the narrator is speaking, the picture must keep changing: almost every sentence gets its own animation beat, and no more than about 4-5 seconds of narration may pass with the same finished picture on screen (a held photo, a finished animation, static text). Media clips are exempt; the rule resumes when the clip ends. Long shots get timed beats at the natural pauses in the narration (a new element, a re-frame onto a detail, a callout, a count, a second visual for the second sentence), not just a slow push. Check every render with `node scripts/dead-time.mjs <video> <vo.mp3> <cues.json> 5`, which lists every stretch over the limit and exits non-zero if any remain.
+
 9. **Every video follows the story curve.** The script, the pacing, the visuals and the music all follow the company's rise and fall in acts (see Story curve below).
 
 ## Story curve (Alex, 21 December 2026)
