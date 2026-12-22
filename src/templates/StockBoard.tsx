@@ -1,6 +1,6 @@
 import React from "react";
 import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { Eyebrow, Ground, usePop } from "../components/kit";
+import { Eyebrow, Ground } from "../components/kit";
 import { C, F } from "../theme";
 
 export type BoardRow = { ticker: string; price?: string; change?: string; dir?: "up" | "down" | "flat" };
@@ -49,7 +49,7 @@ export const StockBoard: React.FC<StockBoardProps> = ({ exchange, highlight, row
   const board = ease(0, 0.8);
   const hl = ease(at, 0.6);
   const count = ease(at, 1.6);
-  const label = usePop(at + 0.2);
+  const label = ease(at + 0.2, 0.6);
   const all = [...rows.slice(0, 3), highlight, ...rows.slice(3, 6)];
   const hIndex = Math.min(3, rows.length);
   const tape = [highlight, ...rows].map((r) => `${r.ticker} ${r.price ?? ""} ${arrow(r.dir)}`).join("      ") + "      ";
