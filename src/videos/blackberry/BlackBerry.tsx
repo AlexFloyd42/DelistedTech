@@ -6,20 +6,29 @@ import curve from "../../../videos/blackberry/curve.json";
 import musicJson from "../../../videos/blackberry/music.json";
 import scenesJson from "../../../videos/blackberry/scenes.json";
 import { SceneFade } from "../../components/kit";
-import { Avatar2D, type Avatar2DProps } from "../../templates/Avatar2D";
+import { Acquisition, type AcquisitionProps } from "../../templates/Acquisition";
+import { Avatar2D, AvatarFigure, type Avatar2DProps, type Person } from "../../templates/Avatar2D";
 import { BarLineChart, type Callout } from "../../templates/BarLineChart";
 import { CalendarDate, type CalendarDateProps } from "../../templates/CalendarDate";
+import { CellTower, type CellTowerProps } from "../../templates/CellTower";
 import { ChapterMarks } from "../../templates/ChapterMark";
+import { Courtroom, type CourtroomProps } from "../../templates/Courtroom";
+import { DeviceScreen, type DeviceScreenProps } from "../../templates/DeviceScreen";
+import { Factory, type FactoryProps } from "../../templates/Factory";
 import { FilmTitleCard, type FilmTitleCardProps } from "../../templates/FilmTitleCard";
+import { Headline, type HeadlineProps } from "../../templates/Headline";
 import { Institution, type InstitutionProps } from "../../templates/Institution";
 import { KineticNumber, type KineticNumberProps } from "../../templates/KineticNumber";
 import { KineticText, type KineticTextProps } from "../../templates/KineticText";
 import { MediaClip, type MediaClipProps } from "../../templates/MediaClip";
 import { MotionMap, type MotionMapProps } from "../../templates/MotionMap";
 import { MusicCurve } from "../../templates/MusicCurve";
+import { NetworkOutage, type NetworkOutageProps } from "../../templates/NetworkOutage";
 import { PhotoShot, type PhotoShotProps } from "../../templates/PhotoShot";
 import { PushDiagram, type PushDiagramProps } from "../../templates/PushDiagram";
 import { QuoteCard, type QuoteCardProps } from "../../templates/QuoteCard";
+import { RulingStamp, type RulingStampProps } from "../../templates/RulingStamp";
+import { StockBoard, type StockBoardProps } from "../../templates/StockBoard";
 import { TimelineRail } from "../../templates/TimelineBeat";
 import { C } from "../../theme";
 import { OS_ROWS, OS_SERIES, OS_SOURCE } from "./osShare";
@@ -74,7 +83,7 @@ const TWEAKS: Record<string, (c: Ctx) => Props> = {
   s13: () => ({ fromCenter: [-80.5, 43.5], fromScale: 500 }),
   s19: (c) => ({ at: [c.mid(0.31), c.mid(0.41), c.mid(0.5)] }),
   s36: (c) => ({ saysAt: c.mid(0.45) }),
-  s38: (c) => ({ at: c.mid(0.55) }),
+  s38: (c) => ({ at: c.mid(0.55), labelAt: c.at }),
   s50: (c) => ({ at: [c.at, c.mid(0.55)] }),
   s53: (c) => ({ saysAt: c.mid(0.45) }),
   s54: (c) => ({ saysAt: c.mid(0.5) }),
@@ -148,8 +157,30 @@ const renderTemplate = (template: string, raw: Props, c: Ctx): React.ReactNode =
       return <KineticText {...(p as KineticTextProps)} />;
     case "KineticNumber":
       return <KineticNumber at={c.at} {...(p as KineticNumberProps)} />;
-    case "QuoteCard":
-      return <QuoteCard {...(p as QuoteCardProps)} />;
+    case "QuoteCard": {
+      // a speaker who has already been introduced stands beside their quote
+      const q = p as QuoteCardProps & { speaker?: Person };
+      const { speaker, ...rest } = q;
+      return <QuoteCard {...rest} side={speaker ? <AvatarFigure p={speaker} size={360} /> : undefined} />;
+    }
+    case "DeviceScreen":
+      return <DeviceScreen at={c.at} railClear={c.timeline} {...(p as DeviceScreenProps)} />;
+    case "Courtroom":
+      return <Courtroom at={c.at} railClear={c.timeline} {...(p as CourtroomProps)} />;
+    case "CellTower":
+      return <CellTower at={c.at} {...(p as CellTowerProps)} />;
+    case "StockBoard":
+      return <StockBoard at={c.at} {...(p as StockBoardProps)} />;
+    case "Headline":
+      return <Headline {...(p as HeadlineProps)} />;
+    case "Factory":
+      return <Factory at={c.at} {...(p as FactoryProps)} />;
+    case "Acquisition":
+      return <Acquisition at={c.at} railClear={c.timeline} {...(p as AcquisitionProps)} />;
+    case "RulingStamp":
+      return <RulingStamp quoteAt={c.at} {...(p as RulingStampProps)} />;
+    case "NetworkOutage":
+      return <NetworkOutage failAt={Math.min(c.at + 0.4, Math.max(0.5, c.dur - 2.2))} {...(p as NetworkOutageProps)} />;
     case "PushDiagram": {
       const q = p as PushDiagramProps;
       // s14 comes from the radio network; the old way is a desktop computer

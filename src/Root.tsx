@@ -5,7 +5,7 @@ import { BlackBerryDemo, TOTAL as BB_TOTAL } from "./videos/blackberry-demo/Blac
 import { BlackBerry, TOTAL as BLACKBERRY_TOTAL } from "./videos/blackberry/BlackBerry";
 import { CUES } from "./cues";
 import { fontsReady } from "./theme";
-import { TemplateGallery } from "./dev/TemplateGallery";
+import { GALLERY_COUNT, TemplateGallery } from "./dev/TemplateGallery";
 
 const handle = delayRender("Loading fonts");
 fontsReady.then(() => continueRender(handle));
@@ -40,7 +40,7 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
         defaultProps={{ voiceover: "vo/blackberry-60.mp3", photo: "", photoCredit: "" }}
       />
-      <Composition id="TemplateGallery" component={TemplateGallery} durationInFrames={7 * 180} fps={30} width={1920} height={1080} />
+      <Composition id="TemplateGallery" component={TemplateGallery} durationInFrames={GALLERY_COUNT * 180} fps={30} width={1920} height={1080} />
     </>
   );
 };

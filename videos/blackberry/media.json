@@ -85,7 +85,7 @@
     {
       "id": "i01",
       "type": "image",
-      "scene": "s02 (the president's phone); s35 (the famous user)",
+      "scene": "s35 (the famous user)",
       "what": "Barack Obama with his BlackBerry",
       "find": "Supplied by Alex",
       "source": "Yahoo",
@@ -98,7 +98,7 @@
     {
       "id": "i02",
       "type": "image",
-      "scene": "s08 (the student)",
+      "scene": "s45 (how did they do that)",
       "what": "Mike Lazaridis portrait",
       "find": "Supplied by Alex",
       "source": "Wikimedia Commons",
@@ -209,7 +209,7 @@
     {
       "id": "i11",
       "type": "image",
-      "scene": "s74 (John Chen)",
+      "scene": "s86 (Chen leaves)",
       "what": "John Chen portrait on a blue BlackBerry backdrop",
       "find": "Supplied by Alex",
       "source": "iPhone in Canada",
@@ -234,7 +234,7 @@
     {
       "id": "i14",
       "type": "image",
-      "scene": "s44 (no keyboard, no business); s89 (closing line)",
+      "scene": "s89 (closing line)",
       "what": "BlackBerry Bold 9000 in hand",
       "find": "Supplied by Alex",
       "source": "Wikimedia Commons",
