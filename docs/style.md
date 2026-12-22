@@ -6,9 +6,9 @@ Every video follows these rules. They come from Alex (20 December 2026, updated 
 
 1. **One talking point = one shot.** Never one long shot that carries several points. A timeline is split into one shot per event (`TimelineBeat`), not one rail that runs for a minute.
 2. **Locations get a motion map, and only locations.** When the narration is about a place (country, city, region), that shot uses `MotionMap`: an animated map that zooms or pans to the place, with a pin and label. Never use a map for a company or institution, even one named after a place.
-2a. **Institutions and companies get a building.** When the narration names an institution or company (Wall Street, a bank, a regulator, Research In Motion), that shot uses `Institution`: `kind: "bank"` for banks, exchanges and Wall Street (columns plus a ticker board), `kind: "office"` for companies (an office tower whose windows light up). If a line names both a place and a company, split it at the natural pause into a map shot and a building shot.
+2a. **Institutions and companies get the visual that best fits what they do.** Pick the most specific scene, not a generic building: a phone carrier gets a cell tower, a stock exchange a trading board, a manufacturer a factory line, a court case a courtroom, a regulator a ruling being stamped, a newspaper story a front page, a deal an acquisition merge. Fall back to `Institution` (`kind: "bank"` for banks, `kind: "office"` for a company's headquarters) only when nothing more specific fits, and never use the same building for the same company twice in one video. If a line names both a place and a company, split it at the natural pause into a map shot and a company shot.
 3. **Dates get a calendar.** Whenever the narration gives a date or year as a key fact, that shot uses `CalendarDate`: a calendar page or year flip landing on the date.
-4. **People get a 2D avatar.** Whenever the narration names a person, that shot uses `Avatar2D`: a flat illustrated avatar with name and role. Avatars are drawn in the house style, not AI faces of real people. A credited Commons photo may appear as a secondary element only.
+4. **People get a 2D avatar, and the avatar always comes first.** The first time the video introduces a person (the hook included), that shot is their `Avatar2D`: a flat illustrated avatar with name and role, drawn in the house style, never an AI face of a real person. A real photo of them may appear only in a later shot, after the avatar has introduced them.
 5. **About 1 second of silence between paragraphs; natural pauses inside a paragraph.** `scripts/pad-gaps.mjs` pads only breaks marked `"paragraph": true` to 1.0 s or more. Shots that split one paragraph keep the take's own pause. The visual cut sits halfway through the gap.
 6. **No flicker.** No strobing or frame-alternating effects (no `frame % n` toggles), no screen shake, no 1 px lines that drift by sub-pixels (keep background grids static), and map strokes at least 1.5 px. Fades and eased moves only. Anything that stays on screen across cuts (the `TimelineRail` progress bar) is rendered once in its own Sequence above the shots, never inside each shot. At a cut the outgoing shot stays opaque and the incoming shot fades in on top, so shared elements never dip.
 7. **Music follows the story curve.** One instrumental track per act, not one bed under everything (see Story curve and Music below). Mixed about 18-20 dB under the narration (Remotion volume about 0.13, nudged ±2 dB by the act's energy), handed over with a 2.5 s equal-power crossfade in the act break, faded in over 1.5 s and out over the last 1.6 s, lifted slightly on the end card.
@@ -16,6 +16,8 @@ Every video follows these rules. They come from Alex (20 December 2026, updated 
 When one line names a place, a date and a person, split it into separate scenes, or pick the one the line is about and show the others as labels.
 
 8. **Use real media where it beats a drawing.** Real footage and photos go in where the real thing matters: an iconic moment (a keynote reveal, an advert, a news report), someone saying it on camera, or the actual product, person or building. See Real media below.
+
+9a. **Keep the visuals varied (Alex, 22 Dec 2026).** Don't fall into a loop of calendar, map, photo and building. No template may carry more than about 12% of the shots (about 10 in a 90-shot video), the same template never runs in two shots back to back outside a `TimelineBeat` run, and no run of three templates repeats in the same order. Every act needs at least one scene built for that story (a product demo on an animated device, a courtroom, a newsroom, a network failing), not just a template with new labels. Each video should add at least two new reusable templates to `src/templates/`. When a beat is about how something worked or felt (messaging, a lawsuit, an outage), animate the thing itself rather than a date or a building.
 
 9. **Every video follows the story curve.** The script, the pacing, the visuals and the music all follow the company's rise and fall in acts (see Story curve below).
 
@@ -44,7 +46,7 @@ Every video is told as a curve: the intro gives the whole story in miniature, th
 - **Ingest:** `node scripts/ingest-media.mjs <slug>` trims clips (start/end), normalises them (1920x1080, 30 fps, -20 LUFS), converts photos, marks them ready and resizes clip slots in `breaks.json`. Then re-run `pad-gaps.mjs`. Anything missing renders as a labelled placeholder.
 - **How much:** roughly one clip every 2-3 minutes and a photo wherever the real object, person or place is the point. Clips 5-10 s each, never more than about 10% of runtime: short, credited, and talked around keeps the use transformative and lowers Content ID risk.
 - **Clips:** `MediaClip`, framed on the ink ground with caption and "Source:" credit. Narration pauses: the clip sits in its own slot (`"clip": { "id", "seconds" }` on its break in `breaks.json`), plays its own audio, and the music ducks under it.
-- **Photos:** `PhotoShot` (full-bleed with a slow push, or a framed print) or `PhotoCard` beside a calendar or label, always with a "Photo:" credit. A real photo of a person can replace their `Avatar2D` shot; draw the avatar only when no usable photo exists.
+- **Photos:** `PhotoShot` (full-bleed with a slow push, or a framed print) or `PhotoCard` beside a calendar or label, always with a "Photo:" credit. A real photo of a person never replaces their first `Avatar2D` shot; it can follow it later in the video.
 - **Credits:** every item's credit and link go in `media.json` and from there into the description.
 
 ## Pacing that follows from the rules
@@ -58,9 +60,18 @@ Every video is told as a curve: the intro gives the whole story in miniature, th
 | Narration contains | Template | Notes |
 | --- | --- | --- |
 | A place | `MotionMap` | Natural Earth data; zoom world → country → city; amber pin. Places only |
-| An institution or company | `Institution` | `bank` for banks, exchanges, Wall Street; `office` for companies |
+| A phone carrier or network operator | `CellTower` | Mast with signal rings; name and caption |
+| A stock exchange or share price | `StockBoard` | Trading board, the company's ticker highlighted |
+| A court case or lawsuit | `Courtroom` | Interior: judge, claimant, defendant, jury, public gallery |
+| A regulator ruling or settlement | `RulingStamp` | Document with the key line, stamped |
+| A news story | `Headline` | Newspaper front page spins in |
+| A manufacturer or factory | `Factory` | Production line with products moving |
+| An acquisition or sale | `Acquisition` | Two blocks merge or split, price tag |
+| How a product worked (messaging, email, apps) | `DeviceScreen` | Animated phone with live screen content, e.g. a chat |
+| A network or service outage | `NetworkOutage` | Nodes and links failing region by region |
+| An institution or company (fallback) | `Institution` | `bank` for banks, `office` for a company HQ; only when nothing above fits |
 | A date or year | `CalendarDate` | Calendar page, month grid or year flip; date in IBM Plex Mono |
-| A person | `Avatar2D` | Flat avatar, name in Archivo, role in Inter |
+| A person | `Avatar2D` | Flat avatar, name in Archivo, role in Inter. Always the first time a person appears |
 | A sequence of events | one shot per event + `TimelineRail` | One event per shot; one persistent `TimelineRail` spans the run of shots |
 | A number | `KineticNumber` | Counts up to the spoken value |
 | A trend or share | `BarLineChart` | Axes, then data, then label |

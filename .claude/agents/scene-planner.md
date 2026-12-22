@@ -12,7 +12,9 @@ Write `videos/<slug>/scenes.json`: an array of
 One entry per `[[scene: ...]]` marker, same order, same ids as the markers (`s01`, `s02`, ...). Never merge scenes.
 
 Apply the build rules from `docs/style.md`:
-- `place:` tag → `MotionMap` (places only); `org:` tag → `Institution` (`bank` for banks, exchanges, Wall Street; `office` for companies); `date:` tag → `CalendarDate`; `person:` tag → `Avatar2D`. If a scene has more than one tag, the template follows the main subject and the other tags become labels in `props`.
+- `place:` tag → `MotionMap` (places only); `org:` tag → the most specific visual in the template map (carrier → `CellTower`, exchange → `StockBoard`, court case → `Courtroom`, regulator → `RulingStamp`, maker → `Factory`, deal → `Acquisition`), `Institution` only as the fallback; `date:` tag → `CalendarDate`; `person:` tag → `Avatar2D`. If a scene has more than one tag, the template follows the main subject and the other tags become labels in `props`.
+- The first shot of each person is their `Avatar2D`, hook included. A `photo:` of a person goes in a later shot, never before their avatar.
+- Variety (build rule 9a): after drafting, count templates. No template above about 12% of shots, none twice in a row outside a TimelineBeat run, no repeated three-template sequence, and at least one story-specific animated scene per act. A date is often better shown as what happened on it; a calendar only when the date itself is the point. Fix the plan before writing it, and list the counts in your reply.
 - Sequences of events → one `TimelineBeat` per scene, with `props.index` and `props.of` for the progress rail.
 - Every scene must carry visible motion for its whole length (push, parallax or staggered entries); note it in `props.motion`.
 

@@ -46,7 +46,7 @@ const Bank: React.FC<{ sign: string; ticker: string[]; accent: string; seamless?
       {/* columns rise in */}
       {[...Array(cols)].map((_, i) => {
         const h = 300 * interpolate(build, [i * 0.08, i * 0.08 + 0.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-        const x = 100 + i * 140;
+        const x = 72 + i * 140; // 6 columns span 72-828, centred on the pediment (450)
         return (
           <g key={i}>
             <rect x={x} y={560 - h} width={56} height={h} fill={C.paper} />
