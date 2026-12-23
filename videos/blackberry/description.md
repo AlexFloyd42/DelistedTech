@@ -1,14 +1,16 @@
 # YouTube description: What happened to BlackBerry?
 
-## Title options
+## Title options (YouTube Test & Compare takes up to 3 titles and 3 thumbnails)
 
-1. What happened to BlackBerry? The rise and fall (46 characters)
-2. How BlackBerry lost the phone market it built (45 characters)
-3. The rise and fall of BlackBerry (31 characters)
+1. What Happened to BlackBerry? (28 characters) — recommended main title
+2. How BlackBerry Lost the Market It Built (39 characters)
+3. BlackBerry Was Worth $83 Billion. Then It Hit 0% (49 characters)
 
 ## Description
 
-BlackBerry put the office in your pocket, then watched the market it built slip away. This is the story of how a university spin-off from Waterloo, Ontario, became the most valuable company in Canada, and how the iPhone, a failed touchscreen gamble and a network outage changed everything.
+In 2008, BlackBerry was worth about $83 billion and ruled the office. Eight years later, its share of new smartphones had rounded down to zero. So how did it lose the market it built?
+
+This is the story of how a university spin-off from Waterloo, Ontario, briefly became Canada's most valuable company, and how the iPhone, a failed touchscreen gamble and a four-day network outage changed everything.
 
 Music: original score.
 Map data: Natural Earth (public domain)
@@ -36,10 +38,12 @@ Map data: Natural Earth (public domain)
 - NPR transcript, Obama on his BlackBerry and the White House compromise (January 2009): https://www.npr.org/transcripts/99790788
 - Gartner smartphone sales to end users by operating system (2007-2014); 2011 from Canalys; 2015-16 Q4 figures
 
-## Media credits
+## Clip credits
 
-- Clip: BlackBerry Bold 2008 TV advert — BlackBerry (RIM) TV advert, 2008 [LINK NEEDED]
-- Clip: Steve Jobs unveils the iPhone, Macworld 2007 — Apple, Macworld 2007 keynote [LINK NEEDED]
-- Clip: Steve Ballmer laughs at the iPhone, CNBC, January 2007 — CNBC, January 2007: https://www.cnbc.com/id/16671712
-- Clip: TV news report on the BlackBerry outage, October 2011 — CBC News [LINK NEEDED]
-- Clip: BlackBerry 10 / Z10 unveiling, 30 January 2013 — BlackBerry 10 launch event, 30 January 2013 [LINK NEEDED]
+- BlackBerry Bold TV advert, 2008: BlackBerry (RIM)
+- iPhone unveiling, Macworld 2007: Apple
+- Steve Ballmer on the iPhone, January 2007: CNBC
+- BlackBerry outage report, October 2011: CBC News
+- BlackBerry 10 launch, January 2013: BlackBerry
+
+#BlackBerry #TechHistory #Delisted
