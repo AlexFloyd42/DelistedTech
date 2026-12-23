@@ -10,7 +10,13 @@
       "suffix": " billion",
       "label": "Research In Motion, June 2008",
       "accent": "#3C9A8F",
-      "motion": "value counts up to $83 billion, label rises, slow push"
+      "motion": "value counts up to $83 billion, label rises, slow push",
+      "beats": [
+        {
+          "at": 3.95,
+          "chip": "One Canadian phone maker"
+        }
+      ]
     },
     "images": [],
     "bespoke": false,
@@ -50,7 +56,17 @@
       "dateline": "January 2007",
       "picture": "touch",
       "accent": "#C2523C",
-      "motion": "front page spins in and settles, slow push"
+      "motion": "front page spins in and settles, slow push",
+      "beats": [
+        {
+          "at": 2.7,
+          "focus": [
+            960,
+            540
+          ],
+          "zoom": 1.15
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -92,11 +108,18 @@
     "template": "KineticText",
     "props": {
       "lines": [
-        "How do you lose",
-        "the market you built?"
+        "It put the office in your pocket."
       ],
       "accent": "#E8A33D",
-      "motion": "words stagger in over a slow 5% push; ends on a hold"
+      "motion": "words stagger in over a slow 5% push; ends on a hold",
+      "beats": [
+        {
+          "line": "So how did it lose"
+        },
+        {
+          "line": "the market it built?"
+        }
+      ]
     },
     "images": [],
     "bespoke": true,
@@ -150,7 +173,32 @@
       ],
       "eyebrow": "University of Waterloo, 1984",
       "caption": "Two founders drop out",
-      "motion": "two avatars pop in, staggered; caption fades in, 5% push"
+      "motion": "two avatars pop in, staggered; caption fades in, 5% push",
+      "beats": [
+        {
+          "at": 2.0,
+          "step": {
+            "spotlight": [
+              0
+            ]
+          },
+          "chip": "Electrical engineering",
+          "sub": "University of Waterloo"
+        },
+        {
+          "at": 4.54,
+          "step": {
+            "spotlight": [
+              0,
+              1
+            ]
+          },
+          "chip": "Drops out in 1984"
+        },
+        {
+          "at": 6.6
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -164,10 +212,17 @@
       "year": 1984,
       "month": 3,
       "caption": "Research In Motion",
-      "sub": "RIM, for short",
       "eyebrow": "Founded",
       "accent": "#E8A33D",
-      "motion": "month page lands on March 1984, slow push; caption staggers in"
+      "motion": "month page lands on March 1984, slow push; caption staggers in",
+      "beats": [
+        {
+          "at": 3.66,
+          "note": {
+            "text": "RIM, for short"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -183,7 +238,22 @@
       "eyebrow": "The first customer",
       "product": "car",
       "accent": "#E8A33D",
-      "motion": "cars roll along an assembly line under the lamps, press cycles, slow push"
+      "motion": "cars roll along an assembly line under the lamps, press cycles, slow push",
+      "beats": [
+        {
+          "at": 2.67,
+          "insert": {
+            "template": "KineticNumber",
+            "props": {
+              "value": 15,
+              "suffix": " years",
+              "label": "Until it made its name",
+              "accent": "#E8A33D"
+            },
+            "layout": "replace"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -206,8 +276,28 @@
         }
       ],
       "eyebrow": "1992",
-      "caption": "C$125,000 for about a third",
-      "motion": "avatar pops in, 5% push; caption counts in"
+      "motion": "avatar pops in, 5% push; caption counts in",
+      "beats": [
+        {
+          "at": 2.0,
+          "step": {
+            "fact": "Buys in, 1992"
+          }
+        },
+        {
+          "at": 4.28,
+          "step": {
+            "fact": "Remortgages his house"
+          }
+        },
+        {
+          "at": 7.0,
+          "step": {
+            "fact": "C$125,000",
+            "sub": "For about a third of the company"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": false,
@@ -226,7 +316,53 @@
       "eyebrow": "Two co-CEOs for twenty years",
       "cardAspect": 1.491,
       "cardWidth": 1100,
-      "motion": "framed black-and-white print slides in, slow push inside the frame"
+      "motion": "framed black-and-white print slides in, slow push inside the frame",
+      "beats": [
+        {
+          "at": 3.42,
+          "detail": {
+            "focus": [
+              50,
+              40
+            ],
+            "zoom": 1.35,
+            "label": "Co-CEOs"
+          }
+        },
+        {
+          "at": 5.75,
+          "detail": {
+            "focus": [
+              60,
+              75
+            ],
+            "zoom": 1.9,
+            "label": "Two chief executives"
+          }
+        },
+        {
+          "at": 8.9,
+          "detail": {
+            "focus": [
+              50,
+              45
+            ],
+            "zoom": 1.0,
+            "label": "An odd arrangement"
+          }
+        },
+        {
+          "at": 10.57,
+          "detail": {
+            "focus": [
+              50,
+              32
+            ],
+            "zoom": 1.3,
+            "label": "It lasted twenty years"
+          }
+        }
+      ]
     },
     "images": [
       "i03 Lazaridis and Balsillie with an early RIM device"
@@ -246,7 +382,32 @@
       "toScale": 1800,
       "sub": "Mobitex, live from 1986",
       "country": "Sweden",
-      "motion": "pan and zoom from Canada across the Atlantic to Sweden, pin drops"
+      "motion": "pan and zoom from Canada across the Atlantic to Sweden, pin drops",
+      "beats": [
+        {
+          "at": 4.0,
+          "chip": "Mobitex",
+          "sub": "A wireless data network"
+        },
+        {
+          "at": 7.3,
+          "chip": "Televerket",
+          "sub": "Sweden's state telecoms operator"
+        },
+        {
+          "at": 9.02,
+          "insert": {
+            "template": "CalendarDate",
+            "props": {
+              "year": 1986,
+              "caption": "Mobitex goes live",
+              "eyebrow": "Sweden",
+              "accent": "#E8A33D"
+            },
+            "layout": "replace"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": false,
@@ -262,7 +423,31 @@
       "to": "Device",
       "caption": "Push it to them",
       "accent": "#3C9A8F",
-      "motion": "envelope travels from mast to device on an eased path; slow push"
+      "motion": "envelope travels from mast to device on an eased path; slow push",
+      "beats": [
+        {
+          "at": 2.7,
+          "chip": "Always-on push email"
+        },
+        {
+          "at": 5.17,
+          "chip": "RIM's idea"
+        },
+        {
+          "at": 7.2,
+          "insert": {
+            "template": "KineticText",
+            "props": {
+              "lines": [
+                "Don't make people check.",
+                "Push it to them."
+              ],
+              "accent": "#3C9A8F"
+            },
+            "layout": "replace"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": true,
@@ -280,7 +465,27 @@
       "label": "Venture round led by Working Ventures",
       "eyebrow": "1995",
       "accent": "#3C9A8F",
-      "motion": "value counts up, label rises, slow push"
+      "motion": "value counts up, label rises, slow push",
+      "beats": [
+        {
+          "at": 2.6,
+          "focus": [
+            960,
+            520
+          ],
+          "zoom": 1.2,
+          "chip": "Venture investors"
+        },
+        {
+          "at": 5.17,
+          "focus": [
+            960,
+            540
+          ],
+          "zoom": 1.0,
+          "chip": "Working Ventures Canadian Fund"
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -305,7 +510,28 @@
       "sub": "Raised on the Toronto Stock Exchange",
       "eyebrow": "Late 1990s",
       "accent": "#3C9A8F",
-      "motion": "board rows light up, RIM row highlights, amount counts up, tape scrolls"
+      "motion": "board rows light up, RIM row highlights, amount counts up, tape scrolls",
+      "beats": [
+        {
+          "at": 3.8,
+          "chip": "More than C$105 million raised"
+        },
+        {
+          "at": 7.32,
+          "insert": {
+            "template": "KineticText",
+            "props": {
+              "lines": [
+                "Money.",
+                "A network.",
+                "An idea."
+              ],
+              "accent": "#3C9A8F"
+            },
+            "layout": "replace"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -340,7 +566,31 @@
       "eyebrow": "January 1999 · runs on one AA",
       "cardAspect": 1.499,
       "cardWidth": 1100,
-      "motion": "framed print slides in, Ken Burns push"
+      "motion": "framed print slides in, Ken Burns push",
+      "beats": [
+        {
+          "at": 2.8,
+          "detail": {
+            "focus": [
+              55,
+              40
+            ],
+            "zoom": 1.8,
+            "label": "A two-way email pager"
+          }
+        },
+        {
+          "at": 5.28,
+          "detail": {
+            "focus": [
+              50,
+              75
+            ],
+            "zoom": 1.7,
+            "label": "Runs on one AA battery"
+          }
+        }
+      ]
     },
     "images": [
       "i04 BlackBerry 850 pager"
@@ -355,12 +605,38 @@
     "template": "KineticText",
     "props": {
       "lines": [
-        "On the train.",
-        "In the airport.",
-        "At dinner."
+        "Your work email followed you."
       ],
       "accent": "#E8A33D",
-      "motion": "three lines stagger in one per sentence, slow push"
+      "motion": "three lines stagger in one per sentence, slow push",
+      "beats": [
+        {
+          "at": 3.16,
+          "line": "On the train."
+        },
+        {
+          "at": 4.15,
+          "line": "In the airport."
+        },
+        {
+          "at": 5.1,
+          "line": "At dinner."
+        },
+        {
+          "at": 7.57,
+          "insert": {
+            "template": "KineticText",
+            "props": {
+              "lines": [
+                "For a lawyer or a banker:",
+                "never out of reach."
+              ],
+              "accent": "#E8A33D"
+            },
+            "layout": "replace"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": true,
@@ -397,7 +673,17 @@
       "mode": "pull",
       "caption": "Sync, or keep asking",
       "accent": "#7C8590",
-      "motion": "device repeatedly polls a desktop, grey dashed arrows ease in and out; slow push"
+      "motion": "device repeatedly polls a desktop, grey dashed arrows ease in and out; slow push",
+      "beats": [
+        {
+          "at": 1.6,
+          "chip": "Sync with a desktop"
+        },
+        {
+          "at": 3.17,
+          "chip": "Or keep asking the server"
+        }
+      ]
     },
     "images": [],
     "bespoke": true,
@@ -415,7 +701,43 @@
       "sub": "No syncing. No checking.",
       "eyebrow": "Push email",
       "accent": "#E8A33D",
-      "motion": "handset floats in; new mail slides into the inbox on a schedule, unread count ticks up"
+      "motion": "handset floats in; new mail slides into the inbox on a schedule, unread count ticks up",
+      "beats": [
+        {
+          "at": 1.94,
+          "insert": {
+            "template": "PushDiagram",
+            "props": {
+              "from": "Company server",
+              "to": "Handset",
+              "caption": "Watching your mailbox",
+              "accent": "#E8A33D"
+            },
+            "layout": "replace"
+          }
+        },
+        {
+          "at": 5.11,
+          "insert": {
+            "template": "DeviceScreen",
+            "props": {
+              "mode": "email",
+              "caption": "Straight to the handset",
+              "eyebrow": "New mail lands",
+              "accent": "#E8A33D"
+            },
+            "layout": "replace"
+          }
+        },
+        {
+          "at": 8.69,
+          "chip": "No syncing"
+        },
+        {
+          "at": 10.0,
+          "chip": "No checking"
+        }
+      ]
     },
     "images": [],
     "bespoke": true,
@@ -450,7 +772,31 @@
           "cardWidth": 640
         }
       },
-      "motion": "framed print slides in, Ken Burns push; rail (rendered once above the run) steps to 2000"
+      "motion": "framed print slides in, Ken Burns push; rail (rendered once above the run) steps to 2000",
+      "beats": [
+        {
+          "at": 2.2,
+          "detail": {
+            "focus": [
+              50,
+              30
+            ],
+            "zoom": 1.6,
+            "label": "A bigger screen"
+          }
+        },
+        {
+          "at": 4.12,
+          "detail": {
+            "focus": [
+              50,
+              50
+            ],
+            "zoom": 1.0,
+            "label": "Still not a phone"
+          }
+        }
+      ]
     },
     "images": [
       "i05 BlackBerry 957"
@@ -487,7 +833,42 @@
           "cardWidth": 640
         }
       },
-      "motion": "framed print slides in, Ken Burns push; rail steps to 2002"
+      "motion": "framed print slides in, Ken Burns push; rail steps to 2002",
+      "beats": [
+        {
+          "at": 2.2,
+          "detail": {
+            "focus": [
+              50,
+              28
+            ],
+            "zoom": 1.5,
+            "label": "It made calls"
+          }
+        },
+        {
+          "at": 5.39,
+          "detail": {
+            "focus": [
+              50,
+              75
+            ],
+            "zoom": 1.7,
+            "label": "Talk through a headset"
+          }
+        },
+        {
+          "at": 7.07,
+          "detail": {
+            "focus": [
+              50,
+              50
+            ],
+            "zoom": 1.0,
+            "label": "Clumsy. Nobody minded."
+          }
+        }
+      ]
     },
     "images": [
       "i06 BlackBerry 5810"
@@ -551,7 +932,44 @@
           "accent": "#E8A33D"
         }
       },
-      "motion": "BBM chat on an animated handset: typing dots, bubbles alternate, D turns to R; rail steps to 2005"
+      "motion": "BBM chat on an animated handset: typing dots, bubbles alternate, D turns to R; rail steps to 2005",
+      "beats": [
+        {
+          "at": 2.6,
+          "focus": [
+            470,
+            455
+          ],
+          "zoom": 1.3
+        },
+        {
+          "at": 5.25,
+          "chip": "Phone to phone"
+        },
+        {
+          "at": 7.54,
+          "chip": "Only between BlackBerrys"
+        },
+        {
+          "at": 9.49,
+          "chip": "A private club"
+        },
+        {
+          "at": 11.35,
+          "insert": {
+            "template": "KineticNumber",
+            "props": {
+              "value": 43,
+              "suffix": " million",
+              "label": "BBM users by 2011",
+              "accent": "#E8A33D"
+            },
+            "layout": "replace"
+          }
+        }
+      ],
+      "chipPos": "br",
+      "chipMode": "swap"
     },
     "images": [],
     "bespoke": false,
@@ -589,7 +1007,17 @@
           "accent": "#C2523C"
         }
       },
-      "motion": "courtroom builds in: judge, jury, tables; gavel strikes once; settlement card slides in; rail steps to Mar 2006"
+      "motion": "courtroom builds in: judge, jury, tables; gavel strikes once; settlement card slides in; rail steps to Mar 2006",
+      "beats": [
+        {
+          "at": 2.34,
+          "chip": "A patent fight with NTP"
+        },
+        {
+          "at": 4.5,
+          "chip": "Settled, March 2006"
+        }
+      ]
     },
     "images": [],
     "bespoke": false,
@@ -624,7 +1052,42 @@
           "cardWidth": 1100
         }
       },
-      "motion": "framed print slides in, Ken Burns push; rail steps to Sep 2006"
+      "motion": "framed print slides in, Ken Burns push; rail steps to Sep 2006",
+      "beats": [
+        {
+          "at": 2.21,
+          "detail": {
+            "focus": [
+              60,
+              45
+            ],
+            "zoom": 1.6,
+            "label": "Smaller"
+          }
+        },
+        {
+          "at": 3.5,
+          "detail": {
+            "focus": [
+              45,
+              60
+            ],
+            "zoom": 1.3,
+            "label": "For ordinary people"
+          }
+        },
+        {
+          "at": 4.72,
+          "detail": {
+            "focus": [
+              50,
+              50
+            ],
+            "zoom": 1.0,
+            "label": "Out of the boardroom"
+          }
+        }
+      ]
     },
     "images": [
       "i07 BlackBerry Pearl"
@@ -659,7 +1122,61 @@
           "accent": "#C2523C"
         }
       },
-      "motion": "value counts up, label rises; rail steps to 2007"
+      "motion": "value counts up, label rises; rail steps to 2007",
+      "beats": [
+        {
+          "at": 1.97,
+          "chip": "Warning signs"
+        },
+        {
+          "at": 5.8,
+          "focus": [
+            960,
+            470
+          ],
+          "zoom": 1.3
+        },
+        {
+          "at": 8.1,
+          "focus": [
+            960,
+            540
+          ],
+          "zoom": 1.0
+        },
+        {
+          "at": 10.24,
+          "insert": {
+            "template": "Avatar2D",
+            "props": {
+              "people": [
+                {
+                  "name": "Jim Balsillie",
+                  "role": "Co-CEO, RIM",
+                  "skin": "#e8c0a0",
+                  "hair": "receding",
+                  "hairColour": "#3a2f28",
+                  "suit": "#1f2630",
+                  "tie": "#E8A33D"
+                }
+              ],
+              "steps": [
+                {
+                  "fact": "Gives up chairman's title"
+                },
+                {
+                  "fact": "But stays co-CEO"
+                }
+              ],
+              "beats": [
+                0.9,
+                2.2
+              ]
+            },
+            "layout": "replace"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": false,
@@ -680,7 +1197,42 @@
       "sub": "For at least a year",
       "eyebrow": "Two years later",
       "accent": "#C2523C",
-      "motion": "document slides in, the quote is highlighted, the stamp lands once"
+      "motion": "document slides in, the quote is highlighted, the stamp lands once",
+      "beats": [
+        {
+          "at": 4.48,
+          "chip": "Ontario's securities regulator"
+        },
+        {
+          "at": 7.44,
+          "insert": {
+            "template": "Avatar2D",
+            "props": {
+              "people": [
+                {
+                  "name": "Jim Balsillie",
+                  "role": "Co-CEO, RIM",
+                  "skin": "#e8c0a0",
+                  "hair": "receding",
+                  "hairColour": "#3a2f28",
+                  "suit": "#1f2630",
+                  "tie": "#E8A33D"
+                }
+              ],
+              "steps": [
+                {
+                  "fact": "Barred from public company boards",
+                  "sub": "For at least a year"
+                }
+              ],
+              "beats": [
+                0.8
+              ]
+            },
+            "layout": "replace"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -695,7 +1247,19 @@
       "caption": "A consumer brand",
       "eyebrow": "From email pager",
       "accent": "#E8A33D",
-      "motion": "year flips to 2008, slow push; caption staggers in"
+      "motion": "year flips to 2008, slow push; caption staggers in",
+      "beats": [
+        {
+          "at": 2.0,
+          "note": {
+            "text": "None of it stopped the climb",
+            "sub": "Back in 2007"
+          }
+        },
+        {
+          "at": 4.82
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -733,7 +1297,41 @@
         "RY"
       ],
       "accent": "#3C9A8F",
-      "motion": "columns build, ticker scrolls with RIM rising, slow push"
+      "motion": "columns build, ticker scrolls with RIM rising, slow push",
+      "beats": [
+        {
+          "at": 3.0,
+          "insert": {
+            "template": "KineticNumber",
+            "props": {
+              "value": 67,
+              "prefix": "$",
+              "suffix": " billion+",
+              "label": "RIM's value, October 2007",
+              "accent": "#3C9A8F"
+            },
+            "layout": "replace"
+          }
+        },
+        {
+          "at": 6.07,
+          "insert": {
+            "template": "KineticText",
+            "props": {
+              "lines": [
+                "For a moment,",
+                "Canada's most valuable company."
+              ],
+              "accent": "#3C9A8F"
+            },
+            "layout": "replace"
+          }
+        },
+        {
+          "at": 8.6,
+          "chip": "Passes the Royal Bank of Canada"
+        }
+      ]
     },
     "images": [],
     "bespoke": false,
@@ -759,7 +1357,30 @@
       "sub": "Worth about $83 billion",
       "eyebrow": "19 June 2008",
       "accent": "#3C9A8F",
-      "motion": "RIMM row highlights, price counts up to $147.55, tape scrolls"
+      "motion": "RIMM row highlights, price counts up to $147.55, tape scrolls",
+      "beats": [
+        {
+          "at": 3.39
+        },
+        {
+          "at": 6.76,
+          "insert": {
+            "template": "KineticNumber",
+            "props": {
+              "value": 83,
+              "prefix": "$",
+              "suffix": " billion",
+              "label": "RIM at its peak",
+              "accent": "#3C9A8F"
+            },
+            "layout": "replace"
+          }
+        },
+        {
+          "at": 9.4,
+          "chip": "Peak: June 2008"
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -775,7 +1396,18 @@
       "label": "BlackBerry subscribers",
       "eyebrow": "February 2010",
       "accent": "#3C9A8F",
-      "motion": "value counts up, label rises, slow push"
+      "motion": "value counts up, label rises, slow push",
+      "beats": [
+        {
+          "at": 2.8,
+          "focus": [
+            960,
+            540
+          ],
+          "zoom": 1.12,
+          "chip": "More than 41 million"
+        }
+      ]
     },
     "images": [],
     "bespoke": false,
@@ -794,7 +1426,13 @@
       "toScale": 900,
       "sub": "22 million users, over a third",
       "country": "United States of America",
-      "motion": "zoom world to the US, country fills amber, pin drops"
+      "motion": "zoom world to the US, country fills amber, pin drops",
+      "beats": [
+        {
+          "at": 3.67,
+          "chip": "Over a third of US smartphone users"
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -812,7 +1450,42 @@
       "eyebrow": "January 2009",
       "cardAspect": 1.454,
       "cardWidth": 1050,
-      "motion": "framed print, smaller and tilted the other way from the hook, Ken Burns push"
+      "motion": "framed print, smaller and tilted the other way from the hook, Ken Burns push",
+      "beats": [
+        {
+          "at": 3.03,
+          "detail": {
+            "focus": [
+              40,
+              30
+            ],
+            "zoom": 1.6,
+            "label": "Barack Obama"
+          }
+        },
+        {
+          "at": 4.97,
+          "detail": {
+            "focus": [
+              50,
+              45
+            ],
+            "zoom": 1.15,
+            "label": "Days before taking office"
+          }
+        },
+        {
+          "at": 6.61,
+          "detail": {
+            "focus": [
+              71,
+              38
+            ],
+            "zoom": 2.1,
+            "label": "His BlackBerry"
+          }
+        }
+      ]
     },
     "images": [
       "i01 Obama with his BlackBerry (reused)"
@@ -826,10 +1499,7 @@
     "label": "Obama quote",
     "template": "QuoteCard",
     "props": {
-      "quote": [
-        "“I'm still clinging to my BlackBerry.”",
-        "“They're going to pry it out of my hands.”"
-      ],
+      "quote": [],
       "attribution": "Barack Obama, CNBC and the New York Times, January 2009",
       "speaker": {
         "name": "Barack Obama",
@@ -841,7 +1511,17 @@
         "tie": "#3b5b8c"
       },
       "accent": "#E8A33D",
-      "motion": "his avatar beside the card, quote lines stagger in, slow push"
+      "motion": "his avatar beside the card, quote lines stagger in, slow push",
+      "beats": [
+        {
+          "at": 3.51,
+          "line": "“I'm still clinging to my BlackBerry.”"
+        },
+        {
+          "at": 5.55,
+          "line": "“They're going to pry it out of my hands.”"
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -856,9 +1536,22 @@
       "month": 1,
       "day": 22,
       "caption": "He keeps his BlackBerry",
-      "sub": "Limited use, extra security",
       "accent": "#3C9A8F",
-      "motion": "day circles 22 January 2009, slow push"
+      "motion": "day circles 22 January 2009, slow push",
+      "beats": [
+        {
+          "at": 3.47,
+          "note": {
+            "text": "Limited use, extra security"
+          }
+        },
+        {
+          "at": 5.62,
+          "note": {
+            "text": "Senior staff, a few friends"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -877,7 +1570,18 @@
       "suffix": " million",
       "label": "A presidential endorsement",
       "accent": "#3C9A8F",
-      "motion": "number counts up to the range, slow push"
+      "motion": "number counts up to the range, slow push",
+      "beats": [
+        {
+          "at": 2.61,
+          "chip": "Marketing executives",
+          "sub": "The New York Times"
+        },
+        {
+          "at": 6.6,
+          "chip": "If a president endorsed it"
+        }
+      ]
     },
     "images": [],
     "bespoke": true,
@@ -890,11 +1594,20 @@
     "template": "KineticText",
     "props": {
       "lines": [
-        "On top of the world.",
-        "But the end was already on stage."
+        "On top of the world."
       ],
       "accent": "#E8A33D",
-      "motion": "lines stagger in over a slow push"
+      "motion": "lines stagger in over a slow push",
+      "beats": [
+        {
+          "at": 2.93,
+          "line": "But the end was already on stage."
+        },
+        {
+          "at": 6.59,
+          "line": "Two years earlier."
+        }
+      ]
     },
     "images": [],
     "bespoke": false,
@@ -956,7 +1669,15 @@
       ],
       "caption": "“Three new devices”",
       "eyebrow": "Macworld, 9 January 2007",
-      "motion": "avatar pops in, 5% push; caption fades in"
+      "motion": "avatar pops in, 5% push; caption fades in",
+      "beats": [
+        {
+          "at": 3.52,
+          "step": {
+            "fact": "He didn't."
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -996,7 +1717,16 @@
         }
       ],
       "eyebrow": "CNBC, January 2007",
-      "motion": "avatar pops in, 5% push"
+      "motion": "avatar pops in, 5% push",
+      "beats": [
+        {
+          "at": 2.6,
+          "step": {
+            "fact": "Asked about the iPhone",
+            "sub": "CNBC, days later"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": false,
@@ -1030,9 +1760,14 @@
         "No keyboard.",
         "No business customers."
       ],
-      "eyebrow": "How BlackBerry saw the world",
       "accent": "#C2523C",
-      "motion": "two lines land one after another, slow push"
+      "motion": "two lines land one after another, slow push",
+      "beats": [
+        {
+          "at": 3.04,
+          "chip": "How BlackBerry saw the world"
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -1050,7 +1785,42 @@
       "eyebrow": "Mike Lazaridis · Losing the Signal",
       "cardAspect": 0.667,
       "cardWidth": 640,
-      "motion": "framed print slides in, Ken Burns push inside the frame; caption (a reported thought, no speech bubble) fades in"
+      "motion": "framed print slides in, Ken Burns push inside the frame; caption (a reported thought, no speech bubble) fades in",
+      "beats": [
+        {
+          "at": 2.2,
+          "detail": {
+            "focus": [
+              50,
+              22
+            ],
+            "zoom": 1.5,
+            "label": "Watching the keynote"
+          }
+        },
+        {
+          "at": 3.48,
+          "detail": {
+            "focus": [
+              50,
+              50
+            ],
+            "zoom": 1.0,
+            "label": "Losing the Signal"
+          }
+        },
+        {
+          "at": 5.9,
+          "detail": {
+            "focus": [
+              50,
+              25
+            ],
+            "zoom": 1.8,
+            "label": "How did they do that?"
+          }
+        }
+      ]
     },
     "images": [
       "i02 Mike Lazaridis portrait"
@@ -1104,13 +1874,24 @@
     "label": "no threat",
     "template": "QuoteCard",
     "props": {
-      "quote": [
-        "“It wasn't secure.”",
-        "“Rapid battery drain and a lousy keyboard.”"
-      ],
+      "quote": [],
       "attribution": "A top RIM lieutenant, Losing the Signal",
       "accent": "#C2523C",
-      "motion": "two quote lines stagger in, slow push"
+      "motion": "two quote lines stagger in, slow push",
+      "beats": [
+        {
+          "at": 2.53,
+          "chip": "Why it was no threat"
+        },
+        {
+          "at": 4.44,
+          "line": "“It wasn't secure.”"
+        },
+        {
+          "at": 5.85,
+          "line": "“Rapid battery drain and a lousy keyboard.”"
+        }
+      ]
     },
     "images": [],
     "bespoke": true,
@@ -1135,7 +1916,28 @@
       ],
       "eyebrow": "The Globe and Mail",
       "caption": "“A Mac, not a Nokia”",
-      "motion": "avatar pops in, 5% push; caption fades in"
+      "motion": "avatar pops in, 5% push; caption fades in",
+      "beats": [
+        {
+          "at": 2.26,
+          "step": {
+            "fact": "Tells RIM staff",
+            "sub": "The Globe and Mail"
+          }
+        },
+        {
+          "at": 3.89,
+          "step": {
+            "says": "“If that thing catches on…”"
+          }
+        },
+        {
+          "at": 5.47,
+          "step": {
+            "says": "“…we're competing with a Mac, not a Nokia.”"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": false,
@@ -1148,11 +1950,16 @@
     "template": "KineticText",
     "props": {
       "lines": [
-        "Not a phone that did email.",
-        "A computer that made calls."
+        "Not a phone that did email."
       ],
       "accent": "#C2523C",
-      "motion": "first line in, struck through in Fog, second line lands in amber; slow push"
+      "motion": "first line in, struck through in Fog, second line lands in amber; slow push",
+      "beats": [
+        {
+          "at": 2.67,
+          "line": "A computer that made calls."
+        }
+      ]
     },
     "images": [],
     "bespoke": true,
@@ -1187,7 +1994,31 @@
       "eyebrow": "21 November 2008",
       "cardAspect": 1.115,
       "cardWidth": 640,
-      "motion": "framed print slides in, Ken Burns push onto the screen"
+      "motion": "framed print slides in, Ken Burns push onto the screen",
+      "beats": [
+        {
+          "at": 2.66,
+          "detail": {
+            "focus": [
+              50,
+              45
+            ],
+            "zoom": 1.25,
+            "label": "Launched in the US"
+          }
+        },
+        {
+          "at": 5.5,
+          "detail": {
+            "focus": [
+              55,
+              50
+            ],
+            "zoom": 1.8,
+            "label": "The screen clicks like a button"
+          }
+        }
+      ]
     },
     "images": [
       "i08 BlackBerry Storm"
@@ -1287,7 +2118,17 @@
       "caption": "“With Storm we tried to do too much”",
       "eyebrow": "Jim Balsillie",
       "accent": "#C2523C",
-      "motion": "year rolls forward to 2015, slow push; quote fades in"
+      "motion": "year rolls forward to 2015, slow push; quote fades in",
+      "beats": [
+        {
+          "at": 2.16,
+          "focus": [
+            1300,
+            540
+          ],
+          "zoom": 1.15
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -1311,7 +2152,31 @@
       "highlight": "blackberry 19.9% (2009)",
       "source": "Gartner (sales to end users); 2011: Canalys; 2015-16: Q4",
       "accent": "#3C9A8F",
-      "motion": "axes draw, BlackBerry line climbs to 19.9% and holds; slow push"
+      "motion": "axes draw, BlackBerry line climbs to 19.9% and holds; slow push",
+      "beats": [
+        {
+          "at": 3.11,
+          "chip": "Still climbing"
+        },
+        {
+          "at": 5.8,
+          "focus": [
+            700,
+            500
+          ],
+          "zoom": 1.25
+        },
+        {
+          "at": 8.63,
+          "focus": [
+            960,
+            540
+          ],
+          "zoom": 1.0,
+          "chip": "Its best year ever"
+        }
+      ],
+      "chipPos": "mr"
     },
     "images": [],
     "bespoke": true,
@@ -1337,7 +2202,27 @@
       "highlight": "android 22.7% passes blackberry 16.0% (2010)",
       "source": "Gartner (sales to end users); 2011: Canalys; 2015-16: Q4",
       "accent": "#C2523C",
-      "motion": "continues the chart: Android line shoots past BlackBerry in 2010"
+      "motion": "continues the chart: Android line shoots past BlackBerry in 2010",
+      "beats": [
+        {
+          "at": 2.2,
+          "focus": [
+            1100,
+            500
+          ],
+          "zoom": 1.2
+        },
+        {
+          "at": 4.16,
+          "focus": [
+            960,
+            540
+          ],
+          "zoom": 1.0,
+          "chip": "Android passes BlackBerry"
+        }
+      ],
+      "chipPos": "mr"
     },
     "images": [],
     "bespoke": true,
@@ -1356,7 +2241,31 @@
       "eyebrow": "April 2011 · no email app",
       "cardAspect": 1.333,
       "cardWidth": 1100,
-      "motion": "framed print slides in, Ken Burns push"
+      "motion": "framed print slides in, Ken Burns push",
+      "beats": [
+        {
+          "at": 2.0,
+          "detail": {
+            "focus": [
+              50,
+              50
+            ],
+            "zoom": 1.35,
+            "label": "A tablet"
+          }
+        },
+        {
+          "at": 4.2,
+          "detail": {
+            "focus": [
+              25,
+              30
+            ],
+            "zoom": 1.9,
+            "label": "No email app of its own"
+          }
+        }
+      ]
     },
     "images": [
       "i09 BlackBerry PlayBook"
@@ -1384,7 +2293,15 @@
       ],
       "caption": "“RIM is scrambling”",
       "eyebrow": "Wall Street Journal review, 2011",
-      "motion": "avatar pops in, 5% push; caption fades in"
+      "motion": "avatar pops in, 5% push; caption fades in",
+      "beats": [
+        {
+          "at": 2.49,
+          "step": {
+            "says": "“RIM is scrambling to get the product to market.”"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -1400,7 +2317,22 @@
       "day": 10,
       "caption": "The network breaks",
       "accent": "#C2523C",
-      "motion": "day circles 10 October 2011 in brick, slow push"
+      "motion": "day circles 10 October 2011 in brick, slow push",
+      "beats": [
+        {
+          "at": 2.57,
+          "note": {
+            "text": "The thing it was built on"
+          }
+        },
+        {
+          "at": 4.57,
+          "note": {
+            "text": "Broke.",
+            "color": "#C2523C"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -1421,7 +2353,25 @@
       "sub": "Europe, Middle East, Africa, India",
       "eyebrow": "10 October 2011",
       "accent": "#3C9A8F",
-      "motion": "links to Europe, the Middle East, Africa and India go dark in turn, status turns to DOWN"
+      "motion": "links to Europe, the Middle East, Africa and India go dark in turn, status turns to DOWN",
+      "beats": [
+        {
+          "at": 2.2,
+          "focus": [
+            480,
+            600
+          ],
+          "zoom": 1.3
+        },
+        {
+          "at": 4.2,
+          "focus": [
+            960,
+            540
+          ],
+          "zoom": 1.0
+        }
+      ]
     },
     "images": [],
     "bespoke": false,
@@ -1523,7 +2473,41 @@
       ],
       "eyebrow": "22 January 2012",
       "caption": "“Pass the baton”",
-      "motion": "founders fade back while Heins steps forward, 5% push"
+      "motion": "founders fade back while Heins steps forward, 5% push",
+      "beats": [
+        {
+          "at": 2.83,
+          "step": {
+            "spotlight": [
+              0,
+              1
+            ]
+          },
+          "chip": "Step down as co-CEOs"
+        },
+        {
+          "at": 6.5,
+          "step": {
+            "spotlight": [
+              0,
+              1
+            ],
+            "says": "“Pass the baton to new leadership”"
+          }
+        },
+        {
+          "at": 8.5
+        },
+        {
+          "at": 10.55,
+          "step": {
+            "spotlight": [
+              2
+            ]
+          },
+          "chip": "Thorsten Heins takes over"
+        }
+      ]
     },
     "images": [],
     "bespoke": false,
@@ -1548,7 +2532,38 @@
       "sub": "A year earlier: $30 billion",
       "eyebrow": "May 2012",
       "accent": "#C2523C",
-      "motion": "RIMM row highlights in brick, value counts to $6 billion, tape scrolls"
+      "motion": "RIMM row highlights in brick, value counts to $6 billion, tape scrolls",
+      "beats": [
+        {
+          "at": 2.4
+        },
+        {
+          "at": 4.63,
+          "insert": {
+            "template": "KineticNumber",
+            "props": {
+              "value": 30,
+              "prefix": "$",
+              "suffix": " billion",
+              "label": "A year earlier",
+              "accent": "#3C9A8F",
+              "then": [
+                {
+                  "value": 6,
+                  "prefix": "$",
+                  "suffix": " billion",
+                  "label": "May 2012",
+                  "accent": "#C2523C"
+                }
+              ],
+              "beats": [
+                1.3
+              ]
+            },
+            "layout": "replace"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": false,
@@ -1573,7 +2588,25 @@
       "highlight": "2012: android 66.4%, blackberry 5.0% (2011 from Canalys, footnoted)",
       "source": "Gartner (sales to end users); 2011: Canalys; 2015-16: Q4",
       "accent": "#C2523C",
-      "motion": "chart extends to 2014, Android line climbs while BlackBerry sinks; slow push"
+      "motion": "chart extends to 2014, Android line climbs while BlackBerry sinks; slow push",
+      "beats": [
+        {
+          "at": 2.8,
+          "focus": [
+            1300,
+            450
+          ],
+          "zoom": 1.2
+        },
+        {
+          "at": 5.74,
+          "focus": [
+            960,
+            540
+          ],
+          "zoom": 1.0
+        }
+      ]
     },
     "images": [],
     "bespoke": true,
@@ -1589,9 +2622,25 @@
       "month": 1,
       "day": 30,
       "caption": "BlackBerry 10",
-      "sub": "RIM renames itself BlackBerry",
       "accent": "#C2523C",
-      "motion": "day circles 30 January 2013, slow push"
+      "motion": "day circles 30 January 2013, slow push",
+      "beats": [
+        {
+          "at": 2.0,
+          "note": {
+            "text": "The comeback system"
+          }
+        },
+        {
+          "at": 4.6
+        },
+        {
+          "at": 6.64,
+          "note": {
+            "text": "RIM renames itself BlackBerry"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": false,
@@ -1610,7 +2659,31 @@
       "eyebrow": "Thorsten Heins, 30 January 2013",
       "cardAspect": 1.5,
       "cardWidth": 1100,
-      "motion": "framed print slides in, Ken Burns push"
+      "motion": "framed print slides in, Ken Burns push",
+      "beats": [
+        {
+          "at": 2.06,
+          "detail": {
+            "focus": [
+              72,
+              55
+            ],
+            "zoom": 1.7,
+            "label": "The touchscreen Z10"
+          }
+        },
+        {
+          "at": 3.74,
+          "detail": {
+            "focus": [
+              30,
+              45
+            ],
+            "zoom": 1.7,
+            "label": "The Q10, with a keyboard"
+          }
+        }
+      ]
     },
     "images": [
       "i10 BlackBerry Q10 and Z10"
@@ -1657,11 +2730,25 @@
           "month": 9,
           "day": 20,
           "caption": "4,500 job cuts",
-          "sub": "About 40% of staff",
           "accent": "#C2523C"
         }
       },
-      "motion": "day circles, slow push; rail (rendered once above the run) steps to 20 Sep"
+      "motion": "day circles, slow push; rail (rendered once above the run) steps to 20 Sep",
+      "beats": [
+        {
+          "at": 1.58,
+          "chip": "It wasn't enough"
+        },
+        {
+          "at": 4.0
+        },
+        {
+          "at": 6.72,
+          "note": {
+            "text": "About 40% of its staff"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": false,
@@ -1694,7 +2781,18 @@
           "accent": "#C2523C"
         }
       },
-      "motion": "bidder block reaches across with a dashed line, price tag swings in; rail steps to 23 Sep"
+      "motion": "bidder block reaches across with a dashed line, price tag swings in; rail steps to 23 Sep",
+      "beats": [
+        {
+          "at": 2.6,
+          "focus": [
+            960,
+            500
+          ],
+          "zoom": 1.2,
+          "chip": "A group led by Fairfax"
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -1720,12 +2818,29 @@
           "value": 965,
           "prefix": "$",
           "suffix": " million",
-          "label": "Quarterly loss, mostly unsold Z10s",
+          "label": "Quarterly loss",
           "eyebrow": "27 September 2013",
           "accent": "#C2523C"
         }
       },
-      "motion": "loss counts up, label rises; rail steps to 27 Sep"
+      "motion": "loss counts up, label rises; rail steps to 27 Sep",
+      "beats": [
+        {
+          "at": 3.2
+        },
+        {
+          "at": 5.79,
+          "number": {
+            "value": 934,
+            "prefix": "~$",
+            "suffix": " million",
+            "label": "Charge, mainly unsold Z10s"
+          }
+        },
+        {
+          "at": 8.9
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -1780,7 +2895,17 @@
       ],
       "eyebrow": "November 2013",
       "caption": "The new boss",
-      "motion": "avatar pops in (his first appearance), caption fades in, 5% push"
+      "motion": "avatar pops in (his first appearance), caption fades in, 5% push",
+      "role": "BlackBerry's new boss",
+      "beats": [
+        {
+          "at": 2.26,
+          "step": {
+            "fact": "Ran Sybase",
+            "sub": "Since 1998"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": false,
@@ -1799,7 +2924,31 @@
       "eyebrow": "November 2015 · runs Android",
       "cardAspect": 1.495,
       "cardWidth": 1100,
-      "motion": "framed print slides in, Ken Burns push"
+      "motion": "framed print slides in, Ken Burns push",
+      "beats": [
+        {
+          "at": 3.46,
+          "detail": {
+            "focus": [
+              60,
+              45
+            ],
+            "zoom": 1.6,
+            "label": "Runs Google's Android"
+          }
+        },
+        {
+          "at": 5.3,
+          "detail": {
+            "focus": [
+              50,
+              50
+            ],
+            "zoom": 1.0,
+            "label": "A first for BlackBerry"
+          }
+        }
+      ]
     },
     "images": [
       "i12 BlackBerry Priv"
@@ -1842,7 +2991,32 @@
       "highlight": "Q4 2016: blackberry 0.0% (about 208,000 phones)",
       "source": "Gartner (sales to end users); 2011: Canalys; 2015-16: Q4",
       "accent": "#C2523C",
-      "motion": "full chart 2007-2016, BlackBerry line lands on zero; slow push"
+      "motion": "full chart 2007-2016, BlackBerry line lands on zero; slow push",
+      "beats": [
+        {
+          "at": 2.32,
+          "chip": "Last three months of 2016"
+        },
+        {
+          "at": 5.12,
+          "focus": [
+            1400,
+            650
+          ],
+          "zoom": 1.3
+        },
+        {
+          "at": 7.93,
+          "focus": [
+            960,
+            540
+          ],
+          "zoom": 1.0,
+          "chip": "Rounded: zero per cent"
+        }
+      ],
+      "chipPos": "mr",
+      "chipMode": "swap"
     },
     "images": [],
     "bespoke": true,
@@ -1858,7 +3032,13 @@
       "sub": "Builds BlackBerry-branded phones",
       "eyebrow": "15 December 2016",
       "accent": "#E8A33D",
-      "motion": "phones roll along TCL's line under the lamps, press cycles, slow push"
+      "motion": "phones roll along TCL's line under the lamps, press cycles, slow push",
+      "beats": [
+        {
+          "at": 2.8,
+          "chip": "BlackBerry-branded phones"
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -1874,7 +3054,33 @@
       "sub": "No calls, texts or 911",
       "eyebrow": "4 January 2022",
       "accent": "#C2523C",
-      "motion": "handset floats; signal bars drain one by one, No service and SOS only fade in"
+      "motion": "handset floats; signal bars drain one by one, No service and SOS only fade in",
+      "beats": [
+        {
+          "at": 2.67,
+          "focus": [
+            470,
+            540
+          ],
+          "zoom": 1.35
+        },
+        {
+          "at": 5.85,
+          "focus": [
+            960,
+            540
+          ],
+          "zoom": 1.0,
+          "chip": "BlackBerry 10 and older"
+        },
+        {
+          "at": 8.3,
+          "chip": "No calls, texts or 911"
+        },
+        {
+          "at": 10.31
+        }
+      ]
     },
     "images": [],
     "bespoke": false,
@@ -1931,16 +3137,51 @@
         "template": "Acquisition",
         "props": {
           "mode": "merge",
-          "from": "Cylance",
+          "from": "Good Technology",
           "to": "BlackBerry",
-          "price": "$1.4 billion",
-          "caption": "BlackBerry buys Cylance",
-          "sub": "After Good Technology, $425m in 2015",
-          "eyebrow": "November 2018",
+          "price": "$425 million",
+          "caption": "BlackBerry buys Good Technology",
+          "eyebrow": "2015",
           "accent": "#E8A33D"
         }
       },
-      "motion": "Cylance slides into BlackBerry and is absorbed, price tag swings in; rail at Nov 2018"
+      "motion": "Cylance slides into BlackBerry and is absorbed, price tag swings in; rail at Nov 2018",
+      "beats": [
+        {
+          "at": 4.39,
+          "insert": {
+            "template": "Acquisition",
+            "props": {
+              "mode": "merge",
+              "from": "Cylance",
+              "to": "BlackBerry",
+              "price": "$1.4 billion",
+              "caption": "BlackBerry buys Cylance",
+              "sub": "A security firm",
+              "eyebrow": "November 2018",
+              "accent": "#E8A33D"
+            },
+            "layout": "replace"
+          }
+        },
+        {
+          "at": 6.9
+        },
+        {
+          "at": 9.12,
+          "insert": {
+            "template": "CalendarDate",
+            "props": {
+              "year": 2019,
+              "month": 5,
+              "caption": "BBM shuts down",
+              "sub": "For consumers",
+              "accent": "#C2523C"
+            },
+            "layout": "replace"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -1972,7 +3213,16 @@
           "accent": "#C2523C"
         }
       },
-      "motion": "the Cylance piece cracks off and docks with Arctic Wolf, price tag swings in; rail steps to Dec 2024"
+      "motion": "the Cylance piece cracks off and docks with Arctic Wolf, price tag swings in; rail steps to Dec 2024",
+      "beats": [
+        {
+          "at": 4.78,
+          "chip": "$160 million, plus shares"
+        },
+        {
+          "at": 6.6
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -2006,10 +3256,33 @@
     "props": {
       "value": 32000,
       "prefix": "~",
-      "label": "Patents to Malikie: $170m up front",
+      "label": "Patents to Malikie Innovations",
       "eyebrow": "Malikie Innovations, 2023",
       "accent": "#C2523C",
-      "motion": "patent count climbs, label rises, slow push"
+      "motion": "patent count climbs, label rises, slow push",
+      "beats": [
+        {
+          "at": 3.6
+        },
+        {
+          "at": 5.44,
+          "number": {
+            "value": 170,
+            "prefix": "$",
+            "suffix": " million",
+            "label": "Up front"
+          }
+        },
+        {
+          "at": 8.32,
+          "number": {
+            "value": 900,
+            "prefix": "$",
+            "suffix": " million",
+            "label": "Up to, in all"
+          }
+        }
+      ]
     },
     "images": [],
     "bespoke": false
@@ -2045,7 +3318,33 @@
       "director": "Matt Johnson",
       "sub": "A record 14 Canadian Screen Awards",
       "accent": "#C2523C",
-      "motion": "drawn title card: letters stagger in over a slow push, award count fades in"
+      "motion": "drawn title card: letters stagger in over a slow push, award count fades in",
+      "beats": [
+        {
+          "at": 3.0,
+          "focus": [
+            960,
+            470
+          ],
+          "zoom": 1.2
+        },
+        {
+          "at": 5.64,
+          "insert": {
+            "template": "KineticNumber",
+            "props": {
+              "value": 14,
+              "label": "Canadian Screen Awards, a record",
+              "accent": "#C2523C"
+            },
+            "layout": "replace"
+          }
+        },
+        {
+          "at": 8.91,
+          "chip": "Including Best Motion Picture"
+        }
+      ]
     },
     "images": [],
     "bespoke": true,
@@ -2059,11 +3358,20 @@
     "template": "KineticText",
     "props": {
       "lines": [
-        "A very good phone,",
-        "for a world that moved on."
+        "It didn't build a bad phone."
       ],
       "accent": "#C2523C",
-      "motion": "lines stagger in slowly, long hold"
+      "motion": "lines stagger in slowly, long hold",
+      "beats": [
+        {
+          "at": 3.48,
+          "line": "A very good phone,"
+        },
+        {
+          "at": 5.74,
+          "line": "for a world that moved on."
+        }
+      ]
     },
     "images": [],
     "bespoke": true,
@@ -2082,7 +3390,30 @@
       "layout": "card",
       "cardAspect": 1.333,
       "cardWidth": 1150,
-      "motion": "large framed print (960 px source), slow Ken Burns push, held into the end card"
+      "motion": "large framed print (960 px source), slow Ken Burns push, held into the end card",
+      "beats": [
+        {
+          "at": 2.28,
+          "detail": {
+            "focus": [
+              45,
+              55
+            ],
+            "zoom": 1.5,
+            "label": "What else could it hold?"
+          }
+        },
+        {
+          "at": 3.9,
+          "detail": {
+            "focus": [
+              50,
+              50
+            ],
+            "zoom": 1.0
+          }
+        }
+      ]
     },
     "images": [
       "i14 BlackBerry Bold 9000 in hand"

@@ -24,6 +24,23 @@ export type CalendarDateProps = {
   side?: React.ReactNode;
   /** Wrap in the ink ground (set false when nesting) */
   ground?: boolean;
+  /** Visual beats: event cards that join the caption one per entry of `beats` (at most seven words each) */
+  notes?: { text: string; sub?: string; color?: string }[];
+  /** Seconds (scene-relative) each note lands */
+  beats?: number[];
+};
+
+/** An event card under the caption; it opens its own space so the column re-centres smoothly */
+const Note: React.FC<{ text: string; sub?: string; color: string; at: number }> = ({ text, sub, color, at }) => {
+  const p = useProgress(at, 0.8, Easing.inOut(Easing.cubic));
+  return (
+    <div style={{ maxHeight: 190 * p, overflow: "visible", marginTop: 30 * p }}>
+      <div style={{ opacity: p, transform: `translateX(${(1 - p) * 80}px)`, background: C.slate, borderLeft: `10px solid ${color}`, borderRadius: 14, padding: "20px 30px", boxShadow: "0 20px 44px rgba(0,0,0,.45)" }}>
+        <div style={{ fontFamily: F.head, fontWeight: 800, fontSize: 48, lineHeight: 1.08, color: C.paper }}>{text}</div>
+        {sub ? <div style={{ fontFamily: F.mono, fontSize: 26, color: C.fog, marginTop: 8 }}>{sub}</div> : null}
+      </div>
+    </div>
+  );
 };
 
 /** Odometer-style digit that rolls to its value */
@@ -129,7 +146,7 @@ const MonthPage: React.FC<{ year: number; month: number; day?: number; at: numbe
 };
 
 /** A date as a calendar: year flip (year only) or a month page with the day circled. */
-export const CalendarDate: React.FC<CalendarDateProps> = ({ year, month, day, eyebrow, caption, sub, at = 0.8, accent = C.amber, side, ground = true }) => {
+export const CalendarDate: React.FC<CalendarDateProps> = ({ year, month, day, eyebrow, caption, sub, at = 0.8, accent = C.amber, side, ground = true, notes = [], beats = [] }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const push = interpolate(frame, [0, durationInFrames], [1, 1.05]);
@@ -149,6 +166,9 @@ export const CalendarDate: React.FC<CalendarDateProps> = ({ year, month, day, ey
           </div>
         ) : null}
         {side ? <div style={{ marginTop: 36, opacity: cap }}>{side}</div> : null}
+        {notes.map((n, i) => (
+          <Note key={i} text={n.text} sub={n.sub} color={n.color ?? accent} at={beats[i] ?? 9999} />
+        ))}
       </div>
     </div>
   );

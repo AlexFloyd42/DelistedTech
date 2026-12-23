@@ -12,17 +12,19 @@ export type QuoteCardProps = {
   at?: number[];
   /** Optional element beside the card (e.g. an Avatar2D head) */
   side?: React.ReactNode;
+  /** Seconds the attribution shows (default: after the last line); set early when the lines land on later beats */
+  attrAt?: number;
 };
 
 /** A quote on a paper card with a coloured rule and a source line. */
-export const QuoteCard: React.FC<QuoteCardProps> = ({ quote, attribution, accent = C.amber, at, side }) => {
+export const QuoteCard: React.FC<QuoteCardProps> = ({ quote, attribution, accent = C.amber, at, side, attrAt }) => {
   const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();
   const push = interpolate(frame, [0, durationInFrames], [1, 1.04]);
   const card = usePop(0.15);
   const dur = durationInFrames / fps;
   const times = at ?? quote.map((_, i) => 0.4 + i * Math.max(0.8, (dur - 1.2) / quote.length));
-  const attr = useProgress(times[times.length - 1] + 0.5, 0.5);
+  const attr = useProgress(attrAt ?? times[times.length - 1] + 0.5, 0.5);
   return (
     <Ground>
       <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 60, transform: `scale(${push})` }}>

@@ -5,6 +5,8 @@ import cuesJson from "../../../videos/blackberry/cues.json";
 import curve from "../../../videos/blackberry/curve.json";
 import musicJson from "../../../videos/blackberry/music.json";
 import scenesJson from "../../../videos/blackberry/scenes.json";
+import beatsJson from "../../../videos/blackberry/beats.json";
+import { BeatLayer, planBeats, type BeatInsert, type BeatSpec } from "../../components/beats";
 import { SceneFade } from "../../components/kit";
 import { Acquisition, type AcquisitionProps } from "../../templates/Acquisition";
 import { Avatar2D, AvatarFigure, type Avatar2DProps, type Person } from "../../templates/Avatar2D";
@@ -41,6 +43,8 @@ import { OS_ROWS, OS_SERIES, OS_SOURCE } from "./osShare";
 type Props = Record<string, unknown>;
 type Scene = { id: string; act: string; template: string; props: Props };
 const SCENES = scenesJson as unknown as Scene[];
+/** Natural pauses inside each shot, from scripts/beats.mjs */
+const BEATS = beatsJson as Record<string, number[]>;
 const cues = cuesJson as unknown as { total: number; scenes: Record<string, number>; speech: Record<string, number>; acts: Record<string, number> };
 
 export const TOTAL = cues.total + curve.endHold;
@@ -81,16 +85,12 @@ const SIGNS: Record<string, string> = {
 /** Per-scene additions the plan does not carry (layout, and timing as fractions of the narration) */
 const TWEAKS: Record<string, (c: Ctx) => Props> = {
   s13: () => ({ fromCenter: [-80.5, 43.5], fromScale: 500 }),
-  s19: (c) => ({ at: [c.mid(0.31), c.mid(0.41), c.mid(0.5)] }),
-  s36: (c) => ({ saysAt: c.mid(0.45) }),
   s38: (c) => ({ at: c.mid(0.55), labelAt: c.at }),
-  s50: (c) => ({ at: [c.at, c.mid(0.55)] }),
   s53: (c) => ({ saysAt: c.mid(0.45) }),
   s54: (c) => ({ saysAt: c.mid(0.5) }),
   s62: () => ({ focus: [480, 600] }),
   s63: () => ({ zoomStart: 0.1, zoomDur: 1.8 }),
   s80: (c) => ({ at: [c.at, c.mid(0.55)] }),
-  s88: (c) => ({ at: [c.mid(0.45), c.mid(0.72)] }),
 };
 
 type Chart = { shownTo: number; drawTo: number; callouts: Omit<Callout, "at">[] };
@@ -127,10 +127,13 @@ const photoLayout = (p: PhotoShotProps, c: Ctx): Partial<PhotoShotProps> => {
   return { cardWidth: width, captionBottom, cardTop: Math.max(50, Math.min((floor - outer) / 2 + 20, floor - outer)) };
 };
 
-const renderTemplate = (template: string, raw: Props, c: Ctx): React.ReactNode => {
-  const { motion: _motion, ...base } = raw;
+const renderTemplate = (template: string, raw: Props, c: Ctx, nat: Native = {}): React.ReactNode => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { motion: _motion, beats: rawBeats, chipPos: _chipPos, chipMode: _chipMode, ...base } = raw;
+  // a list of shot beats is staged by the composition; a list of times (an insert's own steps) goes to the template
+  if (Array.isArray(rawBeats) && rawBeats.every((x) => typeof x === "number")) base.beats = rawBeats;
   const tweak = TWEAKS[c.id]?.(c) ?? {};
-  const p: Props = { ...base, ...tweak };
+  const p: Props = { ...base, ...tweak, ...nativeProps(template, base, nat, c) };
   switch (template) {
     case "CalendarDate":
       return <CalendarDate at={c.at} {...(p as CalendarDateProps)} />;
@@ -145,7 +148,7 @@ const renderTemplate = (template: string, raw: Props, c: Ctx): React.ReactNode =
     case "Avatar2D": {
       const q = p as Avatar2DProps & { saysAt?: number };
       const people = q.people.map((x) => (x.says ? { ...x, saysAt: q.saysAt ?? c.at, sayWidth: x.says.length > 30 ? 660 : undefined } : x));
-      return <Avatar2D people={people} eyebrow={q.eyebrow} caption={q.caption} />;
+      return <Avatar2D people={people} eyebrow={q.eyebrow} caption={q.caption} steps={q.steps} beats={q.beats} railClear={c.timeline} />;
     }
     case "PhotoShot": {
       const q = p as PhotoShotProps;
@@ -218,6 +221,45 @@ const renderTemplate = (template: string, raw: Props, c: Ctx): React.ReactNode =
   }
 };
 
+/**
+ * SHOT BEATS (build rule 9b). A shot's `props.beats` in scenes.json is one list, in narration order.
+ * Each entry lands at a natural pause (videos/blackberry/beats.json) or fills the longest still stretch,
+ * and can carry a native step of the shot's own template and/or generic layer moves (components/beats.tsx):
+ *   detail {focus,zoom,label}  PhotoShot re-frame        step {fact,sub,spotlight,says}  Avatar2D
+ *   note {text,sub}            CalendarDate event card   number {value,...,label}        KineticNumber
+ *   line "text"                KineticText / QuoteCard line
+ *   focus/zoom, chip/sub, highlight, insert {template, props, layout}   any template
+ */
+type ShotBeat = BeatSpec & { detail?: Props; step?: Props; note?: Props; number?: Props; line?: string; still?: boolean };
+type Native = { detail?: Props[]; step?: Props[]; note?: Props[]; number?: Props[]; line?: string[]; times?: Record<string, number[]> };
+const NATIVE_KEYS = ["detail", "step", "note", "number", "line"] as const;
+
+const nativeProps = (template: string, base: Props, nat: Native, c: Ctx): Props => {
+  const t = nat.times ?? {};
+  switch (template) {
+    case "PhotoShot":
+      return nat.detail ? { details: nat.detail, beats: t.detail } : {};
+    case "Avatar2D":
+      return nat.step ? { steps: nat.step, beats: t.step } : {};
+    case "CalendarDate":
+      return nat.note ? { notes: nat.note, beats: t.note } : {};
+    case "KineticNumber":
+      return nat.number ? { then: nat.number, beats: t.number } : {};
+    case "KineticText":
+    case "QuoteCard": {
+      if (!nat.line) return {};
+      const key = template === "QuoteCard" ? "quote" : "lines";
+      const first = (base[key] as string[] | undefined) ?? [];
+      const firstAt = first.map((_, i) => Math.min(c.at, 0.4) + i * 0.8);
+      // a quote whose every line lands on a beat shows its attribution first
+      const attr = template === "QuoteCard" && first.length === 0 ? { attrAt: Math.min(c.at, 0.6) } : {};
+      return { [key]: [...first, ...nat.line], at: [...firstAt, ...(t.line ?? [])], ...attr };
+    }
+    default:
+      return {};
+  }
+};
+
 type Inner = { template: string; props: Props };
 type Beat = { index: number; labels: string[]; accent?: string; inner: Inner };
 
@@ -256,20 +298,61 @@ export const BlackBerry: React.FC<BlackBerryProps> = ({ voiceover, music }) => {
         const dur = slot + (last ? 0 : 0.25);
         const speech = Math.max(0, cues.speech[s.id] - start);
         const beat = s.template === "TimelineBeat" ? (s.props as unknown as Beat) : null;
+        const at = Math.min(speech + 0.3, Math.max(0.3, slot - 1.3));
         const ctx: Ctx = {
           id: s.id,
           dur: slot,
           speech,
-          at: Math.min(speech + 0.3, Math.max(0.3, slot - 1.3)),
+          at,
           mid: (f) => speech + f * (slot - speech),
           timeline: beat !== null,
           actStart: i > 0 && SCENES[i - 1].act !== s.act,
         };
+        const inner = beat ? beat.inner : { template: s.template, props: s.props };
+        const list = ((s.props.beats ?? inner.props.beats ?? []) as ShotBeat[]).filter(Boolean);
+        const pauses = (BEATS[s.id] ?? []) as number[];
+        const times = planBeats(list, pauses, Math.min(at + 1.1, slot - 2), slot - 0.7);
+        const nat: Native = { times: {} };
+        list.forEach((b, k) => {
+          for (const key of NATIVE_KEYS) {
+            const v = b[key];
+            if (v === undefined) continue;
+            ((nat[key] ??= []) as unknown[]).push(v);
+            (nat.times![key] ??= []).push(times[k]);
+          }
+        });
+        // every beat that does not move the picture by itself gets a gentle re-frame (in to 108% and back out,
+        // centred), so the beat reads as an event and not just a few new pixels
+        let auto = 0;
+        const moved = (b: ShotBeat) => b.focus || b.zoom !== undefined || b.insert || b.detail;
+        const withCam = list.map((b) => {
+          if (moved(b) || b.still || inner.template === "PhotoShot") return b;
+          const zoom = auto++ % 2 === 0 ? 1.08 : 1;
+          return { ...b, focus: [960, 540] as [number, number], zoom };
+        });
+        const layer = withCam.map((b, k) => ({ b, t: times[k] })).filter(({ b }) => b.focus || b.zoom !== undefined || b.chip || b.highlight || b.insert);
+        const renderInsert = (ins: BeatInsert, d: number) =>
+          renderTemplate(ins.template, ins.props, { ...ctx, id: `${s.id}-insert`, dur: d, speech: 0, at: 0.4, mid: (f) => f * d, actStart: false });
+        const shot = renderTemplate(inner.template, inner.props, ctx, nat);
         return (
           <Sequence key={s.id} name={s.id} from={frames(start)} durationInFrames={frames(start + dur) - frames(start)}>
             {/* the outgoing shot stays opaque; the incoming one fades in on top, so shared elements never dip */}
             <SceneFade dur={dur} inS={i === 0 ? 0.01 : 0.25} outS={0.01}>
-              {beat ? renderTemplate(beat.inner.template, beat.inner.props, ctx) : renderTemplate(s.template, s.props, ctx)}
+              {layer.length ? (
+                <BeatLayer
+                  items={layer.map((x) => x.b)}
+                  times={layer.map((x) => x.t)}
+                  accent={(inner.props.accent as string | undefined) ?? C.amber}
+                  chipPos={(s.props.chipPos ?? inner.props.chipPos) as "tr" | "tl" | "br" | "bl" | "mr" | undefined}
+                  chipMode={(s.props.chipMode ?? inner.props.chipMode) as "stack" | "swap" | undefined}
+                  railClear={beat !== null}
+                  renderInsert={renderInsert}
+                >
+                  {shot}
+                </BeatLayer>
+              ) : (
+                shot
+              )}
             </SceneFade>
           </Sequence>
         );
