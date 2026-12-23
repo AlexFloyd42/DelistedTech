@@ -38,12 +38,12 @@ Map data: Natural Earth (public domain)
 - NPR transcript, Obama on his BlackBerry and the White House compromise (January 2009): https://www.npr.org/transcripts/99790788
 - Gartner smartphone sales to end users by operating system (2007-2014); 2011 from Canalys; 2015-16 Q4 figures
 
-## Media credits
+## Clip credits
 
-- Clip: BlackBerry Bold 2008 TV advert — BlackBerry (RIM) TV advert, 2008 [LINK NEEDED]
-- Clip: Steve Jobs unveils the iPhone, Macworld 2007 — Apple, Macworld 2007 keynote [LINK NEEDED]
-- Clip: Steve Ballmer on the iPhone, CNBC, January 2007 — CNBC, January 2007: https://www.cnbc.com/id/16671712
-- Clip: TV news report on the BlackBerry outage, October 2011 — CBC News [LINK NEEDED]
-- Clip: BlackBerry 10 / Z10 unveiling, 30 January 2013 — BlackBerry 10 launch event, 30 January 2013 [LINK NEEDED]
+- BlackBerry Bold TV advert, 2008: BlackBerry (RIM)
+- iPhone unveiling, Macworld 2007: Apple
+- Steve Ballmer on the iPhone, January 2007: CNBC
+- BlackBerry outage report, October 2011: CBC News
+- BlackBerry 10 launch, January 2013: BlackBerry
 
 #BlackBerry #TechHistory #Delisted
