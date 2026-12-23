@@ -1004,18 +1004,30 @@
             "title": "Settlement",
             "value": "$612.5 million"
           },
-          "accent": "#C2523C"
+          "accent": "#C2523C",
+          "gavelAt": 4.8,
+          "cardAt": 7.0
         }
       },
       "motion": "courtroom builds in: judge, jury, tables; gavel strikes once; settlement card slides in; rail steps to Mar 2006",
       "beats": [
         {
-          "at": 2.34,
-          "chip": "A patent fight with NTP"
+          "at": 2.4,
+          "highlight": [
+            150,
+            580,
+            1620,
+            300
+          ]
         },
         {
-          "at": 4.5,
-          "chip": "Settled, March 2006"
+          "at": 4.6,
+          "highlight": [
+            700,
+            40,
+            520,
+            420
+          ]
         }
       ]
     },
