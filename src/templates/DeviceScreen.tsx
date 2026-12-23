@@ -24,12 +24,14 @@ export type DeviceScreenProps = {
   until?: number;
   /** Keep the bottom clear for a TimelineRail */
   railClear?: boolean;
+  /** Seconds (scene-relative) at which a frame draws on around the handset's screen; it follows the handset's tilt and float */
+  markAt?: number[];
 };
 
 const SCREEN = { x: 34, y: 52, w: 352, h: 318 };
 
 /** An original flat BlackBerry-style handset: screen above a trackball row and a QWERTY keyboard. */
-const Handset: React.FC<{ children: React.ReactNode; accent: string }> = ({ children, accent }) => {
+const Handset: React.FC<{ children: React.ReactNode; accent: string; mark?: number }> = ({ children, accent, mark = 0 }) => {
   const keys: React.ReactNode[] = [];
   const rows = [10, 10, 9, 7];
   rows.forEach((n, r) => {
@@ -65,6 +67,11 @@ const Handset: React.FC<{ children: React.ReactNode; accent: string }> = ({ chil
         <circle cx={378} cy={32} r={5} fill={accent} opacity={0.8} />
       </svg>
       <div style={{ position: "absolute", left: SCREEN.x, top: SCREEN.y, width: SCREEN.w, height: SCREEN.h, overflow: "hidden", borderRadius: 4, background: "#0f141b" }}>{children}</div>
+      {mark > 0 ? (
+        <svg width={420} height={720} viewBox="0 0 420 720" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+          <rect x={SCREEN.x - 22} y={SCREEN.y - 22} width={SCREEN.w + 44} height={SCREEN.h + 44} rx={18} fill="none" stroke={accent} strokeWidth={7} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - mark} />
+        </svg>
+      ) : null}
     </div>
   );
 };
@@ -229,6 +236,7 @@ export const DeviceScreen: React.FC<DeviceScreenProps> = ({
   at = 0.8,
   until,
   railClear,
+  markAt = [],
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
@@ -246,7 +254,7 @@ export const DeviceScreen: React.FC<DeviceScreenProps> = ({
   return (
     <Ground>
       <div style={{ position: "absolute", left: 470, top: railClear ? 455 : 540, transform: `translate(-50%, -50%) translateY(${float + (1 - enter) * 120}px) scale(${scale * push}) rotate(-4deg)`, opacity: enter }}>
-        <Handset accent={accent}>
+        <Handset accent={accent} mark={Math.max(0, ...markAt.map((m) => interpolate(t, [m, m + 0.7], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) })))}>
           {mode === "chat" ? <Chat people={people} messages={messages} times={times} accent={accent} /> : null}
           {mode === "email" ? <Inbox emails={emails} already={already} times={times} accent={accent} /> : null}
           {mode === "noservice" ? <NoService at={at} accent={accent} /> : null}

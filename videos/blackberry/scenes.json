@@ -3,16 +3,18 @@
     "id": "s01",
     "act": "hook",
     "label": "worth 83 billion",
-    "template": "KineticNumber",
+    "template": "MoneyPile",
     "props": {
       "value": 83,
-      "prefix": "$",
       "suffix": " billion",
       "label": "One phone maker's value",
       "eyebrow": "June 2008",
+      "device": "bold9000",
       "accent": "#3C9A8F",
-      "at": 3.4,
-      "motion": "value counts up on '83 billion', label rises, slow push"
+      "at": -0.2,
+      "dur": 3.7,
+      "motion": "a Bold 9000 drops in on frame 0 while money bags rain onto a pile; the value ticks to $83 billion as the pile tops out",
+      "fast": true
     },
     "images": [],
     "bespoke": false,
@@ -56,16 +58,18 @@
     "id": "s04",
     "act": "hook",
     "label": "worth 6 billion",
-    "template": "KineticNumber",
+    "template": "MoneyPile",
     "props": {
+      "from": 83,
       "value": 6,
-      "prefix": "$",
+      "max": 83,
       "suffix": " billion",
       "label": "Its value four years later",
       "eyebrow": "2012",
-      "accent": "#C2523C",
-      "at": 0.8,
-      "motion": "value counts up on '6 billion', label rises, slow push"
+      "tone": "loss",
+      "at": 0.3,
+      "dur": 1.6,
+      "motion": "the $83bn pile collapses: bags tumble away until a few are left; figure ticks down to $6 billion in brick"
     },
     "images": [],
     "bespoke": false
@@ -96,19 +100,17 @@
     "id": "s06",
     "act": "hook",
     "label": "the question",
-    "template": "KineticText",
+    "template": "ShareGrid",
     "props": {
-      "lines": [
-        "So how did BlackBerry"
-      ],
+      "share": 34,
+      "total": 100,
+      "at": -3,
+      "drainAt": 0.4,
+      "figure": "?",
+      "caption": "How did BlackBerry lose it?",
+      "sub": "The market it built",
       "accent": "#E8A33D",
-      "motion": "words stagger in; second line lands on 'lose'",
-      "beats": [
-        {
-          "at": 1.7,
-          "line": "lose the market it built?"
-        }
-      ]
+      "motion": "the third of America's phones from s02 are lit, then go dark one by one; the question lands beside the grid"
     },
     "images": [],
     "bespoke": false
@@ -237,11 +239,11 @@
         {
           "at": 2.67,
           "insert": {
-            "template": "KineticNumber",
+            "template": "CalendarDate",
             "props": {
-              "value": 15,
-              "suffix": " years",
-              "label": "Until it made its name",
+              "year": 1999,
+              "caption": "Fifteen years away",
+              "sub": "The product that made its name",
               "accent": "#E8A33D"
             },
             "layout": "replace"
@@ -301,87 +303,73 @@
     "id": "s12",
     "act": "origins",
     "label": "two CEOs",
-    "template": "KineticText",
+    "template": "OrgChart",
     "props": {
-      "lines": [
-        "Two co-CEOs."
+      "leaders": [
+        {
+          "name": "Mike Lazaridis",
+          "role": "The engineer",
+          "skin": "#e0b89a",
+          "hair": "swept",
+          "hairColour": "#6b5a4a",
+          "suit": "#2A313B",
+          "tie": "#7C8590"
+        },
+        {
+          "name": "Jim Balsillie",
+          "role": "The dealmaker",
+          "skin": "#e8c0a0",
+          "hair": "receding",
+          "hairColour": "#3a2f28",
+          "suit": "#1f2630",
+          "tie": "#E8A33D"
+        }
       ],
-      "eyebrow": "Lazaridis and Balsillie",
+      "title": "Co-CEOs",
+      "caption": "Two at the top",
       "accent": "#E8A33D",
-      "motion": "lines stagger in; the two co-CEOs' avatars take over for the second sentence; chips land on the last two",
+      "motion": "org chart: two avatars at the top joined into one co-CEO box, staff pour in below; spotlight engineer, then dealmaker, then captions swap",
       "beats": [
         {
           "at": 3.42,
-          "line": "One engineer."
+          "step": {
+            "spotlight": [
+              0
+            ]
+          }
         },
         {
           "at": 4.55,
-          "line": "One dealmaker."
+          "step": {
+            "spotlight": [
+              1
+            ]
+          }
         },
         {
           "at": 5.75,
-          "insert": {
-            "template": "Avatar2D",
-            "props": {
-              "people": [
-                {
-                  "name": "Mike Lazaridis",
-                  "role": "The engineer",
-                  "skin": "#e0b89a",
-                  "hair": "swept",
-                  "hairColour": "#6b5a4a",
-                  "suit": "#2A313B",
-                  "tie": "#7C8590"
-                },
-                {
-                  "name": "Jim Balsillie",
-                  "role": "The dealmaker",
-                  "skin": "#e8c0a0",
-                  "hair": "receding",
-                  "hairColour": "#3a2f28",
-                  "suit": "#1f2630",
-                  "tie": "#E8A33D"
-                }
-              ],
-              "caption": "Two chief executives",
-              "steps": [
-                {
-                  "spotlight": [
-                    0
-                  ]
-                },
-                {
-                  "spotlight": [
-                    1
-                  ]
-                },
-                {
-                  "spotlight": [
-                    0,
-                    1
-                  ]
-                }
-              ],
-              "beats": [
-                0.6,
-                1.6,
-                2.6
-              ]
-            },
-            "layout": "replace"
+          "step": {
+            "spotlight": [
+              0,
+              1
+            ],
+            "caption": "Two chief executives"
           }
         },
         {
           "at": 8.9,
-          "chip": "An odd arrangement"
+          "step": {
+            "caption": "An odd arrangement"
+          }
         },
         {
           "at": 10.57,
-          "chip": "It lasted twenty years",
-          "sub": "1992 to 2012"
+          "step": {
+            "caption": "It lasted twenty years",
+            "sub": "1992 to 2012"
+          }
         }
-      ],
-      "chipPos": "tr"
+      ]
     },
     "bespoke": false
   },
@@ -452,12 +440,11 @@
         {
           "at": 7.2,
           "insert": {
-            "template": "KineticText",
+            "template": "DeviceScreen",
             "props": {
-              "lines": [
-                "Don't make people check.",
-                "Push it to them."
-              ],
+              "mode": "email",
+              "caption": "Push it to them",
+              "sub": "Don't make people check",
               "accent": "#3C9A8F"
             },
             "layout": "replace"
@@ -473,23 +460,23 @@
     "id": "s15",
     "act": "origins",
     "label": "venture money",
-    "template": "KineticNumber",
+    "template": "MoneyPile",
     "props": {
       "value": 5,
       "prefix": "C$",
+      "mark": "C$",
       "suffix": " million",
-      "label": "Venture round led by Working Ventures",
+      "label": "Raised from venture investors",
       "eyebrow": "1995",
+      "source": "Venture investors",
       "accent": "#3C9A8F",
-      "motion": "value counts up, label rises, slow push",
+      "at": 0.5,
+      "dur": 4,
+      "motion": "bags arc from the investors' building onto RIM's pile; figure ticks to C$5 million",
       "beats": [
         {
-          "at": 2.6,
-          "chip": "Venture investors"
-        },
-        {
           "at": 5.17,
-          "chip": "Working Ventures Canadian Fund"
+          "chip": "Led by Working Ventures"
         }
       ]
     },
@@ -525,12 +512,29 @@
         {
           "at": 7.32,
           "insert": {
-            "template": "KineticText",
+            "template": "Checklist",
             "props": {
-              "lines": [
-                "Money.",
-                "A network.",
-                "An idea."
+              "items": [
+                {
+                  "icon": "bag",
+                  "label": "Money",
+                  "state": "tick"
+                },
+                {
+                  "icon": "tower",
+                  "label": "A network",
+                  "state": "tick"
+                },
+                {
+                  "icon": "bulb",
+                  "label": "An idea",
+                  "state": "tick"
+                }
+              ],
+              "times": [
+                0.1,
+                0.9,
+                1.6
               ],
               "accent": "#3C9A8F"
             },
@@ -546,18 +550,41 @@
     "id": "s17",
     "act": "origins",
     "label": "handover to rise",
-    "template": "KineticText",
+    "template": "Checklist",
     "props": {
-      "lines": [
-        "Now it needed",
-        "the product"
+      "items": [
+        {
+          "icon": "bag",
+          "label": "Money",
+          "state": "tick"
+        },
+        {
+          "icon": "tower",
+          "label": "A network",
+          "state": "tick"
+        },
+        {
+          "icon": "bulb",
+          "label": "An idea",
+          "state": "tick"
+        },
+        {
+          "icon": "phone",
+          "label": "The product",
+          "state": "open"
+        }
       ],
+      "already": 3,
+      "times": [
+        0.4
+      ],
+      "device": "850",
+      "revealAt": 2,
       "accent": "#E8A33D",
-      "motion": "words stagger in over a slow push"
+      "motion": "the checklist from s16 holds three ticks; the fourth row, the product, lands open; a pager silhouette beside it lights up into the 850"
     },
     "images": [],
-    "bespoke": true,
-    "note": "no template fits: an untagged statement beat with no place, company, date, person, number or photo; needs a reusable kinetic text card (KineticText: words stagger in over a slow push)"
+    "bespoke": true
   },
   {
     "id": "s18",
@@ -597,46 +624,59 @@
     "id": "s19",
     "act": "rise",
     "label": "mail follows you",
-    "template": "KineticText",
+    "template": "Journey",
     "props": {
-      "lines": [
-        "Your work email followed you."
+      "stops": [
+        {
+          "kind": "office",
+          "label": "Out of the office"
+        },
+        {
+          "kind": "train",
+          "label": "On the train"
+        },
+        {
+          "kind": "airport",
+          "label": "In the airport"
+        },
+        {
+          "kind": "dinner",
+          "label": "At dinner"
+        }
+      ],
+      "device": "850",
+      "times": [
+        3.16,
+        4.15,
+        5.1
       ],
       "accent": "#E8A33D",
-      "motion": "three lines stagger in one per sentence, slow push",
+      "motion": "panorama: office, train, airport, dinner; the camera moves stop to stop and a new email flies onto the 850 at each one; a lawyer and a banker take over for the last sentence",
       "beats": [
-        {
-          "at": 3.16,
-          "line": "On the train.",
-          "insert": {
-            "template": "DeviceModel",
-            "props": {
-              "model": "957",
-              "screen": "email",
-              "accent": "#E8A33D",
-              "tilt": 3
-            },
-            "layout": "right"
-          }
-        },
-        {
-          "at": 4.15,
-          "line": "In the airport."
-        },
-        {
-          "at": 5.1,
-          "line": "At dinner."
-        },
         {
           "at": 7.57,
           "insert": {
-            "template": "KineticText",
+            "template": "Avatar2D",
             "props": {
-              "lines": [
-                "For a lawyer or a banker:",
-                "never out of reach."
+              "people": [
+                {
+                  "name": "A lawyer",
+                  "skin": "#d9a77c",
+                  "hair": "bob",
+                  "hairColour": "#3a2c22",
+                  "suit": "#2A313B",
+                  "tie": "#7C8590"
+                },
+                {
+                  "name": "A banker",
+                  "skin": "#e8c0a0",
+                  "hair": "short",
+                  "hairColour": "#6b5a4a",
+                  "suit": "#1f2630",
+                  "tie": "#3C9A8F"
+                }
               ],
-              "accent": "#E8A33D"
+              "caption": "Never out of reach"
             },
             "layout": "replace"
           }
@@ -644,8 +684,7 @@
       ]
     },
     "images": [],
-    "bespoke": true,
-    "note": "no template fits: a list of everyday settings with no place or date; needs KineticText (or a small illustrated vignette)"
+    "bespoke": false
   },
   {
     "id": "s20",
@@ -915,12 +954,7 @@
       "beats": [
         {
           "at": 2.6,
-          "highlight": [
-            262,
-            100,
-            420,
-            380
-          ]
+          "mark": true
         },
         {
           "at": 5.25,
@@ -937,12 +971,16 @@
         {
           "at": 11.35,
           "insert": {
-            "template": "KineticNumber",
+            "template": "PeopleSwarm",
             "props": {
               "value": 43,
               "suffix": " million",
               "label": "BBM users by 2011",
-              "accent": "#E8A33D"
+              "count": 130,
+              "hero": "bold9000",
+              "accent": "#E8A33D",
+              "at": 0.1,
+              "dur": 2.6
             },
             "layout": "replace"
           }
@@ -1089,17 +1127,20 @@
       ],
       "accent": "#E8A33D",
       "inner": {
-        "template": "KineticNumber",
+        "template": "MoneyPile",
         "props": {
           "value": 250,
-          "prefix": "$",
           "suffix": "m+",
           "label": "Stock-option accounting errors",
           "eyebrow": "March 2007",
-          "accent": "#C2523C"
+          "flag": true,
+          "tone": "loss",
+          "accent": "#C2523C",
+          "at": 0.6,
+          "dur": 2.6
         }
       },
-      "motion": "value counts up, label rises; rail steps to 2007",
+      "motion": "bags of money with brick warning tags pile up to $250m+; rail steps to 2007",
       "beats": [
         {
           "at": 1.97,
@@ -1141,7 +1182,8 @@
             "layout": "replace"
           }
         }
-      ]
+      ],
+      "chipMode": "swap"
     },
     "images": [],
     "bespoke": false,
@@ -1270,34 +1312,26 @@
         {
           "at": 3,
           "insert": {
-            "template": "KineticNumber",
+            "template": "MoneyPile",
             "props": {
               "value": 67,
-              "prefix": "$",
               "suffix": " billion+",
-              "label": "RIM's value, October 2007",
-              "accent": "#3C9A8F"
-            },
-            "layout": "replace"
-          }
-        },
-        {
-          "at": 6.07,
-          "insert": {
-            "template": "KineticText",
-            "props": {
-              "lines": [
-                "For a moment,",
-                "Canada's most valuable company."
-              ],
-              "accent": "#3C9A8F"
+              "label": "RIM, October 2007",
+              "compare": {
+                "label": "Royal Bank of Canada",
+                "share": 0.82
+              },
+              "passAt": 3.1,
+              "accent": "#3C9A8F",
+              "at": 0.2,
+              "dur": 2.6
             },
             "layout": "replace"
           }
         },
         {
           "at": 8.6,
-          "chip": "Passes the Royal Bank of Canada"
+          "chip": "Canada's most valuable company"
         }
       ]
     },
@@ -1335,13 +1369,15 @@
         {
           "at": 6.76,
           "insert": {
-            "template": "KineticNumber",
+            "template": "MoneyPile",
             "props": {
               "value": 83,
-              "prefix": "$",
               "suffix": " billion",
               "label": "RIM at its peak",
-              "accent": "#3C9A8F"
+              "device": "bold9000",
+              "accent": "#3C9A8F",
+              "at": 0.1,
+              "dur": 2
             },
             "layout": "replace"
           }
@@ -1359,20 +1395,17 @@
     "id": "s33",
     "act": "peak",
     "label": "41 million",
-    "template": "KineticNumber",
+    "template": "PeopleSwarm",
     "props": {
       "value": 41,
       "suffix": " million",
       "label": "BlackBerry subscribers",
       "eyebrow": "February 2010",
-      "accent": "#3C9A8F",
-      "motion": "value counts up, label rises, slow push",
-      "beats": [
-        {
-          "at": 2.8,
-          "chip": "More than 41 million"
-        }
-      ]
+      "count": 140,
+      "accent": "#E8A33D",
+      "at": 0.4,
+      "dur": 3.4,
+      "motion": "a crowd of subscriber figures pours out from the centre and multiplies as the count ticks to 41 million"
     },
     "images": [],
     "bespoke": false,
@@ -1454,7 +1487,7 @@
     "template": "QuoteCard",
     "props": {
       "quote": [],
-      "attribution": "Barack Obama, CNBC and the New York Times, January 2009",
+      "attribution": "To CNBC and the New York Times, January 2009",
       "speaker": {
         "name": "Barack Obama",
         "role": "President-elect",
@@ -1464,8 +1497,10 @@
         "suit": "#2A313B",
         "tie": "#3b5b8c"
       },
+      "object": "bold9000",
+      "handsAt": 1,
       "accent": "#E8A33D",
-      "motion": "his avatar beside the card, quote lines stagger in, slow push",
+      "motion": "his avatar with his BlackBerry beside him; the quote fills his speech bubble; on the second line hands reach in to pry the phone away",
       "beats": [
         {
           "at": 3.51,
@@ -1514,22 +1549,28 @@
     "id": "s38",
     "act": "peak",
     "label": "the endorsement",
-    "template": "KineticNumber",
+    "template": "MoneyPile",
     "props": {
-      "range": [
-        25,
-        50
-      ],
-      "prefix": "$",
+      "value": 25,
+      "rangeLow": 25,
       "suffix": " million",
       "label": "A presidential endorsement",
+      "device": "bold9000",
       "accent": "#3C9A8F",
-      "motion": "number counts up to the range, slow push",
+      "at": 0.5,
+      "dur": 1.8,
+      "motion": "the Bold stands beside a pile that grows to $25m, then to $50m",
       "beats": [
         {
           "at": 2.61,
           "chip": "Marketing executives",
           "sub": "The New York Times"
+        },
+        {
+          "at": 4.61,
+          "step": {
+            "value": 50
+          }
         },
         {
           "at": 6.6,
@@ -1538,30 +1579,23 @@
       ]
     },
     "images": [],
-    "bespoke": true,
-    "note": "template missing: KineticNumber"
+    "bespoke": false
   },
   {
     "id": "s39",
     "act": "peak",
     "label": "handover to turn",
-    "template": "KineticText",
+    "template": "StageReveal",
     "props": {
-      "lines": [
-        "On top of the world."
-      ],
+      "hero": "bold9000",
+      "heroLabel": "On top of the world",
+      "reveal": "iphone",
+      "revealLabel": "Already on stage",
+      "revealAt": 2.93,
+      "tag": "2007: two years earlier",
+      "tagAt": 6.59,
       "accent": "#E8A33D",
-      "motion": "lines stagger in over a slow push",
-      "beats": [
-        {
-          "at": 2.93,
-          "line": "But the end was already on stage."
-        },
-        {
-          "at": 6.59,
-          "line": "Two years earlier."
-        }
-      ]
+      "motion": "the Bold stands on top of a globe; the camera moves across to a stage where the curtains part on a touchscreen phone; the date tag pops"
     },
     "images": [],
     "bespoke": false,
@@ -1708,18 +1742,32 @@
     "id": "s44",
     "act": "turn",
     "label": "no keyboard, no business",
-    "template": "KineticText",
+    "template": "Checklist",
     "props": {
-      "lines": [
-        "No keyboard.",
-        "No business customers."
+      "device": "iphone",
+      "items": [
+        {
+          "icon": "keyboard",
+          "label": "No keyboard",
+          "state": "cross"
+        },
+        {
+          "icon": "briefcase",
+          "label": "No business customers",
+          "state": "cross"
+        }
+      ],
+      "times": [
+        0.55,
+        1.6
       ],
       "accent": "#C2523C",
-      "motion": "two lines land one after another, slow push",
+      "motion": "the touchscreen phone beside two crossed-out rows: keyboard, business customers",
       "beats": [
         {
           "at": 3.04,
-          "chip": "How BlackBerry saw the world"
+          "chip": "How BlackBerry saw the world",
+          "color": "#C2523C"
         }
       ]
     },
@@ -1733,7 +1781,7 @@
     "template": "QuoteCard",
     "props": {
       "quote": [],
-      "attribution": "Mike Lazaridis's thought, as told in Losing the Signal",
+      "attribution": "His thought, as told in Losing the Signal",
       "speaker": {
         "name": "Mike Lazaridis",
         "role": "Co-founder, RIM",
@@ -1743,27 +1791,18 @@
         "suit": "#2A313B",
         "tie": "#7C8590"
       },
+      "thought": true,
+      "object": "iphone",
+      "book": "Losing the Signal",
+      "bookAt": 3.48,
       "accent": "#C2523C",
-      "motion": "his avatar beside the card; chips for the keynote and the book, then the reported thought lands (a thought, not an on-camera quote)",
+      "motion": "Lazaridis beside the iPhone he watched unveiled; the book's cover slides in; the reported thought lands in a thought bubble",
       "beats": [
-        {
-          "at": 1.32,
-          "chip": "He watched the keynote too",
-          "color": "#C2523C"
-        },
-        {
-          "at": 3.48,
-          "chip": "Losing the Signal",
-          "sub": "McNish and Silcoff, 2015",
-          "color": "#C2523C"
-        },
         {
           "at": 5.79,
           "line": "How did they do that?"
         }
-      ],
-      "chipPos": "tr",
-      "chipMode": "swap"
+      ]
     },
     "bespoke": false,
     "para": true
@@ -1815,27 +1854,41 @@
     "template": "QuoteCard",
     "props": {
       "quote": [],
-      "attribution": "A top RIM lieutenant, Losing the Signal",
+      "attribution": "A top RIM lieutenant, in Losing the Signal",
+      "speaker": {
+        "name": "A top lieutenant",
+        "role": "RIM",
+        "skin": "#d9a77c",
+        "hair": "short",
+        "hairColour": "#4a3a2e",
+        "suit": "#2A313B",
+        "tie": "#C2523C"
+      },
+      "object": "iphone",
+      "marks": [
+        "lock",
+        [
+          "battery",
+          "keyboard"
+        ]
+      ],
+      "book": "Losing the Signal",
+      "bookAt": 2.53,
       "accent": "#C2523C",
-      "motion": "two quote lines stagger in, slow push",
+      "motion": "an unnamed lieutenant beside the iPhone; the book slides in; each line pops a flaw badge onto the phone (open lock, low battery, keyboard)",
       "beats": [
-        {
-          "at": 2.53,
-          "chip": "Why it was no threat"
-        },
         {
           "at": 4.44,
           "line": "“It wasn't secure.”"
         },
         {
           "at": 5.85,
-          "line": "“Rapid battery drain and a lousy keyboard.”"
+          "line": "“It had rapid battery drain and a lousy keyboard.”"
         }
       ]
     },
     "images": [],
-    "bespoke": true,
-    "note": "template missing: QuoteCard (unnamed speaker, so no Avatar2D)"
+    "bespoke": false
   },
   {
     "id": "s49",
@@ -1887,23 +1940,37 @@
     "id": "s50",
     "act": "turn",
     "label": "beat: a computer that makes calls",
-    "template": "KineticText",
+    "template": "IconEquation",
     "props": {
-      "lines": [
-        "Not a phone that did email."
+      "rows": [
+        {
+          "terms": [
+            "phone",
+            "envelope"
+          ],
+          "label": "Not a phone that did email",
+          "strike": true
+        },
+        {
+          "terms": [
+            "computer",
+            "call"
+          ],
+          "result": {
+            "device": "iphone"
+          },
+          "label": "A computer that made calls"
+        }
+      ],
+      "times": [
+        0.3,
+        2.67
       ],
       "accent": "#C2523C",
-      "motion": "first line in, struck through in Fog, second line lands in amber; slow push",
-      "beats": [
-        {
-          "at": 2.67,
-          "line": "A computer that made calls."
-        }
-      ]
+      "motion": "picture sum: phone + email is struck out; computer + calls = the iPhone"
     },
     "images": [],
-    "bespoke": true,
-    "note": "no template fits: an untagged statement beat with no place, company, date, person, number or photo; needs a reusable kinetic text card (KineticText: words stagger in over a slow push)"
+    "bespoke": false
   },
   {
     "id": "s51",
@@ -1970,7 +2037,7 @@
       "quote": [
         "“An overwhelming success”"
       ],
-      "attribution": "Jim Balsillie, on the Storm launch",
+      "attribution": "On the Storm launch",
       "speaker": {
         "name": "Jim Balsillie",
         "role": "Co-CEO, RIM",
@@ -1980,8 +2047,12 @@
         "suit": "#1f2630",
         "tie": "#E8A33D"
       },
+      "object": "storm",
+      "marks": [
+        "check"
+      ],
       "accent": "#3C9A8F",
-      "motion": "his avatar beside the card, quote lands, slow push"
+      "motion": "Balsillie beside the Storm; his verdict fills the speech bubble and a tick pops on the phone"
     },
     "images": [],
     "bespoke": false
@@ -2013,33 +2084,19 @@
     "id": "s55",
     "act": "turn",
     "label": "replacing every Storm",
-    "template": "DeviceScreen",
+    "template": "DeviceStream",
     "props": {
-      "mode": "email",
-      "emails": [
-        {
-          "from": "Carrier desk",
-          "subject": "Storm launch figures"
-        },
-        {
-          "from": "Verizon",
-          "subject": "Storm returns"
-        },
-        {
-          "from": "Verizon",
-          "subject": "Re: Storm returns"
-        },
-        {
-          "from": "Verizon",
-          "subject": "Virtually every unit"
-        }
-      ],
-      "already": 1,
-      "caption": "Virtually every Storm replaced",
-      "sub": "According to Losing the Signal",
+      "mode": "return",
+      "model": "storm",
+      "count": 12,
+      "keep": 1,
+      "caption": "Virtually every Storm",
+      "sub": "Replaced, says Losing the Signal",
       "eyebrow": "Verizon",
+      "crateLabel": "Returns",
       "accent": "#C2523C",
-      "motion": "handset floats; complaints from the carrier pile into the inbox"
+      "at": 0.4,
+      "motion": "a shelf of Storms empties one by one into a returns crate; one is left"
     },
     "images": [],
     "bespoke": false
@@ -2454,25 +2511,16 @@
         {
           "at": 4.63,
           "insert": {
-            "template": "KineticNumber",
+            "template": "MoneyPile",
             "props": {
-              "value": 30,
-              "prefix": "$",
+              "from": 30,
+              "value": 6,
+              "max": 30,
               "suffix": " billion",
-              "label": "A year earlier",
-              "accent": "#3C9A8F",
-              "then": [
-                {
-                  "value": 6,
-                  "prefix": "$",
-                  "suffix": " billion",
-                  "label": "May 2012",
-                  "accent": "#C2523C"
-                }
-              ],
-              "beats": [
-                1.3
-              ]
+              "label": "Down from $30bn a year earlier",
+              "tone": "loss",
+              "at": 0.3,
+              "dur": 1.4
             },
             "layout": "replace"
           }
@@ -2720,17 +2768,22 @@
       ],
       "accent": "#C2523C",
       "inner": {
-        "template": "KineticNumber",
+        "template": "MoneyPile",
         "props": {
-          "value": 965,
-          "prefix": "$",
+          "from": 965,
+          "value": 0,
+          "max": 965,
+          "display": "change",
           "suffix": " million",
           "label": "Quarterly loss",
           "eyebrow": "27 September 2013",
-          "accent": "#C2523C"
+          "tone": "loss",
+          "accent": "#C2523C",
+          "at": 0.5,
+          "dur": 2.4
         }
       },
-      "motion": "loss counts up, label rises; rail steps to 27 Sep",
+      "motion": "a full pile of money drains away as the loss counts to $965m; then unsold Z10s tumble onto a heap for the charge; rail steps to 27 Sep",
       "beats": [
         {
           "at": 3.2,
@@ -2738,27 +2791,22 @@
         },
         {
           "at": 5.79,
-          "number": {
-            "value": 934,
-            "prefix": "~$",
-            "suffix": " million",
-            "label": "Charge, mainly unsold Z10s"
-          }
-        },
-        {
-          "at": 8.9,
           "insert": {
-            "template": "DeviceModel",
+            "template": "DeviceStream",
             "props": {
+              "mode": "pile",
               "model": "z10",
+              "count": 28,
               "caption": "Unsold Z10s",
-              "accent": "#C2523C",
-              "screen": "home"
+              "sub": "~$934 million charge",
+              "eyebrow": "The charge",
+              "accent": "#C2523C"
             },
-            "layout": "right"
+            "layout": "replace"
           }
         }
-      ]
+      ],
+      "chipMode": "swap"
     },
     "images": [],
     "bespoke": false
@@ -2959,12 +3007,7 @@
       "beats": [
         {
           "at": 2.67,
-          "highlight": [
-            245,
-            160,
-            450,
-            410
-          ]
+          "mark": true
         },
         {
           "at": 5.85,
@@ -2988,18 +3031,27 @@
     "id": "s80",
     "act": "fall",
     "label": "handover to aftermath",
-    "template": "KineticText",
+    "template": "DeviceStream",
     "props": {
-      "lines": [
-        "The phones were gone.",
-        "The company wasn't."
+      "mode": "vanish",
+      "models": [
+        "850",
+        "bold9000",
+        "pearl",
+        "storm",
+        "z10",
+        "q10"
       ],
+      "caption": "The phones were gone",
+      "remain": "BlackBerry",
+      "remainAt": 2.1,
+      "at": 0.2,
+      "until": 2.1,
       "accent": "#C2523C",
-      "motion": "two lines stagger in, slow push"
+      "motion": "a shelf of every BlackBerry drops away one by one; the company's building rises where they stood"
     },
     "images": [],
-    "bespoke": true,
-    "note": "no template fits: an untagged statement beat with no place, company, date, person, number or photo; needs a reusable kinetic text card (KineticText: words stagger in over a slow push)"
+    "bespoke": true
   },
   {
     "id": "s81",
@@ -3153,35 +3205,29 @@
     "id": "s85",
     "act": "aftermath",
     "label": "Malikie",
-    "template": "KineticNumber",
+    "template": "Transfer",
     "props": {
-      "value": 32000,
-      "prefix": "~",
-      "label": "Patents to Malikie Innovations",
+      "from": "BlackBerry",
+      "to": "Malikie",
+      "icon": "doc",
+      "count": 36,
+      "itemLabel": "~32,000 patents",
       "eyebrow": "Malikie Innovations, 2023",
       "accent": "#C2523C",
-      "motion": "patent count climbs, label rises, slow push",
+      "motion": "a stack of patent documents streams from BlackBerry to Malikie; money bags fly back for the up-front payment, then more for the total",
       "beats": [
         {
-          "at": 3.6,
-          "chip": "Sold to Malikie Innovations"
-        },
-        {
           "at": 5.44,
-          "number": {
-            "value": 170,
-            "prefix": "$",
-            "suffix": " million",
-            "label": "Up front"
+          "step": {
+            "label": "$170m up front",
+            "bags": 4
           }
         },
         {
           "at": 8.32,
-          "number": {
-            "value": 900,
-            "prefix": "$",
-            "suffix": " million",
-            "label": "Up to, in all"
+          "step": {
+            "label": "Up to $900m in all",
+            "bags": 16
           }
         }
       ]
@@ -3225,11 +3271,16 @@
         {
           "at": 5.64,
           "insert": {
-            "template": "KineticNumber",
+            "template": "PeopleSwarm",
             "props": {
+              "icon": "trophy",
+              "count": 14,
               "value": 14,
+              "layout": "row",
               "label": "Canadian Screen Awards, a record",
-              "accent": "#C2523C"
+              "accent": "#E8A33D",
+              "at": 0.1,
+              "dur": 1.8
             },
             "layout": "replace"
           }
@@ -3249,28 +3300,27 @@
     "id": "s88",
     "act": "aftermath",
     "label": "the lesson",
-    "template": "KineticText",
+    "template": "PeopleSwarm",
     "props": {
-      "lines": [
-        "It didn't build a bad phone."
-      ],
-      "accent": "#C2523C",
-      "motion": "lines stagger in slowly, long hold",
-      "beats": [
-        {
-          "at": 3.48,
-          "line": "A very good phone,"
-        },
-        {
-          "at": 5.74,
-          "line": "for a world that moved on."
-        }
-      ]
+      "hero": "bold9000",
+      "migrate": {
+        "to": "iphone",
+        "at": 3.48,
+        "stay": 0.05,
+        "fromLabel": "A very good phone",
+        "toLabel": "A world that moved on"
+      },
+      "count": 60,
+      "value": 60,
+      "hideFigure": true,
+      "accent": "#E8A33D",
+      "at": 0.2,
+      "dur": 1.2,
+      "motion": "a crowd gathers round the Bold 9000; on 'a world that had moved on' it walks across to the touchscreen phone"
     },
     "images": [],
     "bespoke": true,
-    "para": true,
-    "note": "no template fits: an untagged statement beat with no place, company, date, person, number or photo; needs a reusable kinetic text card (KineticText: words stagger in over a slow push)"
+    "para": true
   },
   {
     "id": "s89",

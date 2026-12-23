@@ -9,7 +9,7 @@ import beatsJson from "../../../videos/blackberry/beats.json";
 import { BeatLayer, planBeats, type BeatInsert, type BeatSpec } from "../../components/beats";
 import { SceneFade } from "../../components/kit";
 import { Acquisition, type AcquisitionProps } from "../../templates/Acquisition";
-import { Avatar2D, AvatarFigure, type Avatar2DProps, type Person } from "../../templates/Avatar2D";
+import { Avatar2D, type Avatar2DProps } from "../../templates/Avatar2D";
 import { BarLineChart, type Callout } from "../../templates/BarLineChart";
 import { CalendarDate, type CalendarDateProps } from "../../templates/CalendarDate";
 import { CellTower, type CellTowerProps } from "../../templates/CellTower";
@@ -31,6 +31,15 @@ import { PushDiagram, type PushDiagramProps } from "../../templates/PushDiagram"
 import { QuoteCard, type QuoteCardProps } from "../../templates/QuoteCard";
 import { RulingStamp, type RulingStampProps } from "../../templates/RulingStamp";
 import { StockBoard, type StockBoardProps } from "../../templates/StockBoard";
+import { MoneyPile, type MoneyPileProps } from "../../templates/MoneyPile";
+import { PeopleSwarm, type PeopleSwarmProps } from "../../templates/PeopleSwarm";
+import { DeviceStream, type DeviceStreamProps } from "../../templates/DeviceStream";
+import { Checklist, type ChecklistProps } from "../../templates/Checklist";
+import { IconEquation, type IconEquationProps } from "../../templates/IconEquation";
+import { Transfer, type TransferProps } from "../../templates/Transfer";
+import { OrgChart, type OrgChartProps } from "../../templates/OrgChart";
+import { StageReveal, type StageRevealProps } from "../../templates/StageReveal";
+import { Journey, type JourneyProps } from "../../templates/Journey";
 import { ShareGrid, type ShareGridProps } from "../../templates/ShareGrid";
 import { TimelineRail } from "../../templates/TimelineBeat";
 import { C } from "../../theme";
@@ -86,11 +95,8 @@ const SIGNS: Record<string, string> = {
 /** Per-scene additions the plan does not carry (layout, and timing as fractions of the narration) */
 const TWEAKS: Record<string, (c: Ctx) => Props> = {
   s13: () => ({ fromCenter: [-80.5, 43.5], fromScale: 500 }),
-  s38: (c) => ({ at: c.mid(0.55), labelAt: c.at }),
-  s53: (c) => ({ saysAt: c.mid(0.45) }),
   s54: (c) => ({ saysAt: c.mid(0.5) }),
   s63: () => ({ zoomStart: 0.1, zoomDur: 1.8 }),
-  s80: (c) => ({ at: [c.at, c.mid(0.55)] }),
 };
 
 type Chart = { shownTo: number; drawTo: number; callouts: Omit<Callout, "at">[] };
@@ -147,12 +153,27 @@ const renderTemplate = (template: string, raw: Props, c: Ctx, nat: Native = {}):
       return <KineticText {...(p as KineticTextProps)} />;
     case "KineticNumber":
       return <KineticNumber at={c.at} {...(p as KineticNumberProps)} />;
-    case "QuoteCard": {
-      // a speaker who has already been introduced stands beside their quote
-      const q = p as QuoteCardProps & { speaker?: Person };
-      const { speaker, ...rest } = q;
-      return <QuoteCard {...rest} side={speaker ? <AvatarFigure p={speaker} size={360} /> : undefined} />;
-    }
+    case "QuoteCard":
+      // the speaker is on screen with the quote as their speech (or thought) bubble
+      return <QuoteCard {...(p as QuoteCardProps)} />;
+    case "MoneyPile":
+      return <MoneyPile railClear={c.timeline} {...(p as MoneyPileProps)} />;
+    case "PeopleSwarm":
+      return <PeopleSwarm railClear={c.timeline} {...(p as PeopleSwarmProps)} />;
+    case "DeviceStream":
+      return <DeviceStream railClear={c.timeline} {...(p as DeviceStreamProps)} />;
+    case "Checklist":
+      return <Checklist railClear={c.timeline} {...(p as ChecklistProps)} />;
+    case "IconEquation":
+      return <IconEquation {...(p as IconEquationProps)} />;
+    case "Transfer":
+      return <Transfer at={c.at} {...(p as TransferProps)} />;
+    case "OrgChart":
+      return <OrgChart {...(p as OrgChartProps)} />;
+    case "StageReveal":
+      return <StageReveal {...(p as StageRevealProps)} />;
+    case "Journey":
+      return <Journey {...(p as JourneyProps)} />;
     case "DeviceScreen":
       return <DeviceScreen at={c.at} railClear={c.timeline} {...(p as DeviceScreenProps)} />;
     case "Courtroom":
@@ -220,16 +241,23 @@ const renderTemplate = (template: string, raw: Props, c: Ctx, nat: Native = {}):
  *   chip/sub, highlight, insert {template, props, layout}   any template
  *   focus/zoom (camera re-frame): charts only, onto a data point, never as an in-out loop (rule 8a)
  */
-type ShotBeat = BeatSpec & { step?: Props; note?: Props; number?: Props; line?: string };
-type Native = { step?: Props[]; note?: Props[]; number?: Props[]; line?: string[]; times?: Record<string, number[]> };
-const NATIVE_KEYS = ["step", "note", "number", "line"] as const;
+type ShotBeat = BeatSpec & { step?: Props; note?: Props; number?: Props; line?: string; mark?: boolean };
+type Native = { step?: Props[]; note?: Props[]; number?: Props[]; line?: string[]; mark?: boolean[]; times?: Record<string, number[]> };
+const NATIVE_KEYS = ["step", "note", "number", "line", "mark"] as const;
 
 const nativeProps = (template: string, base: Props, nat: Native, c: Ctx): Props => {
   const t = nat.times ?? {};
   switch (template) {
     case "Avatar2D":
     case "DeviceModel":
+    case "MoneyPile":
+    case "PeopleSwarm":
+    case "OrgChart":
       return nat.step ? { steps: nat.step, beats: t.step } : {};
+    case "Transfer":
+      return nat.step ? { back: nat.step, beats: t.step } : {};
+    case "DeviceScreen":
+      return nat.mark ? { markAt: t.mark } : {};
     case "CalendarDate":
       return nat.note ? { notes: nat.note, beats: t.note } : {};
     case "KineticNumber":
@@ -317,7 +345,7 @@ export const BlackBerry: React.FC<BlackBerryProps> = ({ voiceover, music }) => {
         return (
           <Sequence key={s.id} name={s.id} from={frames(start)} durationInFrames={frames(start + dur) - frames(start)}>
             {/* the outgoing shot stays opaque; the incoming one fades in on top, so shared elements never dip */}
-            <SceneFade dur={dur} inS={i === 0 ? 0.01 : 0.25} outS={0.01}>
+            <SceneFade dur={dur} inS={i === 0 ? 0 : 0.25} outS={0.01}>
               {layer.length ? (
                 <BeatLayer
                   items={layer.map((x) => x.b)}

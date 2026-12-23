@@ -17,6 +17,8 @@ export type ShareGridProps = {
   accent?: string;
   /** Seconds (scene-relative) the icons start lighting up */
   at?: number;
+  /** Seconds the lit icons start going dark again, last lit first (a share draining away) */
+  drainAt?: number;
 };
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -31,7 +33,7 @@ const Phone: React.FC<{ x: number; y: number; on: number; accent: string }> = ({
 );
 
 /** A grid of phone icons; a share of them light up one by one in reading order. */
-export const ShareGrid: React.FC<ShareGridProps> = ({ share, total = 100, cols = 10, figure, caption, sub, eyebrow, accent = C.amber, at = 0.6 }) => {
+export const ShareGrid: React.FC<ShareGridProps> = ({ share, total = 100, cols = 10, figure, caption, sub, eyebrow, accent = C.amber, at = 0.6, drainAt }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = frame / fps;
@@ -54,7 +56,9 @@ export const ShareGrid: React.FC<ShareGridProps> = ({ share, total = 100, cols =
       <div style={{ position: "absolute", left: 140, top: 540, transform: `translateY(-50%) scale(${push}) translateY(${(1 - grid) * 30}px)`, transformOrigin: "0% 50%", opacity: grid }}>
         <svg width={cols * gx} height={rows * gy} viewBox={`0 0 ${cols * gx} ${rows * gy}`}>
           {[...Array(total)].map((_, i) => {
-            const lit = i < share ? interpolate(t, [at + (i / Math.max(1, share)) * span, at + (i / Math.max(1, share)) * span + 0.25], [0, 1], clamp) : 0;
+            const on = i < share ? interpolate(t, [at + (i / Math.max(1, share)) * span, at + (i / Math.max(1, share)) * span + 0.25], [0, 1], clamp) : 0;
+            const d = drainAt !== undefined ? drainAt + ((share - 1 - i) / Math.max(1, share)) * 1.6 : 9999;
+            const lit = on * (1 - interpolate(t, [d, d + 0.3], [0, 1], clamp));
             return <Phone key={i} x={(i % cols) * gx + 7} y={Math.floor(i / cols) * gy + 7} on={lit} accent={accent} />;
           })}
         </svg>

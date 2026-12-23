@@ -17,9 +17,18 @@ import { Acquisition } from "../templates/Acquisition";
 import { RulingStamp } from "../templates/RulingStamp";
 import { NetworkOutage } from "../templates/NetworkOutage";
 import { DeviceModel } from "../templates/DeviceModel";
+import { MoneyPile } from "../templates/MoneyPile";
+import { PeopleSwarm } from "../templates/PeopleSwarm";
+import { DeviceStream } from "../templates/DeviceStream";
+import { Checklist } from "../templates/Checklist";
+import { IconEquation } from "../templates/IconEquation";
+import { Transfer } from "../templates/Transfer";
+import { OrgChart } from "../templates/OrgChart";
+import { StageReveal } from "../templates/StageReveal";
+import { Journey } from "../templates/Journey";
 import { C } from "../theme";
 
-export const GALLERY_COUNT = 34;
+export const GALLERY_COUNT = 51;
 
 /** Each template gets 6 s, for checking stills. */
 export const TemplateGallery: React.FC = () => {
@@ -58,6 +67,23 @@ export const TemplateGallery: React.FC = () => {
     <DeviceModel model="q10" caption="BlackBerry Q10" eyebrow="2013" steps={[{ callout: "QWERTY keyboard", target: "keyboard" }]} beats={[1.4]} />,
     <DeviceModel model="priv" caption="BlackBerry Priv" eyebrow="November 2015" steps={[{ callout: "Runs Android", target: "screen" }, { callout: "Slide-out keyboard", target: "keyboard", slide: true }]} beats={[1.4, 3]} />,
     <DeviceModel model="z10" pair={{ model: "q10" }} caption="The Z10 and the Q10" eyebrow="30 January 2013" steps={[{ callout: "Touchscreen", target: "touchscreen", spotlight: 0 }, { callout: "Keyboard", target: "keyboard", device: 1, spotlight: 1 }]} beats={[1.4, 3]} />,
+    <MoneyPile value={83} suffix=" billion" label="One phone maker's value" eyebrow="June 2008" device="bold9000" fast at={0} dur={3} />,
+    <MoneyPile from={83} value={6} max={83} suffix=" billion" label="Four years later" tone="loss" at={0.5} dur={1.6} />,
+    <MoneyPile value={67} suffix=" billion+" label="RIM" compare={{ label: "Royal Bank of Canada", share: 0.82 }} passAt={3} at={0.2} dur={2.6} />,
+    <MoneyPile value={5} prefix="C$" mark="C$" suffix=" million" label="Venture round" source="Venture investors" at={0.4} dur={3} />,
+    <PeopleSwarm value={41} suffix=" million" label="BlackBerry subscribers" count={140} highlight={0.34} highlightAt={3.5} />,
+    <PeopleSwarm hero="bold9000" migrate={{ to: "iphone", at: 2, fromLabel: "A very good phone", toLabel: "A world that moved on" }} count={60} hideFigure />,
+    <PeopleSwarm icon="trophy" count={14} value={14} layout="row" label="Canadian Screen Awards" />,
+    <DeviceStream mode="return" model="storm" caption="Virtually every Storm" sub="Replaced" eyebrow="Verizon" />,
+    <DeviceStream mode="pile" model="z10" caption="Unsold Z10s" sub="~$934 million charge" />,
+    <DeviceStream mode="vanish" models={["850", "bold9000", "pearl", "storm", "z10", "q10"]} caption="The phones were gone" remain="BlackBerry" remainAt={3.4} until={3.4} />,
+    <Checklist items={[{ icon: "bag", label: "Money", state: "tick" }, { icon: "tower", label: "A network", state: "tick" }, { icon: "bulb", label: "An idea", state: "tick" }, { icon: "phone", label: "The product", state: "open" }]} device="850" revealAt={3.5} />,
+    <IconEquation rows={[{ terms: ["phone", "envelope"], label: "Not a phone that did email", strike: true }, { terms: ["computer", "call"], result: { device: "iphone" }, label: "A computer that made calls" }]} times={[0.3, 2.5]} />,
+    <Transfer from="BlackBerry" to="Malikie" itemLabel="~32,000 patents" back={[{ label: "$170m up front", bags: 4 }, { label: "Up to $900m", bags: 12 }]} beats={[3, 4.5]} />,
+    <OrgChart leaders={[{ name: "Mike Lazaridis", role: "The engineer", hair: "swept" }, { name: "Jim Balsillie", role: "The dealmaker", hair: "receding" }]} title="Co-CEOs" caption="Two at the top" steps={[{ spotlight: [0] }, { spotlight: [1] }, { spotlight: [0, 1], caption: "Two chief executives" }]} beats={[1.5, 2.5, 3.5]} />,
+    <StageReveal hero="bold9000" heroLabel="On top of the world" reveal="iphone" revealLabel="Already on stage" revealAt={1.5} tag="2007" tagAt={4.5} />,
+    <Journey stops={[{ kind: "office", label: "Out of the office" }, { kind: "train", label: "On the train" }, { kind: "airport", label: "In the airport" }, { kind: "dinner", label: "At dinner" }]} times={[1.5, 3, 4.5]} />,
+    <QuoteCard quote={["“I'm still clinging to my BlackBerry.”", "“They're going to pry it out of my hands.”"]} attribution="CNBC, January 2009" speaker={{ name: "Barack Obama", skin: "#8d5a3b" }} object="bold9000" handsAt={1} at={[0.6, 2.4]} />,
   ];
   return (
     <>

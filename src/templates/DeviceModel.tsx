@@ -1011,3 +1011,42 @@ export const DeviceModel: React.FC<DeviceModelProps> = ({ model, screen, pair, c
     </Ground>
   );
 };
+
+/* ---------- a bare device drawing, for other templates ---------- */
+
+export type DeviceArtProps = {
+  model: DeviceModelId;
+  /** Drawn height in px */
+  height: number;
+  screen?: ScreenKind;
+  /** Seconds the screen content has been running (drives its own small animations) */
+  t?: number;
+  accent?: string;
+  /** 0..1: the screen goes dark */
+  dark?: number;
+  /** Optional overlay drawn in the device's own coordinates, e.g. a badge on its screen */
+  overlay?: React.ReactNode;
+};
+
+/** The like-for-like drawing of one model, no shadow or staging, sized by height. */
+export const DeviceArt: React.FC<DeviceArtProps> = ({ model, height, screen, t = 0, accent = C.amber, dark = 0, overlay }) => {
+  const spec = SPECS[model];
+  const [sx, sy, sw, sh] = spec.scr;
+  const st: St = { t, press: 0, ripple: 0, slide: 0, headset: 0, battery: 0 };
+  const [b0, b1] = spec.bounds ? spec.bounds(st) : [0, spec.h];
+  const scr = (
+    <svg x={sx} y={sy} width={sw} height={sh} viewBox={`0 0 ${sw} ${sh}`} overflow="hidden">
+      <ScreenView kind={screen ?? spec.screen} w={sw} h={sh} os={spec.os} mono={spec.mono} t={t} accent={accent} />
+      {dark > 0 ? <rect width={sw} height={sh} fill="#050607" opacity={dark} /> : null}
+    </svg>
+  );
+  return (
+    <svg width={(spec.w * height) / (b1 - b0)} height={height} viewBox={`0 ${b0} ${spec.w} ${b1 - b0}`} style={{ overflow: "visible" }}>
+      {spec.draw(st, scr)}
+      {overlay}
+    </svg>
+  );
+};
+
+/** Width/height of a model's drawing */
+export const deviceAspect = (model: DeviceModelId) => SPECS[model].w / SPECS[model].h;
