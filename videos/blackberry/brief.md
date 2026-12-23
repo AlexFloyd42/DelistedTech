@@ -1,0 +1,9 @@
+# Brief: What happened to BlackBerry?
+
+- Slug: `blackberry` (full-length; the 60 s `blackberry-demo` is the style reference)
+- Format: Collapse. Target 12-13 min (hard range 10-15 min), narrator Christian (American voice, UK spelling in files).
+- Angle: the company that put the office in your pocket and defined the smartphone, then lost it in about five years by misreading what the iPhone meant (a computer that makes calls, not a phone that sends email). Turning-point chart: worldwide smartphone OS share 2007-2016, BlackBerry vs iOS vs Android.
+- Story curve: hook (max 30 s, Alex 21 Dec 2026) → origins (Lazaridis, Fregin, Waterloo, 1984; Balsillie joins; pagers) → rise (850 pager 1999, phones, push email, enterprise, CrackBerry, 2001 BBM etc.) → peak (2008: market value, share, Obama) → turn (iPhone 2007, Storm, PlayBook, 2011 outage, co-CEO denial) → fall (BB10 late, Heins, Z10 write-down, Chen, stop making phones 2016, OS end-of-life 2022) → aftermath (BlackBerry Ltd today: cybersecurity/QNX in cars; the patents sale; the 2023 film).
+- Must cover: Lazaridis and Balsillie as a dual-CEO pair; push email and network efficiency; the security reputation (governments); BBM; the 2007 iPhone reaction (famous "it can't work" reactions, sourced); BlackBerry Storm; PlayBook; October 2011 global outage; activist investors and the co-CEOs stepping down (Jan 2012); BB10 and the Z10; Fairfax deal that fell through (2013); John Chen; ending own hardware (Sept 2016); TCL licence; legacy OS shutdown (4 Jan 2022); patent sale.
+- Real media wanted (Alex sources): about 4-6 clips over the video (5-10 s each) and photos of real products/people. Clips must be real, findable moments (keynotes, adverts, news reports, interviews).
+- Never say a product was "delisted". No mention of tools used to make the video.

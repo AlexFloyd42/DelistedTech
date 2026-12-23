@@ -53,7 +53,7 @@ export const SceneFade: React.FC<{ dur: number; children: React.ReactNode; inS?:
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const o = interpolate(frame, [0, inS * fps, (dur - outS) * fps, dur * fps], [0, 1, 1, 0], {
+  const o = interpolate(frame, [inS > 0 ? 0 : -1, Math.max(inS * fps, 0.001), (dur - outS) * fps, dur * fps], [inS > 0 ? 0 : 1, 1, 1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

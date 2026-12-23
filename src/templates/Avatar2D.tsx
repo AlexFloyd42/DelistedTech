@@ -1,5 +1,5 @@
 import React from "react";
-import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { Ground, usePop, Eyebrow } from "../components/kit";
 import { C, F } from "../theme";
 
@@ -17,6 +17,8 @@ export type Person = {
   says?: string;
   /** Seconds (scene-relative) the bubble appears */
   saysAt?: number;
+  /** Wrap a long quote at this width in px (default: one line) */
+  sayWidth?: number;
   /** Small prop held up beside the head */
   holding?: React.ReactNode;
 };
@@ -77,13 +79,13 @@ export const AvatarFigure: React.FC<{ p: Person; size?: number; phase?: number }
   );
 };
 
-const Bubble: React.FC<{ text: string; at: number }> = ({ text, at }) => {
+const Bubble: React.FC<{ text: string; at: number; width?: number }> = ({ text, at, width }) => {
   const p = usePop(at);
   return (
     <div
       style={{
         position: "absolute",
-        top: -40,
+        top: width ? -100 : -40,
         left: "58%",
         transform: `scale(${p})`,
         transformOrigin: "0% 100%",
@@ -94,7 +96,9 @@ const Bubble: React.FC<{ text: string; at: number }> = ({ text, at }) => {
         fontSize: 46,
         padding: "14px 28px",
         borderRadius: 26,
-        whiteSpace: "nowrap",
+        whiteSpace: width ? "normal" : "nowrap",
+        width,
+        lineHeight: width ? 1.2 : undefined,
         boxShadow: "0 20px 40px rgba(0,0,0,.45)",
       }}
     >
@@ -104,15 +108,45 @@ const Bubble: React.FC<{ text: string; at: number }> = ({ text, at }) => {
   );
 };
 
-export type Avatar2DProps = { people: Person[]; eyebrow?: string; caption?: string; enterAt?: number };
+export type AvatarStep = {
+  /** A fact card beside the avatar (one person: the avatar moves aside to make room). At most seven words. */
+  fact?: string;
+  sub?: string;
+  /** Indexes of the people this sentence is about; the others step back and dim */
+  spotlight?: number[];
+  /** A speech bubble (a short paraphrase or quote) for the first spotlit person, replacing any earlier one */
+  says?: string;
+};
+
+export type Avatar2DProps = {
+  people: Person[];
+  eyebrow?: string;
+  caption?: string;
+  enterAt?: number;
+  /** Visual beats, one per entry of `beats` */
+  steps?: AvatarStep[];
+  /** Seconds (scene-relative) each step lands */
+  beats?: number[];
+  /** Keep the bottom clear for a TimelineRail */
+  railClear?: boolean;
+};
+
+const stepEase = Easing.inOut(Easing.cubic);
 
 /** One to three flat avatars with name and role, entering in a stagger. */
-export const Avatar2D: React.FC<Avatar2DProps> = ({ people, eyebrow, caption, enterAt = 0.3 }) => {
+export const Avatar2D: React.FC<Avatar2DProps> = ({ people, eyebrow, caption, enterAt = 0.3, steps = [], beats = [], railClear }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const { durationInFrames, fps } = useVideoConfig();
   const push = interpolate(frame, [0, durationInFrames], [1, 1.05]);
   const size = people.length === 1 ? 460 : 380;
   const cap = usePop(enterAt + 0.4);
+  const t = frame / fps;
+  const sp = steps.map((x, i) => ({ x, at: beats[i] ?? 9999, p: interpolate(t, [beats[i] ?? 9999, (beats[i] ?? 9999) + 0.8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: stepEase }) }));
+  // spotlight weight per person (1 = in focus)
+  const weight = people.map((_, i) => sp.reduce((w, { x, p }) => (x.spotlight ? w + ((x.spotlight.includes(i) ? 1 : 0) - w) * p : w), 1));
+  const facts = sp.filter(({ x }) => x.fact);
+  const aside = people.length === 1 && facts.length ? facts[0].p : 0;
+  const bubbles = sp.filter(({ x }) => x.says);
   return (
     <Ground>
       {eyebrow ? (
@@ -120,13 +154,38 @@ export const Avatar2D: React.FC<Avatar2DProps> = ({ people, eyebrow, caption, en
           <Eyebrow>{eyebrow}</Eyebrow>
         </div>
       ) : null}
-      <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "flex-end", gap: 120, paddingBottom: caption ? 200 : 150, transform: `scale(${push})` }}>
+      <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "flex-end", gap: 120, paddingBottom: (caption ? 200 : 150) + (railClear ? 90 : 0), transform: `translateX(${-430 * aside}px) scale(${push})` }}>
         {people.map((p, i) => (
-          <Slot key={i} p={p} i={i} size={size} at={enterAt + i * 0.25} />
+          <div key={i} style={{ opacity: 0.4 + 0.6 * weight[i], transform: `scale(${0.9 + 0.1 * weight[i]})`, transformOrigin: "50% 100%", position: "relative" }}>
+            <Slot p={p} i={i} size={size} at={enterAt + i * 0.25} />
+            {bubbles.map(({ x, at }, k) => {
+              const who = x.spotlight?.[0] ?? 0;
+              if (who !== i) return null;
+              const out = sp.find((y) => y.at > at)?.p ?? 0;
+              return (
+                <div key={k} style={{ position: "absolute", inset: 0, opacity: 1 - out }}>
+                  <Bubble text={x.says!} at={at} width={x.says!.length > 30 ? 620 : undefined} />
+                </div>
+              );
+            })}
+          </div>
         ))}
       </div>
+      {facts.length ? (
+        <div style={{ position: "absolute", left: 1010, top: 540, transform: "translateY(-60%)", width: 800, display: "flex", flexDirection: "column", gap: 26 }}>
+          {facts.map(({ x, p }, k) => {
+            const later = facts.slice(k + 1).reduce((a, f) => a + f.p, 0);
+            return (
+              <div key={k} style={{ opacity: p * (1 - 0.4 * Math.min(1, later)), transform: `translateX(${(1 - p) * 90}px)`, background: C.slate, borderLeft: `10px solid ${C.amber}`, borderRadius: 14, padding: "22px 34px", boxShadow: "0 24px 50px rgba(0,0,0,.45)" }}>
+                <div style={{ fontFamily: F.head, fontWeight: 800, fontSize: 54, lineHeight: 1.08, color: C.paper }}>{x.fact}</div>
+                {x.sub ? <div style={{ fontFamily: F.mono, fontSize: 26, color: C.fog, marginTop: 8 }}>{x.sub}</div> : null}
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
       {caption ? (
-        <div style={{ position: "absolute", bottom: 80, width: "100%", textAlign: "center", opacity: cap, fontFamily: F.head, fontWeight: 800, fontSize: 56, color: C.amber }}>{caption}</div>
+        <div style={{ position: "absolute", bottom: railClear ? 180 : 80, width: "100%", textAlign: "center", opacity: cap, transform: `translateX(${-430 * aside}px)`, fontFamily: F.head, fontWeight: 800, fontSize: 56, color: C.amber }}>{caption}</div>
       ) : null}
     </Ground>
   );
@@ -136,7 +195,7 @@ const Slot: React.FC<{ p: Person; i: number; size: number; at: number }> = ({ p,
   const e = usePop(at);
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", opacity: e, transform: `translateY(${(1 - e) * 60}px)`, position: "relative" }}>
-      {p.says ? <Bubble text={p.says} at={p.saysAt ?? at + 1} /> : null}
+      {p.says ? <Bubble text={p.says} at={p.saysAt ?? at + 1} width={p.sayWidth} /> : null}
       <div style={{ position: "relative" }}>
         <AvatarFigure p={p} size={size} phase={i * 1.7} />
         {p.holding ? <div style={{ position: "absolute", right: -size * 0.18, bottom: size * 0.12 }}>{p.holding}</div> : null}

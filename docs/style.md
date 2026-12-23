@@ -6,16 +6,24 @@ Every video follows these rules. They come from Alex (20 December 2026, updated 
 
 1. **One talking point = one shot.** Never one long shot that carries several points. A timeline is split into one shot per event (`TimelineBeat`), not one rail that runs for a minute.
 2. **Locations get a motion map, and only locations.** When the narration is about a place (country, city, region), that shot uses `MotionMap`: an animated map that zooms or pans to the place, with a pin and label. Never use a map for a company or institution, even one named after a place.
-2a. **Institutions and companies get a building.** When the narration names an institution or company (Wall Street, a bank, a regulator, Research In Motion), that shot uses `Institution`: `kind: "bank"` for banks, exchanges and Wall Street (columns plus a ticker board), `kind: "office"` for companies (an office tower whose windows light up). If a line names both a place and a company, split it at the natural pause into a map shot and a building shot.
+2a. **Institutions and companies get the visual that best fits what they do.** Pick the most specific scene, not a generic building: a phone carrier gets a cell tower, a stock exchange a trading board, a manufacturer a factory line, a court case a courtroom, a regulator a ruling being stamped, a newspaper story a front page, a deal an acquisition merge. Fall back to `Institution` (`kind: "bank"` for banks, `kind: "office"` for a company's headquarters) only when nothing more specific fits, and never use the same building for the same company twice in one video. If a line names both a place and a company, split it at the natural pause into a map shot and a company shot.
 3. **Dates get a calendar.** Whenever the narration gives a date or year as a key fact, that shot uses `CalendarDate`: a calendar page or year flip landing on the date.
-4. **People get a 2D avatar.** Whenever the narration names a person, that shot uses `Avatar2D`: a flat illustrated avatar with name and role. Avatars are drawn in the house style, not AI faces of real people. A credited Commons photo may appear as a secondary element only.
+4. **People get a 2D avatar, and the avatar always comes first.** The first time the video introduces a person (the hook included), that shot is their `Avatar2D`: a flat illustrated avatar with name and role, drawn in the house style, never an AI face of a real person. No photos of people at all (Alex, 23 Dec 2026): the avatar is the person throughout.
 5. **About 1 second of silence between paragraphs; natural pauses inside a paragraph.** `scripts/pad-gaps.mjs` pads only breaks marked `"paragraph": true` to 1.0 s or more. Shots that split one paragraph keep the take's own pause. The visual cut sits halfway through the gap.
 6. **No flicker.** No strobing or frame-alternating effects (no `frame % n` toggles), no screen shake, no 1 px lines that drift by sub-pixels (keep background grids static), and map strokes at least 1.5 px. Fades and eased moves only. Anything that stays on screen across cuts (the `TimelineRail` progress bar) is rendered once in its own Sequence above the shots, never inside each shot. At a cut the outgoing shot stays opaque and the incoming shot fades in on top, so shared elements never dip.
 7. **Music follows the story curve.** One instrumental track per act, not one bed under everything (see Story curve and Music below). Mixed about 18-20 dB under the narration (Remotion volume about 0.13, nudged ±2 dB by the act's energy), handed over with a 2.5 s equal-power crossfade in the act break, faded in over 1.5 s and out over the last 1.6 s, lifted slightly on the end card.
 
 When one line names a place, a date and a person, split it into separate scenes, or pick the one the line is about and show the others as labels.
 
-8. **Use real media where it beats a drawing.** Real footage and photos go in where the real thing matters: an iconic moment (a keynote reveal, an advert, a news report), someone saying it on camera, or the actual product, person or building. See Real media below.
+8. **Real media means video clips only (Alex, 23 Dec 2026).** Clips go in where the real moment matters: a keynote reveal, an advert, a news report, someone saying it on camera. No stock or press photos anywhere. Every still visual is drawn: people as `Avatar2D`, products and hardware as like-for-like 2D models (`DeviceModel`), researched from reference photos of the real thing (photos may be used as drawing reference only, never shown). See Real media below.
+
+8a. **No zoom loops (Alex, 23 Dec 2026).** Don't use camera zoom in/out as a default beat. A zoom is allowed only where it reveals something (for example onto a point on a chart), and never as a repeated in-out pattern. Beats are new elements, draws, counts, swaps and moves of the content itself.
+
+9a. **Keep the visuals varied (Alex, 22 Dec 2026).** Don't fall into a loop of calendar, map, photo and building. No template may carry more than about 12% of the shots (about 10 in a 90-shot video), the same template never runs in two shots back to back outside a `TimelineBeat` run, and no run of three templates repeats in the same order. Every act needs at least one scene built for that story (a product demo on an animated device, a courtroom, a newsroom, a network failing), not just a template with new labels. Each video should add at least two new reusable templates to `src/templates/`. When a beat is about how something worked or felt (messaging, a lawsuit, an outage), animate the thing itself rather than a date or a building.
+
+9b. **No visual dead time (Alex, 22 Dec 2026).** While the narrator is speaking, the picture must keep changing: almost every sentence gets its own animation beat, and no more than about 4-5 seconds of narration may pass with the same finished picture on screen (a held photo, a finished animation, static text). Media clips are exempt; the rule resumes when the clip ends. Long shots get timed beats at the natural pauses in the narration (a new element, a re-frame onto a detail, a callout, a count, a second visual for the second sentence), not just a slow push. Check every render with `node scripts/dead-time.mjs <video> <vo.mp3> <cues.json> 5`, which lists every stretch over the limit and exits non-zero if any remain. How: `node scripts/beats.mjs <vo.mp3> <cues.json> videos/<slug>/beats.json` lists the natural pauses inside each shot; each shot's `props.beats` in `scenes.json` is a list in narration order (`at` seconds or `pause` index, else the planner fills the longest still stretch). An entry can carry a native step of the shot's template (`detail` re-frame on a PhotoShot, `step` fact/spotlight/speech bubble on an Avatar2D, `note` on a CalendarDate, `number` on a KineticNumber, `line` on a KineticText or QuoteCard) and/or a generic move from `src/components/beats.tsx` (`focus`/`zoom` camera re-frame, `chip` key fact, `highlight`, `insert` of a second template for the next sentence). Small text fading in does not register as change; a beat needs something big to move (a re-frame, an element entering fast, a new visual).
+
+9c. **Show, don't write (Alex, 23 Dec 2026).** No shot may be only text or only a number: "it's a video, not an article". Every quantity is an animated visual metaphor (a number of users becomes a growing swarm of people icons; money becomes stacks or bags of cash that grow or shrink; a share becomes a grid of icons lighting up), every statement gets a scene that shows it, and every quote gets its speaker on screen. Numbers and words appear only as short labels on the visual. The hook opens on a captivating animation from the very first second, never on a bare counter or title, because Shorts viewers decide in about 5 seconds.
 
 9. **Every video follows the story curve.** The script, the pacing, the visuals and the music all follow the company's rise and fall in acts (see Story curve below).
 
@@ -25,7 +33,7 @@ Every video is told as a curve: the intro gives the whole story in miniature, th
 
 | Act | Share of runtime (12.5 min) | Energy (start → end) | What the script does | Music |
 | --- | --- | --- | --- | --- |
-| `hook` | 5-8% (40-60 s) | high, flat (0.85) | The whole arc in miniature: the peak, a hint of the fall, the question. Ends on the hook line. | Confident, polished opener; ends on a held chord |
+| `hook` | at most 30 s (Alex, 21 and 23 Dec 2026) | high, flat (0.85) | Peak, then low point, then question: the peak success told quickly in hard numbers (value, share, who used it), then "N years later" the low point in the same terms (value, share near zero), then the question ("So how did ... ?"). Never a preview of the acts or other periods; it must work alone as a Short. About 55-75 words. | Confident, polished opener; ends on a held chord |
 | `origins` | 10-15% | low, rising (0.25 → 0.45) | The curve drops and starts again: founders, the place, the first product | Sparse and curious: solo piano or plucks, light pulse |
 | `rise` | 15-20% | rising (0.45 → 0.85) | Breakthroughs, growth, milestones (dated `TimelineBeat` run) | Building: percussion and strings join, optimistic |
 | `peak` | 8-12% | top (0.9 → 0.95) | The high point in numbers: value, share, famous users | Full and triumphant, but steady |
@@ -42,9 +50,9 @@ Every video is told as a curve: the intro gives the whole story in miniature, th
 
 - **Who sources it:** Alex. The scene planner writes `videos/<slug>/media.json`; `node scripts/media-list.mjs <slug>` turns it into a shopping list (`media.md`, also copied to the drop folder `/mnt/project-files/media/<slug>/MEDIA-NEEDED.md`). Alex drops files named by id (`c01.mp4`, `i01.jpg`) and gives the credit and link for each.
 - **Ingest:** `node scripts/ingest-media.mjs <slug>` trims clips (start/end), normalises them (1920x1080, 30 fps, -20 LUFS), converts photos, marks them ready and resizes clip slots in `breaks.json`. Then re-run `pad-gaps.mjs`. Anything missing renders as a labelled placeholder.
-- **How much:** roughly one clip every 2-3 minutes and a photo wherever the real object, person or place is the point. Clips 5-10 s each, never more than about 10% of runtime: short, credited, and talked around keeps the use transformative and lowers Content ID risk.
+- **How much:** roughly one clip every 2-3 minutes. Clips 5-10 s each, never more than about 10% of runtime: short, credited, and talked around keeps the use transformative and lowers Content ID risk.
 - **Clips:** `MediaClip`, framed on the ink ground with caption and "Source:" credit. Narration pauses: the clip sits in its own slot (`"clip": { "id", "seconds" }` on its break in `breaks.json`), plays its own audio, and the music ducks under it.
-- **Photos:** `PhotoShot` (full-bleed with a slow push, or a framed print) or `PhotoCard` beside a calendar or label, always with a "Photo:" credit. A real photo of a person can replace their `Avatar2D` shot; draw the avatar only when no usable photo exists.
+- **Photos:** none in the video (Alex, 23 Dec 2026). Alex may supply photos of products as drawing reference for `DeviceModel`; they are never shown and need no credit.
 - **Credits:** every item's credit and link go in `media.json` and from there into the description.
 
 ## Pacing that follows from the rules
@@ -58,9 +66,18 @@ Every video is told as a curve: the intro gives the whole story in miniature, th
 | Narration contains | Template | Notes |
 | --- | --- | --- |
 | A place | `MotionMap` | Natural Earth data; zoom world → country → city; amber pin. Places only |
-| An institution or company | `Institution` | `bank` for banks, exchanges, Wall Street; `office` for companies |
+| A phone carrier or network operator | `CellTower` | Mast with signal rings; name and caption |
+| A stock exchange or share price | `StockBoard` | Trading board, the company's ticker highlighted |
+| A court case or lawsuit | `Courtroom` | Interior: judge, claimant, defendant, jury, public gallery |
+| A regulator ruling or settlement | `RulingStamp` | Document with the key line, stamped |
+| A news story | `Headline` | Newspaper front page spins in |
+| A manufacturer or factory | `Factory` | Production line with products moving |
+| An acquisition or sale | `Acquisition` | Two blocks merge or split, price tag |
+| How a product worked (messaging, email, apps) | `DeviceScreen` | Animated phone with live screen content, e.g. a chat |
+| A network or service outage | `NetworkOutage` | Nodes and links failing region by region |
+| An institution or company (fallback) | `Institution` | `bank` for banks, `office` for a company HQ; only when nothing above fits |
 | A date or year | `CalendarDate` | Calendar page, month grid or year flip; date in IBM Plex Mono |
-| A person | `Avatar2D` | Flat avatar, name in Archivo, role in Inter |
+| A person | `Avatar2D` | Flat avatar, name in Archivo, role in Inter. Always the first time a person appears |
 | A sequence of events | one shot per event + `TimelineRail` | One event per shot; one persistent `TimelineRail` spans the run of shots |
 | A number | `KineticNumber` | Counts up to the spoken value |
 | A trend or share | `BarLineChart` | Axes, then data, then label |

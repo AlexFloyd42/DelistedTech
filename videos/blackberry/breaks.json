@@ -1,0 +1,504 @@
+{
+  "first": "s01",
+  "firstAct": "hook",
+  "breaks": [
+    {
+      "id": "s02",
+      "pauseStart": 5.942,
+      "pauseEnd": 6.328
+    },
+    {
+      "id": "s03",
+      "pauseStart": 9.2,
+      "pauseEnd": 9.629
+    },
+    {
+      "id": "s04",
+      "pauseStart": 14.388,
+      "pauseEnd": 14.838
+    },
+    {
+      "id": "s05",
+      "pauseStart": 17.948,
+      "pauseEnd": 18.306
+    },
+    {
+      "id": "s06",
+      "pauseStart": 21.942,
+      "pauseEnd": 22.37
+    },
+    {
+      "id": "s07",
+      "pauseStart": 27.046,
+      "pauseEnd": 27.671,
+      "paragraph": true,
+      "act": "origins"
+    },
+    {
+      "id": "s08",
+      "pauseStart": 32.135,
+      "pauseEnd": 32.648
+    },
+    {
+      "id": "s09",
+      "pauseStart": 40.944,
+      "pauseEnd": 41.404
+    },
+    {
+      "id": "s10",
+      "pauseStart": 45.972,
+      "pauseEnd": 46.386
+    },
+    {
+      "id": "s11",
+      "pauseStart": 52.137,
+      "pauseEnd": 52.711,
+      "paragraph": true
+    },
+    {
+      "id": "s12",
+      "pauseStart": 62.924,
+      "pauseEnd": 63.377
+    },
+    {
+      "id": "s13",
+      "pauseStart": 75.557,
+      "pauseEnd": 76.022,
+      "paragraph": true
+    },
+    {
+      "id": "s14",
+      "pauseStart": 86.794,
+      "pauseEnd": 87.169
+    },
+    {
+      "id": "s15",
+      "pauseStart": 96.888,
+      "pauseEnd": 97.486
+    },
+    {
+      "id": "s16",
+      "pauseStart": 105.166,
+      "pauseEnd": 105.523
+    },
+    {
+      "id": "s17",
+      "pauseStart": 115.616,
+      "pauseEnd": 116.043
+    },
+    {
+      "id": "s18",
+      "pauseStart": 118.181,
+      "pauseEnd": 118.697,
+      "paragraph": true,
+      "act": "rise"
+    },
+    {
+      "id": "s19",
+      "pauseStart": 126.477,
+      "pauseEnd": 126.912
+    },
+    {
+      "id": "s20",
+      "pauseStart": 136.613,
+      "pauseEnd": 136.667
+    },
+    {
+      "id": "s21",
+      "pauseStart": 139.236,
+      "pauseEnd": 139.744,
+      "paragraph": true
+    },
+    {
+      "id": "s22",
+      "pauseStart": 144.613,
+      "pauseEnd": 145.02
+    },
+    {
+      "id": "s23",
+      "pauseStart": 156.748,
+      "pauseEnd": 157.207,
+      "paragraph": true
+    },
+    {
+      "id": "s24",
+      "pauseStart": 162.396,
+      "pauseEnd": 162.877
+    },
+    {
+      "id": "s25",
+      "pauseStart": 171.82,
+      "pauseEnd": 172.247,
+      "paragraph": true
+    },
+    {
+      "id": "s26",
+      "pauseStart": 187.296,
+      "pauseEnd": 187.746,
+      "paragraph": true
+    },
+    {
+      "id": "s27",
+      "pauseStart": 197.799,
+      "pauseEnd": 198.29
+    },
+    {
+      "id": "s28",
+      "pauseStart": 205.144,
+      "pauseEnd": 205.741,
+      "paragraph": true
+    },
+    {
+      "id": "s29",
+      "pauseStart": 219.134,
+      "pauseEnd": 219.56
+    },
+    {
+      "id": "s30",
+      "pauseStart": 230.602,
+      "pauseEnd": 231.118
+    },
+    {
+      "id": "s31",
+      "pauseStart": 238.273,
+      "pauseEnd": 238.707,
+      "paragraph": true,
+      "act": "peak",
+      "clip": {
+        "id": "c01",
+        "seconds": 6.31
+      }
+    },
+    {
+      "id": "s32",
+      "pauseStart": 248.494,
+      "pauseEnd": 249.003
+    },
+    {
+      "id": "s33",
+      "pauseStart": 260.717,
+      "pauseEnd": 261.131,
+      "paragraph": true
+    },
+    {
+      "id": "s34",
+      "pauseStart": 265.788,
+      "pauseEnd": 266.141
+    },
+    {
+      "id": "s35",
+      "pauseStart": 272.998,
+      "pauseEnd": 273.431,
+      "paragraph": true
+    },
+    {
+      "id": "s36",
+      "pauseStart": 281.79,
+      "pauseEnd": 282.297
+    },
+    {
+      "id": "s37",
+      "pauseStart": 289.511,
+      "pauseEnd": 289.939
+    },
+    {
+      "id": "s38",
+      "pauseStart": 297.691,
+      "pauseEnd": 298.1
+    },
+    {
+      "id": "s39",
+      "pauseStart": 306.107,
+      "pauseEnd": 306.297,
+      "paragraph": true
+    },
+    {
+      "id": "s40",
+      "pauseStart": 313.65,
+      "pauseEnd": 314.118,
+      "paragraph": true,
+      "act": "turn"
+    },
+    {
+      "id": "s41",
+      "pauseStart": 316.867,
+      "pauseEnd": 317.259
+    },
+    {
+      "id": "s42",
+      "pauseStart": 320.662,
+      "pauseEnd": 321.14
+    },
+    {
+      "id": "s43",
+      "pauseStart": 325.202,
+      "pauseEnd": 325.692,
+      "paragraph": true,
+      "clip": {
+        "id": "c02",
+        "seconds": 14.7
+      }
+    },
+    {
+      "id": "s44",
+      "pauseStart": 329.89,
+      "pauseEnd": 330.317,
+      "clip": {
+        "id": "c03",
+        "seconds": 11.29
+      }
+    },
+    {
+      "id": "s45",
+      "pauseStart": 335.842,
+      "pauseEnd": 336.253,
+      "paragraph": true
+    },
+    {
+      "id": "s46",
+      "pauseStart": 343.667,
+      "pauseEnd": 344.083
+    },
+    {
+      "id": "s47",
+      "pauseStart": 349.997,
+      "pauseEnd": 350.44
+    },
+    {
+      "id": "s48",
+      "pauseStart": 354.336,
+      "pauseEnd": 354.804
+    },
+    {
+      "id": "s49",
+      "pauseStart": 363.45,
+      "pauseEnd": 363.856,
+      "paragraph": true
+    },
+    {
+      "id": "s50",
+      "pauseStart": 371.203,
+      "pauseEnd": 371.66
+    },
+    {
+      "id": "s51",
+      "pauseStart": 376.428,
+      "pauseEnd": 376.813,
+      "paragraph": true
+    },
+    {
+      "id": "s52",
+      "pauseStart": 383.223,
+      "pauseEnd": 383.624
+    },
+    {
+      "id": "s53",
+      "pauseStart": 391.364,
+      "pauseEnd": 391.795
+    },
+    {
+      "id": "s54",
+      "pauseStart": 394.766,
+      "pauseEnd": 395.148
+    },
+    {
+      "id": "s55",
+      "pauseStart": 398.517,
+      "pauseEnd": 398.838
+    },
+    {
+      "id": "s56",
+      "pauseStart": 404.408,
+      "pauseEnd": 404.86
+    },
+    {
+      "id": "s57",
+      "pauseStart": 409.278,
+      "pauseEnd": 409.683,
+      "paragraph": true
+    },
+    {
+      "id": "s58",
+      "pauseStart": 419.256,
+      "pauseEnd": 419.727
+    },
+    {
+      "id": "s59",
+      "pauseStart": 426.032,
+      "pauseEnd": 426.484,
+      "paragraph": true
+    },
+    {
+      "id": "s60",
+      "pauseStart": 432.775,
+      "pauseEnd": 433.223
+    },
+    {
+      "id": "s61",
+      "pauseStart": 439.506,
+      "pauseEnd": 439.896
+    },
+    {
+      "id": "s62",
+      "pauseStart": 444.743,
+      "pauseEnd": 445.176,
+      "paragraph": true,
+      "act": "fall"
+    },
+    {
+      "id": "s63",
+      "pauseStart": 450.086,
+      "pauseEnd": 450.53
+    },
+    {
+      "id": "s64",
+      "pauseStart": 455.798,
+      "pauseEnd": 456.194
+    },
+    {
+      "id": "s65",
+      "pauseStart": 460.38,
+      "pauseEnd": 460.785,
+      "paragraph": true,
+      "clip": {
+        "id": "c04",
+        "seconds": 11.9
+      }
+    },
+    {
+      "id": "s66",
+      "pauseStart": 472.682,
+      "pauseEnd": 473.146,
+      "paragraph": true
+    },
+    {
+      "id": "s67",
+      "pauseStart": 479.498,
+      "pauseEnd": 479.981
+    },
+    {
+      "id": "s68",
+      "pauseStart": 487.084,
+      "pauseEnd": 487.74,
+      "paragraph": true
+    },
+    {
+      "id": "s69",
+      "pauseStart": 497.504,
+      "pauseEnd": 497.975
+    },
+    {
+      "id": "s70",
+      "pauseStart": 503.209,
+      "pauseEnd": 503.628,
+      "paragraph": true,
+      "clip": {
+        "id": "c05",
+        "seconds": 15.57
+      }
+    },
+    {
+      "id": "s71",
+      "pauseStart": 511.725,
+      "pauseEnd": 512.3
+    },
+    {
+      "id": "s72",
+      "pauseStart": 517.44,
+      "pauseEnd": 517.878
+    },
+    {
+      "id": "s73",
+      "pauseStart": 528.651,
+      "pauseEnd": 529.076
+    },
+    {
+      "id": "s74",
+      "pauseStart": 532.472,
+      "pauseEnd": 532.908,
+      "paragraph": true
+    },
+    {
+      "id": "s75",
+      "pauseStart": 537.848,
+      "pauseEnd": 538.26
+    },
+    {
+      "id": "s76",
+      "pauseStart": 544.324,
+      "pauseEnd": 544.724,
+      "paragraph": true
+    },
+    {
+      "id": "s77",
+      "pauseStart": 549.926,
+      "pauseEnd": 550.325
+    },
+    {
+      "id": "s78",
+      "pauseStart": 560.325,
+      "pauseEnd": 560.772
+    },
+    {
+      "id": "s79",
+      "pauseStart": 565.248,
+      "pauseEnd": 565.626,
+      "paragraph": true
+    },
+    {
+      "id": "s80",
+      "pauseStart": 577.893,
+      "pauseEnd": 578.282
+    },
+    {
+      "id": "s81",
+      "pauseStart": 580.747,
+      "pauseEnd": 581.226,
+      "paragraph": true,
+      "act": "aftermath"
+    },
+    {
+      "id": "s82",
+      "pauseStart": 583.782,
+      "pauseEnd": 584.24
+    },
+    {
+      "id": "s83",
+      "pauseStart": 596.809,
+      "pauseEnd": 597.286
+    },
+    {
+      "id": "s84",
+      "pauseStart": 604.782,
+      "pauseEnd": 605.177,
+      "paragraph": true
+    },
+    {
+      "id": "s85",
+      "pauseStart": 612.005,
+      "pauseEnd": 612.468
+    },
+    {
+      "id": "s86",
+      "pauseStart": 622.457,
+      "pauseEnd": 622.861
+    },
+    {
+      "id": "s87",
+      "pauseStart": 624.757,
+      "pauseEnd": 625.289,
+      "paragraph": true
+    },
+    {
+      "id": "s88",
+      "pauseStart": 635.535,
+      "pauseEnd": 636.036,
+      "paragraph": true
+    },
+    {
+      "id": "s89",
+      "pauseStart": 643.052,
+      "pauseEnd": 643.43
+    }
+  ]
+}
