@@ -16,12 +16,12 @@ Map data: Natural Earth (public domain)
 ## Chapters
 
 0:00 The BlackBerry
-0:28 Waterloo
-2:02 The rise
-4:12 The peak
-5:31 The iPhone
-8:14 The fall
-11:02 What's left
+0:24 Waterloo
+1:58 The rise
+4:08 The peak
+5:27 The iPhone
+8:10 The fall
+10:58 What's left
 
 ## Sources
 

@@ -5,11 +5,9 @@
 // without a new visual event. Media clips are exempt.
 //
 // Usage:
-//   node scripts/dead-time.mjs <video.mp4> <vo.mp3> <cues.json> [maxSeconds=5] [threshold=0.8]
+//   node scripts/dead-time.mjs <video.mp4> <vo.mp3> <cues.json> [maxSeconds=5] [thresholdPercent=0.8]
 //
-// How it works: ffmpeg signalstats gives YDIF (mean luma change between
-// consecutive frames) on a 480x270 copy. A slow push sits near 0.2-0.4; an
-// element entering, a count, a draw or a cut is above ~0.8. Narration comes
+// How it works: see the visual-change note below (threshold in % of pixels). Narration comes
 // from silencedetect on the padded voiceover. Clip scenes (ids starting "c")
 // count as active. Exits 1 if any stretch is longer than maxSeconds.
 import { execFileSync } from "node:child_process";
@@ -17,25 +15,25 @@ import fs from "node:fs";
 
 const [video, vo, cuesPath, maxArg, thrArg] = process.argv.slice(2);
 if (!video || !vo || !cuesPath) {
-  console.error("usage: node scripts/dead-time.mjs <video.mp4> <vo.mp3> <cues.json> [maxSeconds=5] [threshold=0.8]");
+  console.error("usage: node scripts/dead-time.mjs <video.mp4> <vo.mp3> <cues.json> [maxSeconds=5] [thresholdPercent=0.8]");
   process.exit(2);
 }
 const MAX = Number(maxArg ?? 5);
 const THR = Number(thrArg ?? 0.8);
-const FPS = 30;
 
-const tmp = `/tmp/dead-time-${process.pid}.txt`;
-execFileSync("ffmpeg", ["-v", "error", "-i", video, "-an", "-vf", `scale=480:270,signalstats,metadata=print:key=lavfi.signalstats.YDIF:file=${tmp}`, "-f", "null", "-"]);
-const ydif = [];
-let cur = null;
-for (const l of fs.readFileSync(tmp, "utf8").split("\n")) {
-  let m = l.match(/frame:(\d+)/);
-  if (m) cur = +m[1];
-  m = l.match(/YDIF=(\S+)/);
-  if (m) ydif[cur] = parseFloat(m[1]);
+// Visual change, sampled at 10 fps on a 480x270 grey copy: the share of pixels
+// whose brightness moves by more than 24 levels over 0.2 s. A slow push stays
+// near 0.1-0.4 %; a line of text, a chip, a count or a cut goes above THR %.
+const W = 480, H = 270, SIZE = W * H, RATE = 10, LAG = 2;
+const raw = execFileSync("ffmpeg", ["-v", "error", "-i", video, "-an", "-vf", `fps=${RATE},scale=${W}:${H},format=gray`, "-f", "rawvideo", "-pix_fmt", "gray", "-"], { maxBuffer: 2 ** 31 });
+const frames = Math.floor(raw.length / SIZE);
+const change = new Array(frames).fill(0);
+for (let i = LAG; i < frames; i++) {
+  const a = (i - LAG) * SIZE, b = i * SIZE;
+  let n = 0;
+  for (let k = 0; k < SIZE; k++) if (Math.abs(raw[b + k] - raw[a + k]) > 24) n++;
+  change[i] = (n / SIZE) * 100;
 }
-fs.unlinkSync(tmp);
-
 const silences = [];
 let start = null;
 const log = execFileSync("sh", ["-c", `ffmpeg -hide_banner -i "${vo}" -af silencedetect=n=-40dB:d=0.25 -f null - 2>&1`], { encoding: "utf8" });
@@ -60,9 +58,9 @@ const sceneAt = (t) => {
 
 const out = [];
 let last = 0;
-for (let i = 0; i <= ydif.length; i++) {
-  const t = i / FPS;
-  const active = i === ydif.length || ydif[i] > THR || sceneAt(t)?.startsWith("c");
+for (let i = 0; i <= frames; i++) {
+  const t = i / RATE;
+  const active = i === frames || change[i] > THR || sceneAt(t)?.startsWith("c");
   if (!active) continue;
   if (t - last > MAX) {
     let talk = 0;
