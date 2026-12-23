@@ -22,3 +22,4 @@ ElevenLabs: voice 4,682 + music 5,910 = 10,592 credits.
 | 12 Re-render | single-threaded (--concurrency=1), 36 min | - | - | - | first parallel render dropped the StockBoard caption on random frames |
 | 13 Dead-time pass (Alex review 22 Dec) | Opus 5.5 / medium: beats.mjs, BeatLayer, beats on 67 shots | 259,265 | - | 15 m 27 s | dead stretches >5 s: 57 (481 s) to 0-2 borderline (≤5.2 s); render 37 min single-threaded |
 | 14 Revision 4 (Alex review 23 Dec) | Opus 5.5 / medium: DeviceModel (10 models), photos out, zooms out | 271,408 | 95 | 46 m 31 s | new hook VO 170 credits; render 38 min; dead-time checker now pixel-change based: 0 holds over 5 s |
+| 15 v5 (Alex review 23 Dec evening) | Opus 5.5 / medium: MoneyPile, PeopleSwarm, DeviceStream and 6 more; 22 text shots replaced | 312,374 | 77 | 43 m | render 44 min; 0 holds over 5 s |
