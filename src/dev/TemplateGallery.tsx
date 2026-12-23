@@ -16,9 +16,10 @@ import { Factory } from "../templates/Factory";
 import { Acquisition } from "../templates/Acquisition";
 import { RulingStamp } from "../templates/RulingStamp";
 import { NetworkOutage } from "../templates/NetworkOutage";
+import { DeviceModel } from "../templates/DeviceModel";
 import { C } from "../theme";
 
-export const GALLERY_COUNT = 23;
+export const GALLERY_COUNT = 34;
 
 /** Each template gets 6 s, for checking stills. */
 export const TemplateGallery: React.FC = () => {
@@ -46,6 +47,17 @@ export const TemplateGallery: React.FC = () => {
     <NetworkOutage fail={["Europe", "Middle East", "Africa", "India"]} caption="Email and BBM down" eyebrow="10 October 2011" failAt={1} />,
     <KineticNumber range={[25, 50]} prefix="$" suffix=" million" label="A presidential endorsement" at={1.5} labelAt={0.4} />,
     <Factory name="General Motors" sub="RIM's first contract" product="car" />,
+    <DeviceModel model="850" caption="BlackBerry 850" eyebrow="January 1999" steps={[{ callout: "Two-way email pager", target: "screen" }, { callout: "Runs on one AA", target: "battery", battery: true }]} beats={[1.4, 3]} />,
+    <DeviceModel model="957" caption="BlackBerry 957" eyebrow="2000" steps={[{ callout: "A bigger screen", target: "screen" }, { callout: "Thumbwheel", target: "thumbwheel" }]} beats={[1.4, 3]} />,
+    <DeviceModel model="5810" caption="BlackBerry 5810" eyebrow="2002" steps={[{ callout: "It made calls", target: "screen" }, { callout: "Through a headset", target: "headset", headset: true }]} beats={[1.4, 3]} />,
+    <DeviceModel model="pearl" caption="BlackBerry Pearl" eyebrow="September 2006" steps={[{ callout: "Trackball", target: "trackball" }, { callout: "Two letters a key", target: "keyboard" }]} beats={[1.4, 3]} />,
+    <DeviceModel model="bold9000" caption="BlackBerry Bold" eyebrow="2008" steps={[{ callout: "QWERTY keyboard", target: "keyboard" }, { callout: "Trackball", target: "trackball", screen: "email" }]} beats={[1.4, 3]} />,
+    <DeviceModel model="storm" caption="BlackBerry Storm" eyebrow="November 2008" steps={[{ callout: "Touchscreen", target: "touchscreen" }, { callout: "It clicks", target: "screen", press: true }]} beats={[1.4, 3]} />,
+    <DeviceModel model="playbook" caption="BlackBerry PlayBook" eyebrow="April 2011" steps={[{ callout: "A 7-inch tablet", target: "screen" }]} beats={[1.4]} />,
+    <DeviceModel model="z10" caption="BlackBerry Z10" eyebrow="2013" steps={[{ callout: "Touchscreen", target: "touchscreen" }]} beats={[1.4]} />,
+    <DeviceModel model="q10" caption="BlackBerry Q10" eyebrow="2013" steps={[{ callout: "QWERTY keyboard", target: "keyboard" }]} beats={[1.4]} />,
+    <DeviceModel model="priv" caption="BlackBerry Priv" eyebrow="November 2015" steps={[{ callout: "Runs Android", target: "screen" }, { callout: "Slide-out keyboard", target: "keyboard", slide: true }]} beats={[1.4, 3]} />,
+    <DeviceModel model="z10" pair={{ model: "q10" }} caption="The Z10 and the Q10" eyebrow="30 January 2013" steps={[{ callout: "Touchscreen", target: "touchscreen", spotlight: 0 }, { callout: "Keyboard", target: "keyboard", device: 1, spotlight: 1 }]} beats={[1.4, 3]} />,
   ];
   return (
     <>

@@ -93,7 +93,10 @@ export type BeatInsert = {
 };
 
 export type BeatSpec = BeatAt & {
-  /** Camera re-frame onto a point (1920x1080 coordinates) at this zoom; zoom 1 frames the whole shot again */
+  /**
+   * Camera re-frame onto a point (1920x1080 coordinates) at this zoom. Rule 8a: only where it reveals
+   * something (a point on a chart), at most a couple a video, and never zoomed back out and in again.
+   */
   focus?: [number, number];
   zoom?: number;
   /** Key-fact chip, at most seven words */

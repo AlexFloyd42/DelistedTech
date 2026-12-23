@@ -8,15 +8,11 @@
       "value": 83,
       "prefix": "$",
       "suffix": " billion",
-      "label": "Research In Motion, June 2008",
+      "label": "One phone maker's value",
+      "eyebrow": "June 2008",
       "accent": "#3C9A8F",
-      "motion": "value counts up to $83 billion, label rises, slow push",
-      "beats": [
-        {
-          "at": 3.95,
-          "chip": "One Canadian phone maker"
-        }
-      ]
+      "at": 3.4,
+      "motion": "value counts up on '83 billion', label rises, slow push"
     },
     "images": [],
     "bespoke": false,
@@ -25,22 +21,17 @@
   {
     "id": "s02",
     "act": "hook",
-    "label": "the president's phone",
-    "template": "Avatar2D",
+    "label": "a third of America",
+    "template": "ShareGrid",
     "props": {
-      "people": [
-        {
-          "name": "Barack Obama",
-          "role": "President-elect",
-          "skin": "#8d5a3b",
-          "hair": "short",
-          "hairColour": "#2b2b2b",
-          "suit": "#2A313B",
-          "tie": "#3b5b8c"
-        }
-      ],
-      "caption": "He wouldn't give it up",
-      "motion": "avatar pops in (his first appearance), caption fades in, 5% push"
+      "share": 34,
+      "total": 100,
+      "figure": "1 in 3",
+      "caption": "US smartphone users",
+      "sub": "carried a BlackBerry at its height",
+      "accent": "#E8A33D",
+      "at": 0.9,
+      "motion": "grid of phones fades in; just over a third light up amber in reading order"
     },
     "images": [],
     "bespoke": false
@@ -48,25 +39,15 @@
   {
     "id": "s03",
     "act": "hook",
-    "label": "no keyboard",
-    "template": "Headline",
+    "label": "ruled the office",
+    "template": "DeviceModel",
     "props": {
-      "headline": "A phone with no keyboard",
-      "deck": "BlackBerry's bosses brush it aside",
-      "dateline": "January 2007",
-      "picture": "touch",
-      "accent": "#C2523C",
-      "motion": "front page spins in and settles, slow push",
-      "beats": [
-        {
-          "at": 2.7,
-          "focus": [
-            960,
-            540
-          ],
-          "zoom": 1.15
-        }
-      ]
+      "model": "bold9000",
+      "screen": "email",
+      "caption": "It ruled the office",
+      "accent": "#E8A33D",
+      "enter": "rise",
+      "motion": "Bold 9000 rises in, inbox fills, caption lands"
     },
     "images": [],
     "bespoke": false
@@ -74,13 +55,17 @@
   {
     "id": "s04",
     "act": "hook",
-    "label": "network down",
-    "template": "NetworkOutage",
+    "label": "worth 6 billion",
+    "template": "KineticNumber",
     "props": {
-      "caption": "The network went down",
-      "eyebrow": "October 2011",
-      "accent": "#3C9A8F",
-      "motion": "regions drop off one by one, links fade to dashed brick, slow push"
+      "value": 6,
+      "prefix": "$",
+      "suffix": " billion",
+      "label": "Its value four years later",
+      "eyebrow": "2012",
+      "accent": "#C2523C",
+      "at": 0.8,
+      "motion": "value counts up on '6 billion', label rises, slow push"
     },
     "images": [],
     "bespoke": false
@@ -88,15 +73,21 @@
   {
     "id": "s05",
     "act": "hook",
-    "label": "no more phones",
-    "template": "CalendarDate",
+    "label": "rounded to zero",
+    "template": "BarLineChart",
     "props": {
-      "year": 2016,
-      "month": 9,
-      "day": 28,
-      "caption": "No more BlackBerry phones",
+      "data": "facts.json chart_os_share",
+      "years": [
+        2008,
+        2016
+      ],
+      "series": [
+        "blackberry"
+      ],
+      "highlight": "Q4 2016: blackberry 0.0%",
+      "source": "Gartner (sales to end users); 2011: Canalys; 2015-16: Q4",
       "accent": "#C2523C",
-      "motion": "year rolls to 2016, day circles in brick, slow push"
+      "motion": "BlackBerry's share line draws from 2008 down to zero"
     },
     "images": [],
     "bespoke": false
@@ -108,22 +99,19 @@
     "template": "KineticText",
     "props": {
       "lines": [
-        "It put the office in your pocket."
+        "So how did BlackBerry"
       ],
       "accent": "#E8A33D",
-      "motion": "words stagger in over a slow 5% push; ends on a hold",
+      "motion": "words stagger in; second line lands on 'lose'",
       "beats": [
         {
-          "line": "So how did it lose"
-        },
-        {
-          "line": "the market it built?"
+          "at": 1.7,
+          "line": "lose the market it built?"
         }
       ]
     },
     "images": [],
-    "bespoke": true,
-    "note": "no template fits: an untagged statement beat with no place, company, date, person, number or photo; needs a reusable kinetic text card (KineticText: words stagger in over a slow push)"
+    "bespoke": false
   },
   {
     "id": "s07",
@@ -176,7 +164,7 @@
       "motion": "two avatars pop in, staggered; caption fades in, 5% push",
       "beats": [
         {
-          "at": 2.0,
+          "at": 2,
           "step": {
             "spotlight": [
               0
@@ -196,7 +184,13 @@
           "chip": "Drops out in 1984"
         },
         {
-          "at": 6.6
+          "at": 6.6,
+          "step": {
+            "spotlight": [
+              1
+            ]
+          },
+          "chip": "With Douglas Fregin"
         }
       ]
     },
@@ -279,7 +273,7 @@
       "motion": "avatar pops in, 5% push; caption counts in",
       "beats": [
         {
-          "at": 2.0,
+          "at": 2,
           "step": {
             "fact": "Buys in, 1992"
           }
@@ -291,7 +285,7 @@
           }
         },
         {
-          "at": 7.0,
+          "at": 7,
           "step": {
             "fact": "C$125,000",
             "sub": "For about a third of the company"
@@ -307,66 +301,88 @@
     "id": "s12",
     "act": "origins",
     "label": "two CEOs",
-    "template": "PhotoShot",
+    "template": "KineticText",
     "props": {
-      "src": "media/blackberry/i03.jpg",
-      "caption": "One engineer, one dealmaker",
-      "credit": "Photo: The Globe and Mail",
-      "layout": "card",
-      "eyebrow": "Two co-CEOs for twenty years",
-      "cardAspect": 1.491,
-      "cardWidth": 1100,
-      "motion": "framed black-and-white print slides in, slow push inside the frame",
+      "lines": [
+        "Two co-CEOs."
+      ],
+      "eyebrow": "Lazaridis and Balsillie",
+      "accent": "#E8A33D",
+      "motion": "lines stagger in; the two co-CEOs' avatars take over for the second sentence; chips land on the last two",
       "beats": [
         {
           "at": 3.42,
-          "detail": {
-            "focus": [
-              50,
-              40
-            ],
-            "zoom": 1.35,
-            "label": "Co-CEOs"
-          }
+          "line": "One engineer."
+        },
+        {
+          "at": 4.55,
+          "line": "One dealmaker."
         },
         {
           "at": 5.75,
-          "detail": {
-            "focus": [
-              60,
-              75
-            ],
-            "zoom": 1.9,
-            "label": "Two chief executives"
+          "insert": {
+            "template": "Avatar2D",
+            "props": {
+              "people": [
+                {
+                  "name": "Mike Lazaridis",
+                  "role": "The engineer",
+                  "skin": "#e0b89a",
+                  "hair": "swept",
+                  "hairColour": "#6b5a4a",
+                  "suit": "#2A313B",
+                  "tie": "#7C8590"
+                },
+                {
+                  "name": "Jim Balsillie",
+                  "role": "The dealmaker",
+                  "skin": "#e8c0a0",
+                  "hair": "receding",
+                  "hairColour": "#3a2f28",
+                  "suit": "#1f2630",
+                  "tie": "#E8A33D"
+                }
+              ],
+              "caption": "Two chief executives",
+              "steps": [
+                {
+                  "spotlight": [
+                    0
+                  ]
+                },
+                {
+                  "spotlight": [
+                    1
+                  ]
+                },
+                {
+                  "spotlight": [
+                    0,
+                    1
+                  ]
+                }
+              ],
+              "beats": [
+                0.6,
+                1.6,
+                2.6
+              ]
+            },
+            "layout": "replace"
           }
         },
         {
           "at": 8.9,
-          "detail": {
-            "focus": [
-              50,
-              45
-            ],
-            "zoom": 1.0,
-            "label": "An odd arrangement"
-          }
+          "chip": "An odd arrangement"
         },
         {
           "at": 10.57,
-          "detail": {
-            "focus": [
-              50,
-              32
-            ],
-            "zoom": 1.3,
-            "label": "It lasted twenty years"
-          }
+          "chip": "It lasted twenty years",
+          "sub": "1992 to 2012"
         }
-      ]
+      ],
+      "chipPos": "tr"
     },
-    "images": [
-      "i03 Lazaridis and Balsillie with an early RIM device"
-    ],
     "bespoke": false
   },
   {
@@ -385,7 +401,7 @@
       "motion": "pan and zoom from Canada across the Atlantic to Sweden, pin drops",
       "beats": [
         {
-          "at": 4.0,
+          "at": 4,
           "chip": "Mobitex",
           "sub": "A wireless data network"
         },
@@ -469,20 +485,10 @@
       "beats": [
         {
           "at": 2.6,
-          "focus": [
-            960,
-            520
-          ],
-          "zoom": 1.2,
           "chip": "Venture investors"
         },
         {
           "at": 5.17,
-          "focus": [
-            960,
-            540
-          ],
-          "zoom": 1.0,
           "chip": "Working Ventures Canadian Fund"
         }
       ]
@@ -557,44 +563,33 @@
     "id": "s18",
     "act": "rise",
     "label": "the 850",
-    "template": "PhotoShot",
+    "template": "DeviceModel",
     "props": {
-      "src": "media/blackberry/i04.jpg",
+      "model": "850",
       "caption": "BlackBerry 850",
-      "credit": "Photo: Wikimedia Commons",
-      "layout": "card",
-      "eyebrow": "January 1999 · runs on one AA",
-      "cardAspect": 1.499,
-      "cardWidth": 1100,
-      "motion": "framed print slides in, Ken Burns push",
+      "eyebrow": "January 1999",
+      "accent": "#E8A33D",
+      "screen": "clock",
       "beats": [
         {
           "at": 2.8,
-          "detail": {
-            "focus": [
-              55,
-              40
-            ],
-            "zoom": 1.8,
-            "label": "A two-way email pager"
+          "step": {
+            "callout": "Two-way email pager",
+            "target": "screen",
+            "screen": "email"
           }
         },
         {
           "at": 5.28,
-          "detail": {
-            "focus": [
-              50,
-              75
-            ],
-            "zoom": 1.7,
-            "label": "Runs on one AA battery"
+          "step": {
+            "callout": "Runs on one AA battery",
+            "target": "battery",
+            "battery": true
           }
         }
-      ]
+      ],
+      "motion": "drawn 850 pager rises in; screen swaps to an inbox filling with mail as the first callout draws on; an AA cell slides out for the second"
     },
-    "images": [
-      "i04 BlackBerry 850 pager"
-    ],
     "bespoke": false,
     "para": true
   },
@@ -612,7 +607,17 @@
       "beats": [
         {
           "at": 3.16,
-          "line": "On the train."
+          "line": "On the train.",
+          "insert": {
+            "template": "DeviceModel",
+            "props": {
+              "model": "957",
+              "screen": "email",
+              "accent": "#E8A33D",
+              "tilt": 3
+            },
+            "layout": "right"
+          }
         },
         {
           "at": 4.15,
@@ -734,7 +739,7 @@
           "chip": "No syncing"
         },
         {
-          "at": 10.0,
+          "at": 10,
           "chip": "No checking"
         }
       ]
@@ -761,46 +766,35 @@
       ],
       "accent": "#E8A33D",
       "inner": {
-        "template": "PhotoShot",
+        "template": "DeviceModel",
         "props": {
-          "src": "media/blackberry/i05.jpg",
+          "model": "957",
           "caption": "BlackBerry 957",
-          "credit": "Photo: Wikimedia Commons",
-          "layout": "card",
-          "eyebrow": "2000 · a bigger screen",
-          "cardAspect": 0.78,
-          "cardWidth": 640
+          "eyebrow": "2000",
+          "accent": "#E8A33D",
+          "screen": "clock"
         }
       },
-      "motion": "framed print slides in, Ken Burns push; rail (rendered once above the run) steps to 2000",
+      "motion": "drawn 957 rises in; inbox swaps in with the bigger-screen callout; rail steps to 2000",
       "beats": [
         {
           "at": 2.2,
-          "detail": {
-            "focus": [
-              50,
-              30
-            ],
-            "zoom": 1.6,
-            "label": "A bigger screen"
+          "step": {
+            "callout": "A bigger screen",
+            "target": "screen",
+            "screen": "email"
           }
         },
         {
           "at": 4.12,
-          "detail": {
-            "focus": [
-              50,
-              50
-            ],
-            "zoom": 1.0,
-            "label": "Still not a phone"
+          "step": {
+            "callout": "Still not a phone",
+            "sub": "Email only",
+            "target": "keyboard"
           }
         }
       ]
     },
-    "images": [
-      "i05 BlackBerry 957"
-    ],
     "bespoke": false,
     "para": true
   },
@@ -822,57 +816,42 @@
       ],
       "accent": "#E8A33D",
       "inner": {
-        "template": "PhotoShot",
+        "template": "DeviceModel",
         "props": {
-          "src": "media/blackberry/i06.jpg",
+          "model": "5810",
           "caption": "BlackBerry 5810",
-          "credit": "Photo: Clipground",
-          "layout": "card",
-          "eyebrow": "2002 · the first that made calls",
-          "cardAspect": 0.761,
-          "cardWidth": 640
+          "eyebrow": "2002",
+          "accent": "#E8A33D",
+          "screen": "email"
         }
       },
-      "motion": "framed print slides in, Ken Burns push; rail steps to 2002",
+      "motion": "drawn 5810 rises in; callouts for calls, then a headset cable draws on from the jack; rail steps to 2002",
       "beats": [
         {
           "at": 2.2,
-          "detail": {
-            "focus": [
-              50,
-              28
-            ],
-            "zoom": 1.5,
-            "label": "It made calls"
+          "step": {
+            "callout": "It made calls",
+            "target": "screen",
+            "screen": "clock"
           }
         },
         {
           "at": 5.39,
-          "detail": {
-            "focus": [
-              50,
-              75
-            ],
-            "zoom": 1.7,
-            "label": "Talk through a headset"
+          "step": {
+            "callout": "Talk through a headset",
+            "target": "headset",
+            "headset": true
           }
         },
         {
           "at": 7.07,
-          "detail": {
-            "focus": [
-              50,
-              50
-            ],
-            "zoom": 1.0,
-            "label": "Clumsy. Nobody minded."
+          "step": {
+            "callout": "Clumsy. Nobody minded.",
+            "target": "keyboard"
           }
         }
       ]
     },
-    "images": [
-      "i06 BlackBerry 5810"
-    ],
     "bespoke": false
   },
   {
@@ -936,11 +915,12 @@
       "beats": [
         {
           "at": 2.6,
-          "focus": [
-            470,
-            455
-          ],
-          "zoom": 1.3
+          "highlight": [
+            262,
+            100,
+            420,
+            380
+          ]
         },
         {
           "at": 5.25,
@@ -1006,7 +986,7 @@
           },
           "accent": "#C2523C",
           "gavelAt": 4.8,
-          "cardAt": 7.0
+          "cardAt": 7
         }
       },
       "motion": "courtroom builds in: judge, jury, tables; gavel strikes once; settlement card slides in; rail steps to Mar 2006",
@@ -1053,57 +1033,42 @@
       ],
       "accent": "#E8A33D",
       "inner": {
-        "template": "PhotoShot",
+        "template": "DeviceModel",
         "props": {
-          "src": "media/blackberry/i07.jpg",
+          "model": "pearl",
           "caption": "BlackBerry Pearl",
-          "credit": "Photo: Wikimedia Commons",
-          "layout": "card",
-          "eyebrow": "September 2006 · for everyone",
-          "cardAspect": 1.224,
-          "cardWidth": 1100
+          "eyebrow": "September 2006",
+          "accent": "#E8A33D",
+          "screen": "home"
         }
       },
-      "motion": "framed print slides in, Ken Burns push; rail steps to Sep 2006",
+      "motion": "drawn Pearl 8100 rises in; callouts for its size, the pearl trackball, then the screen swaps to a BBM chat; rail steps to Sep 2006",
       "beats": [
         {
           "at": 2.21,
-          "detail": {
-            "focus": [
-              60,
-              45
-            ],
-            "zoom": 1.6,
-            "label": "Smaller"
+          "step": {
+            "callout": "Smaller",
+            "sub": "A slim candybar",
+            "target": "screen"
           }
         },
         {
           "at": 3.5,
-          "detail": {
-            "focus": [
-              45,
-              60
-            ],
-            "zoom": 1.3,
-            "label": "For ordinary people"
+          "step": {
+            "callout": "For ordinary people",
+            "target": "trackball"
           }
         },
         {
           "at": 4.72,
-          "detail": {
-            "focus": [
-              50,
-              50
-            ],
-            "zoom": 1.0,
-            "label": "Out of the boardroom"
+          "step": {
+            "callout": "Out of the boardroom",
+            "target": "keyboard",
+            "screen": "bbm"
           }
         }
       ]
     },
-    "images": [
-      "i07 BlackBerry Pearl"
-    ],
     "bespoke": false
   },
   {
@@ -1142,19 +1107,7 @@
         },
         {
           "at": 5.8,
-          "focus": [
-            960,
-            470
-          ],
-          "zoom": 1.3
-        },
-        {
-          "at": 8.1,
-          "focus": [
-            960,
-            540
-          ],
-          "zoom": 1.0
+          "chip": "How it accounted for stock options"
         },
         {
           "at": 10.24,
@@ -1262,14 +1215,17 @@
       "motion": "year flips to 2008, slow push; caption staggers in",
       "beats": [
         {
-          "at": 2.0,
+          "at": 2,
           "note": {
             "text": "None of it stopped the climb",
             "sub": "Back in 2007"
           }
         },
         {
-          "at": 4.82
+          "at": 4.82,
+          "note": {
+            "text": "Email pager to household name"
+          }
         }
       ]
     },
@@ -1312,7 +1268,7 @@
       "motion": "columns build, ticker scrolls with RIM rising, slow push",
       "beats": [
         {
-          "at": 3.0,
+          "at": 3,
           "insert": {
             "template": "KineticNumber",
             "props": {
@@ -1372,7 +1328,9 @@
       "motion": "RIMM row highlights, price counts up to $147.55, tape scrolls",
       "beats": [
         {
-          "at": 3.39
+          "at": 3.39,
+          "chip": "$147.55 a share",
+          "sub": "A record"
         },
         {
           "at": 6.76,
@@ -1412,11 +1370,6 @@
       "beats": [
         {
           "at": 2.8,
-          "focus": [
-            960,
-            540
-          ],
-          "zoom": 1.12,
           "chip": "More than 41 million"
         }
       ]
@@ -1453,55 +1406,44 @@
     "id": "s35",
     "act": "peak",
     "label": "the famous user",
-    "template": "PhotoShot",
+    "template": "Avatar2D",
     "props": {
-      "src": "media/blackberry/i01.jpg",
-      "caption": "Its most famous user",
-      "credit": "Photo: Yahoo",
-      "layout": "card",
+      "people": [
+        {
+          "name": "Barack Obama",
+          "role": "President-elect",
+          "skin": "#8d5a3b",
+          "hair": "short",
+          "hairColour": "#2b2b2b",
+          "suit": "#2A313B",
+          "tie": "#3b5b8c"
+        }
+      ],
       "eyebrow": "January 2009",
-      "cardAspect": 1.454,
-      "cardWidth": 1050,
-      "motion": "framed print, smaller and tilted the other way from the hook, Ken Burns push",
+      "caption": "Its most famous user",
+      "motion": "avatar pops in, fact cards slide in one per sentence, 5% push",
       "beats": [
         {
           "at": 3.03,
-          "detail": {
-            "focus": [
-              40,
-              30
-            ],
-            "zoom": 1.6,
-            "label": "Barack Obama"
+          "step": {
+            "fact": "Days before taking office",
+            "sub": "January 2009"
           }
         },
         {
           "at": 4.97,
-          "detail": {
-            "focus": [
-              50,
-              45
-            ],
-            "zoom": 1.15,
-            "label": "Days before taking office"
+          "step": {
+            "fact": "Asked about his BlackBerry"
           }
         },
         {
           "at": 6.61,
-          "detail": {
-            "focus": [
-              71,
-              38
-            ],
-            "zoom": 2.1,
-            "label": "His BlackBerry"
+          "step": {
+            "fact": "Would he give it up?"
           }
         }
       ]
     },
-    "images": [
-      "i01 Obama with his BlackBerry (reused)"
-    ],
     "bespoke": false,
     "para": true
   },
@@ -1788,55 +1730,41 @@
     "id": "s45",
     "act": "turn",
     "label": "how did they do that",
-    "template": "PhotoShot",
+    "template": "QuoteCard",
     "props": {
-      "src": "media/blackberry/i02.jpg",
-      "caption": "How did they do that?",
-      "credit": "Photo: Wikimedia Commons",
-      "layout": "card",
-      "eyebrow": "Mike Lazaridis · Losing the Signal",
-      "cardAspect": 0.667,
-      "cardWidth": 640,
-      "motion": "framed print slides in, Ken Burns push inside the frame; caption (a reported thought, no speech bubble) fades in",
+      "quote": [],
+      "attribution": "Mike Lazaridis's thought, as told in Losing the Signal",
+      "speaker": {
+        "name": "Mike Lazaridis",
+        "role": "Co-founder, RIM",
+        "skin": "#e0b89a",
+        "hair": "swept",
+        "hairColour": "#9a9088",
+        "suit": "#2A313B",
+        "tie": "#7C8590"
+      },
+      "accent": "#C2523C",
+      "motion": "his avatar beside the card; chips for the keynote and the book, then the reported thought lands (a thought, not an on-camera quote)",
       "beats": [
         {
-          "at": 2.2,
-          "detail": {
-            "focus": [
-              50,
-              22
-            ],
-            "zoom": 1.5,
-            "label": "Watching the keynote"
-          }
+          "at": 1.32,
+          "chip": "He watched the keynote too",
+          "color": "#C2523C"
         },
         {
           "at": 3.48,
-          "detail": {
-            "focus": [
-              50,
-              50
-            ],
-            "zoom": 1.0,
-            "label": "Losing the Signal"
-          }
+          "chip": "Losing the Signal",
+          "sub": "McNish and Silcoff, 2015",
+          "color": "#C2523C"
         },
         {
-          "at": 5.9,
-          "detail": {
-            "focus": [
-              50,
-              25
-            ],
-            "zoom": 1.8,
-            "label": "How did they do that?"
-          }
+          "at": 5.79,
+          "line": "How did they do that?"
         }
-      ]
+      ],
+      "chipPos": "tr",
+      "chipMode": "swap"
     },
-    "images": [
-      "i02 Mike Lazaridis portrait"
-    ],
     "bespoke": false,
     "para": true
   },
@@ -1997,44 +1925,40 @@
     "id": "s52",
     "act": "turn",
     "label": "the Storm",
-    "template": "PhotoShot",
+    "template": "DeviceModel",
     "props": {
-      "src": "media/blackberry/i08.jpg",
+      "model": "storm",
       "caption": "BlackBerry Storm",
-      "credit": "Photo: Wikimedia Commons",
-      "layout": "card",
       "eyebrow": "21 November 2008",
-      "cardAspect": 1.115,
-      "cardWidth": 640,
-      "motion": "framed print slides in, Ken Burns push onto the screen",
+      "accent": "#E8A33D",
+      "screen": "home",
       "beats": [
         {
           "at": 2.66,
-          "detail": {
-            "focus": [
-              50,
-              45
-            ],
-            "zoom": 1.25,
-            "label": "Launched in the US"
+          "step": {
+            "callout": "Launched in the US",
+            "sub": "All touchscreen",
+            "target": "touchscreen"
           }
         },
         {
           "at": 5.5,
-          "detail": {
-            "focus": [
-              55,
-              50
-            ],
-            "zoom": 1.8,
-            "label": "The screen clicks like a button"
+          "step": {
+            "callout": "The screen clicks down",
+            "target": "screen",
+            "press": true
+          }
+        },
+        {
+          "at": 6.97,
+          "step": {
+            "press": true,
+            "screen": "email"
           }
         }
-      ]
+      ],
+      "motion": "drawn Storm rises in; touchscreen callout; the whole screen presses down and clicks (SurePress), twice"
     },
-    "images": [
-      "i08 BlackBerry Storm"
-    ],
     "bespoke": false
   },
   {
@@ -2134,11 +2058,10 @@
       "beats": [
         {
           "at": 2.16,
-          "focus": [
-            1300,
-            540
-          ],
-          "zoom": 1.15
+          "note": {
+            "text": "About the Storm",
+            "sub": "Launched November 2008"
+          }
         }
       ]
     },
@@ -2172,19 +2095,18 @@
         },
         {
           "at": 5.8,
-          "focus": [
-            700,
-            500
+          "highlight": [
+            480,
+            630,
+            140,
+            140
           ],
-          "zoom": 1.25
+          "color": "#3C9A8F",
+          "chip": "19.9 per cent of sales",
+          "sub": "Worldwide, 2009"
         },
         {
           "at": 8.63,
-          "focus": [
-            960,
-            540
-          ],
-          "zoom": 1.0,
           "chip": "Its best year ever"
         }
       ],
@@ -2219,18 +2141,13 @@
         {
           "at": 2.2,
           "focus": [
-            1100,
-            500
+            760,
+            640
           ],
           "zoom": 1.2
         },
         {
           "at": 4.16,
-          "focus": [
-            960,
-            540
-          ],
-          "zoom": 1.0,
           "chip": "Android passes BlackBerry"
         }
       ],
@@ -2244,44 +2161,34 @@
     "id": "s59",
     "act": "turn",
     "label": "the PlayBook",
-    "template": "PhotoShot",
+    "template": "DeviceModel",
     "props": {
-      "src": "media/blackberry/i09.jpg",
+      "model": "playbook",
       "caption": "BlackBerry PlayBook",
-      "credit": "Photo: Wikimedia Commons",
-      "layout": "card",
-      "eyebrow": "April 2011 · no email app",
-      "cardAspect": 1.333,
-      "cardWidth": 1100,
-      "motion": "framed print slides in, Ken Burns push",
+      "eyebrow": "April 2011",
+      "accent": "#C2523C",
+      "screen": "home",
       "beats": [
         {
-          "at": 2.0,
-          "detail": {
-            "focus": [
-              50,
-              50
-            ],
-            "zoom": 1.35,
-            "label": "A tablet"
+          "at": 1.81,
+          "step": {
+            "callout": "A 7-inch tablet",
+            "target": "screen"
           }
         },
         {
           "at": 4.2,
-          "detail": {
-            "focus": [
-              25,
-              30
-            ],
-            "zoom": 1.9,
-            "label": "No email app of its own"
+          "step": {
+            "callout": "No email app of its own",
+            "sub": "At launch",
+            "target": "screen",
+            "screen": "noemail"
           }
         }
-      ]
+      ],
+      "enter": "slide",
+      "motion": "drawn PlayBook slides in; tablet callout, then the screen swaps and the no-email callout draws on"
     },
-    "images": [
-      "i09 BlackBerry PlayBook"
-    ],
     "bespoke": false,
     "para": true
   },
@@ -2369,19 +2276,11 @@
       "beats": [
         {
           "at": 2.2,
-          "focus": [
-            480,
-            600
-          ],
-          "zoom": 1.3
+          "chip": "Email: down"
         },
         {
           "at": 4.2,
-          "focus": [
-            960,
-            540
-          ],
-          "zoom": 1.0
+          "chip": "BBM: down"
         }
       ]
     },
@@ -2508,7 +2407,8 @@
           }
         },
         {
-          "at": 8.5
+          "at": 8.5,
+          "chip": "After 20 years at the top"
         },
         {
           "at": 10.55,
@@ -2547,7 +2447,9 @@
       "motion": "RIMM row highlights in brick, value counts to $6 billion, tape scrolls",
       "beats": [
         {
-          "at": 2.4
+          "at": 2.4,
+          "chip": "Down about 80%",
+          "sub": "In a year"
         },
         {
           "at": 4.63,
@@ -2604,21 +2506,21 @@
       "beats": [
         {
           "at": 2.8,
-          "focus": [
-            1300,
-            450
+          "highlight": [
+            965,
+            370,
+            130,
+            470
           ],
-          "zoom": 1.2
+          "chip": "Android: 66.4 per cent",
+          "color": "#3C9A8F"
         },
         {
           "at": 5.74,
-          "focus": [
-            960,
-            540
-          ],
-          "zoom": 1.0
+          "chip": "BlackBerry: 5 per cent"
         }
-      ]
+      ],
+      "chipMode": "swap"
     },
     "images": [],
     "bespoke": true,
@@ -2638,13 +2540,16 @@
       "motion": "day circles 30 January 2013, slow push",
       "beats": [
         {
-          "at": 2.0,
+          "at": 2,
           "note": {
             "text": "The comeback system"
           }
         },
         {
-          "at": 4.6
+          "at": 4.6,
+          "note": {
+            "text": "Launches 30 January 2013"
+          }
         },
         {
           "at": 6.64,
@@ -2662,44 +2567,36 @@
     "id": "s69",
     "act": "fall",
     "label": "two phones",
-    "template": "PhotoShot",
+    "template": "DeviceModel",
     "props": {
-      "src": "media/blackberry/i10.jpg",
+      "model": "z10",
+      "pair": {
+        "model": "q10"
+      },
       "caption": "The Z10 and the Q10",
-      "credit": "Photo: IBTimes UK",
-      "layout": "card",
       "eyebrow": "Thorsten Heins, 30 January 2013",
-      "cardAspect": 1.5,
-      "cardWidth": 1100,
-      "motion": "framed print slides in, Ken Burns push",
+      "accent": "#E8A33D",
       "beats": [
         {
           "at": 2.06,
-          "detail": {
-            "focus": [
-              72,
-              55
-            ],
-            "zoom": 1.7,
-            "label": "The touchscreen Z10"
+          "step": {
+            "callout": "The touchscreen Z10",
+            "target": "touchscreen",
+            "spotlight": 0
           }
         },
         {
           "at": 3.74,
-          "detail": {
-            "focus": [
-              30,
-              45
-            ],
-            "zoom": 1.7,
-            "label": "The Q10, with a keyboard"
+          "step": {
+            "callout": "The Q10, with a keyboard",
+            "target": "keyboard",
+            "device": 1,
+            "spotlight": 1
           }
         }
-      ]
+      ],
+      "motion": "drawn Z10 and Q10 rise in side by side; each is spotlit in turn with its callout"
     },
-    "images": [
-      "i10 BlackBerry Q10 and Z10"
-    ],
     "bespoke": false
   },
   {
@@ -2752,7 +2649,10 @@
           "chip": "It wasn't enough"
         },
         {
-          "at": 4.0
+          "at": 4,
+          "note": {
+            "text": "Announced September 2013"
+          }
         },
         {
           "at": 6.72,
@@ -2797,11 +2697,6 @@
       "beats": [
         {
           "at": 2.6,
-          "focus": [
-            960,
-            500
-          ],
-          "zoom": 1.2,
           "chip": "A group led by Fairfax"
         }
       ]
@@ -2838,7 +2733,8 @@
       "motion": "loss counts up, label rises; rail steps to 27 Sep",
       "beats": [
         {
-          "at": 3.2
+          "at": 3.2,
+          "chip": "Four days later"
         },
         {
           "at": 5.79,
@@ -2850,7 +2746,17 @@
           }
         },
         {
-          "at": 8.9
+          "at": 8.9,
+          "insert": {
+            "template": "DeviceModel",
+            "props": {
+              "model": "z10",
+              "caption": "Unsold Z10s",
+              "accent": "#C2523C",
+              "screen": "home"
+            },
+            "layout": "right"
+          }
         }
       ]
     },
@@ -2927,44 +2833,32 @@
     "id": "s75",
     "act": "fall",
     "label": "the Priv",
-    "template": "PhotoShot",
+    "template": "DeviceModel",
     "props": {
-      "src": "media/blackberry/i12.jpg",
+      "model": "priv",
       "caption": "BlackBerry Priv",
-      "credit": "Photo: Wikimedia Commons",
-      "layout": "card",
-      "eyebrow": "November 2015 · runs Android",
-      "cardAspect": 1.495,
-      "cardWidth": 1100,
-      "motion": "framed print slides in, Ken Burns push",
+      "eyebrow": "November 2015",
+      "accent": "#E8A33D",
+      "screen": "home",
       "beats": [
         {
-          "at": 3.46,
-          "detail": {
-            "focus": [
-              60,
-              45
-            ],
-            "zoom": 1.6,
-            "label": "Runs Google's Android"
+          "at": 2.66,
+          "step": {
+            "callout": "Runs Google's Android",
+            "target": "screen"
           }
         },
         {
-          "at": 5.3,
-          "detail": {
-            "focus": [
-              50,
-              50
-            ],
-            "zoom": 1.0,
-            "label": "A first for BlackBerry"
+          "at": 4.4,
+          "step": {
+            "callout": "A slide-out keyboard",
+            "target": "keyboard",
+            "slide": true
           }
         }
-      ]
+      ],
+      "motion": "drawn Priv rises in on its Android home screen; the keyboard slides out from under the curved screen"
     },
-    "images": [
-      "i12 BlackBerry Priv"
-    ],
     "bespoke": false
   },
   {
@@ -3012,22 +2906,17 @@
         {
           "at": 5.12,
           "focus": [
-            1400,
-            650
+            1500,
+            720
           ],
-          "zoom": 1.3
+          "zoom": 1.25
         },
         {
           "at": 7.93,
-          "focus": [
-            960,
-            540
-          ],
-          "zoom": 1.0,
           "chip": "Rounded: zero per cent"
         }
       ],
-      "chipPos": "mr",
+      "chipPos": "tl",
       "chipMode": "swap"
     },
     "images": [],
@@ -3070,27 +2959,24 @@
       "beats": [
         {
           "at": 2.67,
-          "focus": [
-            470,
-            540
-          ],
-          "zoom": 1.35
+          "highlight": [
+            245,
+            160,
+            450,
+            410
+          ]
         },
         {
           "at": 5.85,
-          "focus": [
-            960,
-            540
-          ],
-          "zoom": 1.0,
           "chip": "BlackBerry 10 and older"
         },
         {
           "at": 8.3,
-          "chip": "No calls, texts or 911"
+          "chip": "No calls. No texts."
         },
         {
-          "at": 10.31
+          "at": 10.31,
+          "chip": "Not even 911"
         }
       ]
     },
@@ -3177,7 +3063,8 @@
           }
         },
         {
-          "at": 6.9
+          "at": 6.9,
+          "chip": "A security firm"
         },
         {
           "at": 9.12,
@@ -3232,7 +3119,9 @@
           "chip": "$160 million, plus shares"
         },
         {
-          "at": 6.6
+          "at": 6.6,
+          "chip": "Bought for $1.4 billion",
+          "sub": "In 2018"
         }
       ]
     },
@@ -3274,7 +3163,8 @@
       "motion": "patent count climbs, label rises, slow push",
       "beats": [
         {
-          "at": 3.6
+          "at": 3.6,
+          "chip": "Sold to Malikie Innovations"
         },
         {
           "at": 5.44,
@@ -3303,20 +3193,16 @@
     "id": "s86",
     "act": "aftermath",
     "label": "Chen leaves",
-    "template": "PhotoShot",
+    "template": "Headline",
     "props": {
-      "src": "media/blackberry/i11.jpg",
-      "caption": "Chen steps down",
-      "credit": "Photo: iPhone in Canada",
-      "layout": "card",
-      "eyebrow": "November 2023",
-      "cardAspect": 1.651,
-      "cardWidth": 1100,
-      "motion": "framed print slides in, Ken Burns push"
+      "headline": "Chen steps down",
+      "deck": "After ten years running BlackBerry",
+      "kicker": "BUSINESS",
+      "dateline": "November 2023",
+      "picture": "keyboard",
+      "accent": "#C2523C",
+      "motion": "front page spins in and settles, slow push"
     },
-    "images": [
-      "i11 John Chen portrait"
-    ],
     "bespoke": false
   },
   {
@@ -3333,12 +3219,8 @@
       "motion": "drawn title card: letters stagger in over a slow push, award count fades in",
       "beats": [
         {
-          "at": 3.0,
-          "focus": [
-            960,
-            470
-          ],
-          "zoom": 1.2
+          "at": 3,
+          "chip": "Directed by Matt Johnson"
         },
         {
           "at": 5.64,
@@ -3394,42 +3276,30 @@
     "id": "s89",
     "act": "aftermath",
     "label": "closing line",
-    "template": "PhotoShot",
+    "template": "DeviceModel",
     "props": {
-      "src": "media/blackberry/i14.jpg",
+      "model": "bold9000",
       "caption": "It put the office in your pocket",
-      "credit": "Photo: Wikimedia Commons",
-      "layout": "card",
-      "cardAspect": 1.333,
-      "cardWidth": 1150,
-      "motion": "large framed print (960 px source), slow Ken Burns push, held into the end card",
+      "accent": "#E8A33D",
+      "screen": "email",
       "beats": [
         {
           "at": 2.28,
-          "detail": {
-            "focus": [
-              45,
-              55
-            ],
-            "zoom": 1.5,
-            "label": "What else could it hold?"
+          "step": {
+            "callout": "What else could it hold?",
+            "target": "screen",
+            "screen": "home"
           }
         },
         {
           "at": 3.9,
-          "detail": {
-            "focus": [
-              50,
-              50
-            ],
-            "zoom": 1.0
+          "step": {
+            "screen": "off"
           }
         }
-      ]
+      ],
+      "motion": "drawn Bold 9000 rises in with mail arriving; the screen swaps to home, then goes dark into the end card"
     },
-    "images": [
-      "i14 BlackBerry Bold 9000 in hand"
-    ],
     "bespoke": false
   }
 ]

@@ -7,23 +7,23 @@
 
 [[act: hook | The BlackBerry]]
 
-[[scene: worth 83 billion | para | date: 2008-06 | org: Research In Motion]]
-In June 2008, one Canadian phone maker was worth about 83 billion dollars.
+[[scene: worth 83 billion | para | date: 2008-06]]
+In June 2008, one phone maker was worth about 83 billion dollars.
 
-[[scene: the president's phone | person: Barack Obama | photo: Obama with his BlackBerry, 2009]]
-A president-elect refused to give his BlackBerry up.
+[[scene: a third of America | place: United States]]
+At its height, more than a third of America's smartphone users carried one,
 
-[[scene: no keyboard | date: 2007-01-09]]
-Then a phone with no keyboard arrived, and the company's bosses brushed it aside.
+[[scene: ruled the office]]
+and it ruled the office.
 
-[[scene: network down | date: 2011-10]]
-In 2011, its network went down for days.
+[[scene: worth 6 billion | date: 2012]]
+Four years later, it was worth about 6 billion.
 
-[[scene: no more phones | date: 2016-09-28]]
-By 2016, BlackBerry had stopped making its own phones.
+[[scene: rounded to zero | date: 2016]]
+Four years after that, its share of new smartphones had rounded down to zero.
 
 [[scene: the question]]
-So how does the company that put the office in your pocket lose the market it built?
+So how did BlackBerry lose the market it built?
 
 [[act: origins | Waterloo]]
 

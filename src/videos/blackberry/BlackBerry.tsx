@@ -15,6 +15,7 @@ import { CalendarDate, type CalendarDateProps } from "../../templates/CalendarDa
 import { CellTower, type CellTowerProps } from "../../templates/CellTower";
 import { ChapterMarks } from "../../templates/ChapterMark";
 import { Courtroom, type CourtroomProps } from "../../templates/Courtroom";
+import { DeviceModel, type DeviceModelProps } from "../../templates/DeviceModel";
 import { DeviceScreen, type DeviceScreenProps } from "../../templates/DeviceScreen";
 import { Factory, type FactoryProps } from "../../templates/Factory";
 import { FilmTitleCard, type FilmTitleCardProps } from "../../templates/FilmTitleCard";
@@ -26,11 +27,11 @@ import { MediaClip, type MediaClipProps } from "../../templates/MediaClip";
 import { MotionMap, type MotionMapProps } from "../../templates/MotionMap";
 import { MusicCurve } from "../../templates/MusicCurve";
 import { NetworkOutage, type NetworkOutageProps } from "../../templates/NetworkOutage";
-import { PhotoShot, type PhotoShotProps } from "../../templates/PhotoShot";
 import { PushDiagram, type PushDiagramProps } from "../../templates/PushDiagram";
 import { QuoteCard, type QuoteCardProps } from "../../templates/QuoteCard";
 import { RulingStamp, type RulingStampProps } from "../../templates/RulingStamp";
 import { StockBoard, type StockBoardProps } from "../../templates/StockBoard";
+import { ShareGrid, type ShareGridProps } from "../../templates/ShareGrid";
 import { TimelineRail } from "../../templates/TimelineBeat";
 import { C } from "../../theme";
 import { OS_ROWS, OS_SERIES, OS_SOURCE } from "./osShare";
@@ -88,7 +89,6 @@ const TWEAKS: Record<string, (c: Ctx) => Props> = {
   s38: (c) => ({ at: c.mid(0.55), labelAt: c.at }),
   s53: (c) => ({ saysAt: c.mid(0.45) }),
   s54: (c) => ({ saysAt: c.mid(0.5) }),
-  s62: () => ({ focus: [480, 600] }),
   s63: () => ({ zoomStart: 0.1, zoomDur: 1.8 }),
   s80: (c) => ({ at: [c.at, c.mid(0.55)] }),
 };
@@ -97,6 +97,7 @@ type Chart = { shownTo: number; drawTo: number; callouts: Omit<Callout, "at">[] 
 
 /** One chart told over four shots: each opens where the previous one stopped */
 const CHARTS: Record<string, Chart> = {
+  s05: { shownTo: 2007, drawTo: 2016, callouts: [{ x: 2016, key: "blackberry", title: "0%", sub: "Rounded down, end of 2016", side: "left", dx: 20, dy: -130, leader: true }] },
   s57: { shownTo: 2007, drawTo: 2009, callouts: [{ x: 2009, key: "blackberry", title: "19.9%", sub: "BlackBerry, 2009" }] },
   s58: { shownTo: 2009, drawTo: 2010, callouts: [{ x: 2010, key: "android", title: "22.7%", sub: "passes BlackBerry's 16%" }] },
   s67: {
@@ -114,18 +115,6 @@ const has = (path: string) => getStaticFiles().some((f) => f.name === path);
 /** The templates print "Photo:" / "Source:" themselves */
 const bareCredit = (p: Props) => (typeof p.credit === "string" ? p.credit.replace(/^(Photo|Source):\s*/, "") : undefined);
 const mediaSrc = (p: Props) => (typeof p.src === "string" && has(p.src) ? p.src : undefined);
-
-/** Fit a framed print above its caption (and above the timeline rail) */
-const photoLayout = (p: PhotoShotProps, c: Ctx): Partial<PhotoShotProps> => {
-  if (p.layout !== "card") return {};
-  const aspect = p.cardAspect ?? 1200 / 760;
-  const captionBottom = c.timeline ? 160 : 70;
-  const floor = c.timeline ? 750 : 840; // lowest edge of the print
-  let width = Math.min(p.cardWidth ?? 1200, (floor - 82) * aspect);
-  if (c.actStart) width = Math.min(width, 920); // keep clear of the chapter mark, top right
-  const outer = width / aspect + 32;
-  return { cardWidth: width, captionBottom, cardTop: Math.max(50, Math.min((floor - outer) / 2 + 20, floor - outer)) };
-};
 
 const renderTemplate = (template: string, raw: Props, c: Ctx, nat: Native = {}): React.ReactNode => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -150,10 +139,8 @@ const renderTemplate = (template: string, raw: Props, c: Ctx, nat: Native = {}):
       const people = q.people.map((x) => (x.says ? { ...x, saysAt: q.saysAt ?? c.at, sayWidth: x.says.length > 30 ? 660 : undefined } : x));
       return <Avatar2D people={people} eyebrow={q.eyebrow} caption={q.caption} steps={q.steps} beats={q.beats} railClear={c.timeline} />;
     }
-    case "PhotoShot": {
-      const q = p as PhotoShotProps;
-      return <PhotoShot {...q} {...photoLayout(q, c)} credit={bareCredit(p)} src={mediaSrc(p)} need={q.caption} />;
-    }
+    case "DeviceModel":
+      return <DeviceModel at={c.at} railClear={c.timeline} {...(p as DeviceModelProps)} />;
     case "MediaClip":
       return <MediaClip {...(p as MediaClipProps)} credit={bareCredit(p)} src={mediaSrc(p)} />;
     case "KineticText":
@@ -172,6 +159,8 @@ const renderTemplate = (template: string, raw: Props, c: Ctx, nat: Native = {}):
       return <Courtroom at={c.at} railClear={c.timeline} {...(p as CourtroomProps)} />;
     case "CellTower":
       return <CellTower at={c.at} {...(p as CellTowerProps)} />;
+    case "ShareGrid":
+      return <ShareGrid {...(p as ShareGridProps)} />;
     case "StockBoard":
       return <StockBoard at={c.at} {...(p as StockBoardProps)} />;
     case "Headline":
@@ -202,7 +191,7 @@ const renderTemplate = (template: string, raw: Props, c: Ctx, nat: Native = {}):
         <BarLineChart
           title="Smartphone sales by operating system"
           rows={OS_ROWS}
-          series={OS_SERIES}
+          series={Array.isArray(raw.series) ? OS_SERIES.filter((x) => (raw.series as string[]).includes(x.key)) : OS_SERIES}
           source={OS_SOURCE}
           xDomain={[2007, 2016]}
           yMax={100}
@@ -225,21 +214,21 @@ const renderTemplate = (template: string, raw: Props, c: Ctx, nat: Native = {}):
  * SHOT BEATS (build rule 9b). A shot's `props.beats` in scenes.json is one list, in narration order.
  * Each entry lands at a natural pause (videos/blackberry/beats.json) or fills the longest still stretch,
  * and can carry a native step of the shot's own template and/or generic layer moves (components/beats.tsx):
- *   detail {focus,zoom,label}  PhotoShot re-frame        step {fact,sub,spotlight,says}  Avatar2D
+ *   step {fact,sub,spotlight,says}  Avatar2D          step {callout,target,screen,press,slide,...}  DeviceModel
  *   note {text,sub}            CalendarDate event card   number {value,...,label}        KineticNumber
  *   line "text"                KineticText / QuoteCard line
- *   focus/zoom, chip/sub, highlight, insert {template, props, layout}   any template
+ *   chip/sub, highlight, insert {template, props, layout}   any template
+ *   focus/zoom (camera re-frame): charts only, onto a data point, never as an in-out loop (rule 8a)
  */
-type ShotBeat = BeatSpec & { detail?: Props; step?: Props; note?: Props; number?: Props; line?: string; still?: boolean };
-type Native = { detail?: Props[]; step?: Props[]; note?: Props[]; number?: Props[]; line?: string[]; times?: Record<string, number[]> };
-const NATIVE_KEYS = ["detail", "step", "note", "number", "line"] as const;
+type ShotBeat = BeatSpec & { step?: Props; note?: Props; number?: Props; line?: string };
+type Native = { step?: Props[]; note?: Props[]; number?: Props[]; line?: string[]; times?: Record<string, number[]> };
+const NATIVE_KEYS = ["step", "note", "number", "line"] as const;
 
 const nativeProps = (template: string, base: Props, nat: Native, c: Ctx): Props => {
   const t = nat.times ?? {};
   switch (template) {
-    case "PhotoShot":
-      return nat.detail ? { details: nat.detail, beats: t.detail } : {};
     case "Avatar2D":
+    case "DeviceModel":
       return nat.step ? { steps: nat.step, beats: t.step } : {};
     case "CalendarDate":
       return nat.note ? { notes: nat.note, beats: t.note } : {};
@@ -321,16 +310,7 @@ export const BlackBerry: React.FC<BlackBerryProps> = ({ voiceover, music }) => {
             (nat.times![key] ??= []).push(times[k]);
           }
         });
-        // every beat that does not move the picture by itself gets a gentle re-frame (in to 108% and back out,
-        // centred), so the beat reads as an event and not just a few new pixels
-        let auto = 0;
-        const moved = (b: ShotBeat) => b.focus || b.zoom !== undefined || b.insert || b.detail;
-        const withCam = list.map((b) => {
-          if (moved(b) || b.still || inner.template === "PhotoShot") return b;
-          const zoom = auto++ % 2 === 0 ? 1.08 : 1;
-          return { ...b, focus: [960, 540] as [number, number], zoom };
-        });
-        const layer = withCam.map((b, k) => ({ b, t: times[k] })).filter(({ b }) => b.focus || b.zoom !== undefined || b.chip || b.highlight || b.insert);
+        const layer = list.map((b, k) => ({ b, t: times[k] })).filter(({ b }) => b.focus || b.zoom !== undefined || b.chip || b.highlight || b.insert);
         const renderInsert = (ins: BeatInsert, d: number) =>
           renderTemplate(ins.template, ins.props, { ...ctx, id: `${s.id}-insert`, dur: d, speech: 0, at: 0.4, mid: (f) => f * d, actStart: false });
         const shot = renderTemplate(inner.template, inner.props, ctx, nat);
