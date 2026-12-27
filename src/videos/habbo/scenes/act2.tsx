@@ -1,5 +1,5 @@
 import { G, INKLINE, Scene, clamp01, drop, easeInOut, easeOut, mixHex, pop, ramp, rand, shade } from "../../../pixel/engine";
-import { bag, bar, bed, chair, coin, crate, desk, handset, lamp, plant, priceTag, rareLamp, sofa, speaker, table, throne, tick, tv, type Piece } from "../../../pixel/furni";
+import { bag, bar, bed, chair, coin, crate, cross, desk, handset, lamp, plant, priceTag, rareLamp, sofa, speaker, table, throne, tick, tv, type Piece } from "../../../pixel/furni";
 import { along, chat, crowd, night, put, room, wallSign, wander } from "../../../pixel/hotel";
 import { guest, person, type Look } from "../../../pixel/people";
 import { Card } from "../../../pixel/Stage";
@@ -92,9 +92,13 @@ const s22 = px((g, t, c) => {
   if (t < hun) {
     // three ways to pay, one jar of credits
     const jar = [240, 236] as const;
-    const w1 = c.w("text,"), w2 = c.w("phone,"), w3 = c.w("card");
+    const w1 = c.w("text,") - 0.1, w2 = c.w("phone,"), w3 = c.w("card");
     const early = c.w("credits,") - 0.3;
-    if (t < w1 - 0.4) { const z = drop(t, 0, 0) ?? 0; g.origin(240, 96); g.tile(-2, -2, 5, 5, "#2f3b4a"); const k = easeInOut(ramp(t, c.w("credits,") - 0.9, 0.6)); if (k < 1) { g.ctx.save(); g.ctx.translate(240, 0); g.ctx.scale(Math.max(0.05, 1 - k), 1); g.ctx.translate(-240, 0); chair(g, 0, 0, z); g.ctx.restore(); } }
+    if (t < early + 0.4) {
+      // chairs are out: three drop in, get crossed off, and fall away as the first credit lands
+      const no = c.w("all.") - 0.5, out = easeInOut(ramp(t, early - 0.3, 0.5));
+      for (let i = 0; i < 3; i++) { const z = drop(t, 0.15 + i * 0.4, 170); if (z === null) continue; g.ctx.save(); g.ctx.translate(100 + i * 140, Math.round(190 - z + out * 200)); g.ctx.scale(3, 3); g.origin(0, 0); chair(g, -0.5, -0.5, 0, ["#c2523c", "#3c9a8f", "#8e7cc3"][i]); g.ctx.restore(); cross(g, 100 + i * 140, 150 + out * 200, 40, clamp01((t - no - i * 0.2) * 3), "#c2523c", 9); }
+    }
     if (t > early) {
       const n = Math.min(40, Math.floor((t - early) * 5));
       const J = ramp(t, early, 0.3); g.alpha(J, () => { g.card(jar[0] - 42, jar[1] - 88, 84, 92, "#31414f"); g.rect(jar[0] - 46, jar[1] - 92, 92, 7, "#9fd8d0"); });
@@ -120,8 +124,8 @@ const s22 = px((g, t, c) => {
 
 const HOTELS1 = [["Japan", 138, 37, "Japan"], ["Spain", -4, 40, "Spain"], ["Italy", 12.5, 42.5, "Italy"], ["Sweden", 15, 62, "Sweden"]] as const;
 const s23: Shot = (c) => (
-  <PointMap center={[58, 45]} scale={560} eyebrow="2003"
-    points={[{ lon: 26, lat: 63, country: "Finland", at: -5, color: C.fog }, { lon: -1.5, lat: 53, country: "United Kingdom", at: -5, color: C.fog }, ...HOTELS1.map(([label, lon, lat, country]) => ({ lon, lat, country, label, at: c.w(label === "Sweden" ? "Sweden" : label === "Italy" ? "Italy" : label + ",") - 0.15, dx: label === "Spain" ? -190 : label === "Japan" ? -200 : label === "Sweden" ? -230 : 44, dy: -66 }))]} />
+  <PointMap center={[58, 45]} scale={560} eyebrow="2003" pinScale={1.7}
+    points={[{ lon: 26, lat: 63, country: "Finland", at: -5, color: C.fog }, { lon: -1.5, lat: 53, country: "United Kingdom", at: -5, color: C.fog }, ...HOTELS1.map(([label, lon, lat, country]) => ({ lon, lat, country, label, at: c.w(label === "Sweden" ? "Sweden" : label === "Italy" ? "Italy" : label + ",") - 0.15, dx: label === "Spain" ? -210 : label === "Japan" ? -220 : label === "Sweden" ? -250 : 60, dy: -100 }))]} />
 );
 const HOTELS2 = [["Canada", -100, 57], ["United States of America", -98, 39], ["Netherlands", 5.5, 52.3], ["Germany", 10.4, 51], ["Denmark", 9.5, 56], ["France", 2.5, 46.6], ["Singapore", 103.8, 1.35], ["Australia", 134, -25]] as const;
 const s24: Shot = (c) => (

@@ -39,7 +39,7 @@ const s35 = px((g, t, c) => {
   put(g, s, { x: 4.2, y: 1 }, { ...SUIT, top: "#c2523c" }, { dir: "sw" }); put(g, s, { x: 6.2, y: 1 }, { ...SUIT, top: "#c2523c", hair: "bun" }, { dir: "sw" });
   if (t < sp + 0.05) for (let i = 0; i < 12; i++) { const k = i - t * 1.9; if (k > -4) put(g, s, k > 0 ? { x: 4.4, y: 3.1 + k * 0.9, pose: "walk", dir: "ne", f: t * 7 } : { x: 4.4 - k * 1.2, y: 3.1, pose: "walk", dir: "se", f: t * 7 }, guest(i + 350)); }
   else if (t < ev) { const u = easeOut(ramp(t, sp + 0.5, 0.7)); for (let i = -2; i <= 2; i++) if (i === 0 || u > 0.02) put(g, s, { x: 4 + i * 1.15 * u, y: 5 - i * 1.15 * u * 0.9 }, guest(9, { hat: undefined, top: ["#c2523c", "#3c9a8f", "#e8a33d", "#8e7cc3", "#4f7cac"][i + 2], hair: (["spike", "long", "short", "curly", "bob"] as const)[i + 2] }), { dir: i < 0 ? "sw" : "se", pose: t > sp + 1.3 ? "wave" : "stand" }); }
-  else crowd(g, s, t, Math.min(26, Math.floor((t - ev) * 8)), 8, 5.5, { seed: 7, every: 5 });
+  else crowd(g, s, t, Math.min(26, 9 + Math.floor((t - ev) * 8)), 8, 5.5, { seed: 7, every: 5 });
   s.flush();
   if (t < ev) confetti(g, t, hit - 0.1, 50);
 }, (c) => <Card at={c.w("thirteen")} size={104} sub="visitors a month">13 million+</Card>, "#241a14", 4);
@@ -105,11 +105,12 @@ const s39 = px((g, t, c) => {
 
 const M8: [string, string][] = [["OCT", "2011"], ["NOV", "2011"], ["DEC", "2011"], ["JAN", "2012"], ["FEB", "2012"], ["MAR", "2012"], ["APR", "2012"], ["MAY", "2012"], ["JUN", "2012"]];
 const s40 = px((g, t) => {
-  const u = easeInOut(ramp(t, 0.1, 2.6)) * 8;
+  // every other month, about 0.75 s a page: eight fast flips read as flicker
+  const v = ramp(t, 0.2, 3.1) * 4, u = v * 2;
   night(g, 9, mixHex("#1b2a44", "#1a1216", u / 8)); g.origin(190, 210); plaza(g, "#2b3340");
   tower(g, 0, 0, { floors: 5, sign: "HOTEL", dim: (u / 8) * 0.6, lit: (i) => (rand(i, 4) < 1 - u / 11 ? 1 : 0.1), glow: mixHex("#ffd37a", "#c2523c", u / 8) });
   const s = new Scene(); for (let i = 0; i < 6; i++) put(g, s, { ...wander(i + 600, t, 8, 3), y: wander(i + 600, t, 8, 3).y + 5.4 }, guest(i + 20)); s.flush();
-  pad(g, 480, 90, 3, M8, u);
+  pad(g, 480, 90, 3, M8.filter((_, i) => i % 2 === 0), v);
 });
 
 /* ---------- turn ---------- */
@@ -202,7 +203,7 @@ const s48 = px((g, t, c) => {
   // more than eighty small lights, each one traced back to the hotel
   const n = 84, m = easeInOut(ramp(t, all, 0.9));
   for (let i = 0; i < n; i++) {
-    const p = pop(t, tr + 0.3 + i * 0.022, 0.25); if (p <= 0) continue;
+    const p = pop(t, tr - 0.1 + i * 0.022, 0.25); if (p <= 0) continue;
     const L = i < 42, x = L ? 30 + (i % 6) * 34 : 440 + (i % 6) * 34, y = 60 + Math.floor((i % 42) / 6) * 40;
     if (m > 0) { const u = clamp01(m * 1.6 - (i % 42) / 80); g.line(x, y + 4, x + (320 - x) * u, y + 4 + (214 - y) * u, "#5a4030"); }
     g.disc(x, y, 4, "#8a919b"); g.rect(x - 6, y + 5, 13, 9, "#6b727c");
@@ -280,7 +281,7 @@ const s55 = px((g, t, c) => {
   g.alpha(d, () => g.rect(0, 0, 480, 270, "#0b0e14"));
   const s = new Scene();
   const N = 24, pos = Array.from({ length: N }, (_, i) => { const r = Math.floor(i / 6), q = i % 6; return [1.5 + q * 1.25 + (r % 2) * 0.35, 2 + r * 1.75] as const; });
-  pos.forEach(([x, y], i) => { const st = 0.2 + rand(i, 3) * 3.6, on = t > lit + rand(i, 5) * 1.3; const m = along(t, [[0.5, 4.5], [0.9, y + 0.5], [x, y]], 2.6, 0, st); if (t < st) return; if (on) g.alpha(0.13, () => { const p = g.iso(m.x, m.y); g.disc(p[0] + 6, p[1] - 6, 26, "#ffd070", 14); }); put(g, s, m, guest(i + 730, { hat: undefined }), { item: on ? "candle" : undefined, dir: m.pose === "walk" ? undefined : i % 6 < 3 ? "se" : "sw" }); });
+  pos.forEach(([x, y], i) => { const st = 0.2 + rand(i, 3) * 3.6, on = t > lit + rand(i, 5) * 1.3; const m = along(t, [[0.5, 4.5], [0.9, y + 0.5], [x, y]], 2.6, 0, st); if (t < st) return; if (on) g.alpha(0.24, () => { const p = g.iso(m.x, m.y); g.disc(p[0] + 6, p[1] - 6, 26, "#ffd070", 14); }); put(g, s, m, guest(i + 730, { hat: undefined }), { item: on ? "candle" : undefined, dir: m.pose === "walk" ? undefined : i % 6 < 3 ? "se" : "sw" }); });
   s.flush();
 }, undefined, "#0b0e14", 4);
 

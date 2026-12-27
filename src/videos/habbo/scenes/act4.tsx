@@ -17,12 +17,13 @@ import { BOSS } from "./act3";
 
 /* ---------- fall ---------- */
 const s57: Shot = (c) => (
-  <PointMap center={[-14, 26]} scale={360} pin="dot" eyebrow="Voices back, 2012"
+  <PointMap center={[-14, 26]} scale={360} pinScale={1.5} eyebrow="Voices back, 2012"
     points={[
-      { lon: 26, lat: 63, country: "Finland", label: "25 June", at: c.w("Finland,") - 0.1, color: C.verdigris, dx: 32, dy: -40 },
+      ...([[26, 63], [-4, 40], [-52, -11], [-1.5, 53], [-98, 39], [134, -25]] as const).map(([lon, lat], i) => ({ lon, lat, at: 0.2 + i * 0.5, color: C.fog })),
+      { lon: 26, lat: 63, country: "Finland", label: "25 June", at: c.w("Finland,") - 0.1, color: C.verdigris, dx: 56, dy: -110 },
       { lon: -4, lat: 40, country: "Spain", at: c.w("Spain") - 0.1, color: C.verdigris },
-      { lon: -52, lat: -11, country: "Brazil", label: "25 June", at: c.w("Brazil") - 0.1, color: C.verdigris, dx: 34, dy: 10 },
-      { lon: -1.5, lat: 53, country: "United Kingdom", label: "July, with limits", at: c.w("English") - 0.1, dx: -400, dy: -40 },
+      { lon: -52, lat: -11, country: "Brazil", label: "25 June", at: c.w("Brazil") - 0.1, color: C.verdigris, dx: 60, dy: -80 },
+      { lon: -1.5, lat: 53, country: "United Kingdom", label: "July, with limits", at: c.w("English") - 0.1, dx: -450, dy: -100 },
       { lon: -98, lat: 39, country: "United States of America", at: c.w("hotel") + 0.1 },
       { lon: 134, lat: -25, country: "Australia", at: c.w("followed") + 0.1 },
     ]} />
@@ -36,7 +37,7 @@ const s58 = px((g, t, c) => {
   ["Be kind", "Share nothing", "Report trouble", "Stay safe"].forEach((q, i) => { const y = y0 + 40 + i * 42, a = c.w("could") + i * 0.62; g.card(276, y, 24, 24, "#ffffff"); g.text(q, 312, y + 8, "#20262e", 1); if (t > a) tick(g, 288, y + 11, 8 * Math.min(1, pop(t, a)), "#3c9a8f", 4); });
 }, undefined, "#1c232d", 4);
 
-const s59: Shot = (c) => <PeopleSwarm value={9} from={9} max={9} suffix=" million" label="visitors a month" eyebrow="Before the scandal" count={180} at={0.1} dur={0.5} steps={[{ value: 4, label: "by November 2012" }]} beats={[c.w("November,") - 0.1]} />;
+const s59: Shot = (c) => <PeopleSwarm value={9} from={0} max={9} suffix=" million" label="visitors a month" eyebrow="Before the scandal" count={180} at={0.2} dur={c.w("nine") - 0.2} steps={[{ value: 4, label: "by November 2012" }]} beats={[c.w("November,") - 0.1]} />;
 
 const s60 = px((g, t, c) => {
   const cut = c.w("sixty") - 0.2;

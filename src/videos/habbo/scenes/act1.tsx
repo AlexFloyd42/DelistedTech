@@ -108,7 +108,7 @@ const s07: Shot = (c) => (
       { name: "Aapo Kyrölä", role: "Programmer", skin: "#f0c8a4", hair: "swept", hairColour: "#a8804a", suit: C.amber, tie: C.amber },
     ]}
     eyebrow="Helsinki, 1999" enterAt={0.1}
-    steps={[{ spotlight: [0], says: "I'll draw it." }, { spotlight: [1], says: "I'll code it." }, { spotlight: [0, 1], says: "For a mate's band!" }]}
+    steps={[{ spotlight: [0], says: "Draws it" }, { spotlight: [1], says: "Codes it" }, { spotlight: [1, 0], says: "For a friend's band" }]}
     beats={[c.w("designer."), c.w("wrote"), c.w("friend")]}
   />
 );
@@ -150,14 +150,14 @@ const s08 = px((g, t, c) => {
 const HEL: [number, number] = [25, 61.5];
 const s09: Shot = (c) => (
   <PointMap
-    hub={HEL} center={[-12, 28]} scale={330} pin="dot"
+    hub={HEL} center={[-12, 28]} scale={330} pin="hotel" pinScale={1.25}
     points={[
-      { lon: 25, lat: 61.5, country: "Finland", label: "Finnish only", at: 0.1, dx: 30, dy: -70 },
-      { lon: -0.5, lat: 52, country: "United Kingdom", at: c.w("Strangers"), flow: 3, color: C.verdigris },
-      { lon: -98, lat: 39, country: "United States of America", at: c.w("other"), flow: 3, color: C.verdigris },
-      { lon: -4, lat: 40, country: "Spain", at: c.w("countries"), flow: 2.5, color: C.verdigris },
-      { lon: 134, lat: -25, country: "Australia", at: c.w("piled"), flow: 2, color: C.verdigris },
-      { lon: -52, lat: -11, country: "Brazil", label: "Brazil", at: c.w("crowd") - 0.1, flow: 14, dx: 40, dy: 20 },
+      { lon: 25, lat: 61.5, country: "Finland", label: "Finnish only", at: 0.3, dx: 54, dy: -90 },
+      { lon: -0.5, lat: 52, country: "United Kingdom", at: c.w("matter.") - 0.2, flow: 5, color: C.verdigris },
+      { lon: -98, lat: 39, country: "United States of America", at: c.w("Strangers"), flow: 4, color: C.verdigris },
+      { lon: -4, lat: 40, country: "Spain", at: c.w("other"), flow: 5, color: C.verdigris },
+      { lon: 134, lat: -25, country: "Australia", at: c.w("countries"), flow: 3, color: C.verdigris },
+      { lon: -52, lat: -11, country: "Brazil", label: "Brazil", at: c.w("crowd") - 0.1, flow: 11, dx: 40, dy: 20 },
     ]}
   />
 );
@@ -221,17 +221,17 @@ const s12 = px((g, t, c) => {
 
 const Fuse: React.FC<{ from: number }> = ({ from }) => {
   const t = useCurrentFrame() / useVideoConfig().fps;
-  const p = clamp01((t - from) / 3.2), x = 520 - p * 330, y = 200 + Math.sin(x / 48) * 26;
+  const p = clamp01((t - from) / 5.4), x = 520 - p * 330, y = 200 + Math.sin(x / 48) * 26;
   const d = Array.from({ length: 60 }, (_, i) => { const X = 170 + (i / 59) * (x - 170); return `${i ? "L" : "M"}${X},${200 + Math.sin(X / 48) * 26}`; }).join(" ");
   return (
     <svg width={560} height={340} style={{ overflow: "visible" }}>
       <path d={d} stroke={C.ink} strokeWidth={18} fill="none" strokeLinecap="round" /><path d={d} stroke="#c9b48a" strokeWidth={11} fill="none" strokeDasharray="14 6" />
       <circle cx={110} cy={212} r={86} fill={C.ink} stroke={C.fog} strokeWidth={5} /><circle cx={82} cy={182} r={17} fill="#3a4250" /><rect x={160} y={182} width={26} height={36} fill={C.fog} />
-      {t > from - 0.4 && p < 1 ? <g transform={`translate(${x},${y})`}>{Array.from({ length: 9 }, (_, i) => { const a = i * 0.7 + Math.floor(t * 10) * 0.4, r = 22 + ((i * 17) % 20); return <line key={i} x1={Math.cos(a) * 8} y1={Math.sin(a) * 8} x2={Math.cos(a) * r} y2={Math.sin(a) * r} stroke={i % 2 ? "#ffe7a8" : C.amber} strokeWidth={5} strokeLinecap="round" />; })}<circle r={11} fill="#fff3c8" /></g> : null}
+      {t > from - 0.4 && p < 1 ? <g transform={`translate(${x},${y})`}>{Array.from({ length: 9 }, (_, i) => { const a = i * 0.7 + Math.floor(t * 6) * 0.4, r = 44 + ((i * 17) % 34); return <line key={i} x1={Math.cos(a) * 8} y1={Math.sin(a) * 8} x2={Math.cos(a) * r} y2={Math.sin(a) * r} stroke={i % 2 ? "#ffe7a8" : C.amber} strokeWidth={8} strokeLinecap="round" />; })}<circle r={62} fill={C.amber} opacity={0.28} /><circle r={18} fill="#fff3c8" /></g> : null}
     </svg>
   );
 };
-const s13: Shot = (c) => <CalendarDate year={2000} month={5} at={0.9} caption="Sulake" sub="Finnish for “fuse”" side={<Fuse from={c.w("It's")} />} />;
+const s13: Shot = (c) => <CalendarDate year={2000} month={5} at={0.9} caption="Sulake" sub="Finnish for “fuse”" side={<Fuse from={c.w("they")} />} />;
 
 const s14 = px((g, t) => {
   night(g, 4, "#16263a");

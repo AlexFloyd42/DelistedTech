@@ -35,6 +35,8 @@ export type PointMapProps = {
   center: [number, number];
   scale: number;
   eyebrow?: string;
+  /** Size of the pins and of the people on the arcs */
+  pinScale?: number;
   /** Pin style: a small lit hotel or a plain dot */
   pin?: "hotel" | "dot";
 };
@@ -54,7 +56,7 @@ const Hotel: React.FC<{ c: string; t: number }> = ({ c, t }) => (
 );
 
 /** One map, several real places: pins land one by one, and people can flow between them along arcs. */
-export const PointMap: React.FC<PointMapProps> = ({ points, hub, center, scale, eyebrow, pin = "hotel" }) => {
+export const PointMap: React.FC<PointMapProps> = ({ points, hub, center, scale, eyebrow, pin = "hotel", pinScale = 1 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = frame / fps;
@@ -93,7 +95,7 @@ export const PointMap: React.FC<PointMapProps> = ({ points, hub, center, scale, 
                 if (u <= 0 || u >= 1) return null;
                 const [x, y] = pos(u);
                 return (
-                  <g key={k} transform={`translate(${x},${y + ((k * 37) % 26) - 13})`}>
+                  <g key={k} transform={`translate(${x},${y + ((k * 37) % 26) - 13}) scale(${1.5 * pinScale})`}>
                     <circle cy={-13} r={7} fill={c} /><path d="M-10,8 Q-10,-5 0,-5 Q10,-5 10,8 Z" fill={c} />
                   </g>
                 );
@@ -111,7 +113,7 @@ export const PointMap: React.FC<PointMapProps> = ({ points, hub, center, scale, 
           return (
             <g key={i} transform={`translate(${x},${y})`}>
               <circle r={14 + ring * 50} fill="none" stroke={c} strokeWidth={3} opacity={(1 - ring) * 0.9} />
-              <g transform={`translate(0,${(1 - k) * -90}) scale(${Math.max(0.01, s)})`}>{pin === "hotel" ? <Hotel c={c} t={t - p.at} /> : <circle r={13} fill={c} stroke={C.ink} strokeWidth={4} />}</g>
+              <g transform={`translate(0,${(1 - k) * -90}) scale(${Math.max(0.01, s * pinScale)})`}>{pin === "hotel" ? <Hotel c={c} t={t - p.at} /> : <circle r={13} fill={c} stroke={C.ink} strokeWidth={4} />}</g>
             </g>
           );
         })}

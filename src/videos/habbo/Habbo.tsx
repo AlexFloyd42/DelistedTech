@@ -37,7 +37,8 @@ export const Habbo: React.FC<{ voiceover: string; music: boolean }> = ({ voiceov
     <AbsoluteFill style={{ backgroundColor: C.ink }}>
       {IDS.map((id, i) => {
         const start = startOf(i), slot = startOf(i + 1) - start;
-        const dur = i < IDS.length - 1 ? slot + 0.25 : slot;
+        // the incoming shot is fully opaque at 0.25 s; the outgoing one stays beneath it a little longer, so a cut never dips
+        const dur = i < IDS.length - 1 ? slot + 0.4 : slot;
         const ctx: Ctx = { dur: slot, w: finder(id) };
         const S = SHOTS[id] ?? Blank;
         return (
