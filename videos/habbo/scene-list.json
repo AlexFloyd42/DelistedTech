@@ -1,0 +1,548 @@
+[
+ {
+  "id": "s01",
+  "act": "hook",
+  "label": "thirteen million guests",
+  "para": true,
+  "text": "In early 2011, thirteen million people a month were checking into a hotel that didn't exist."
+ },
+ {
+  "id": "s02",
+  "act": "hook",
+  "label": "pixels for sale",
+  "para": false,
+  "text": "The company behind it had just taken 56 million euros in a year, selling things made of pixels."
+ },
+ {
+  "id": "s03",
+  "act": "hook",
+  "label": "the crowd thins",
+  "para": false,
+  "text": "Fast forward ten years, and the crowd is down to about eight hundred thousand."
+ },
+ {
+  "id": "s04",
+  "act": "hook",
+  "label": "three million",
+  "para": false,
+  "text": "A controlling stake in the company has changed hands for just three million euros."
+ },
+ {
+  "id": "s05",
+  "act": "hook",
+  "label": "the question",
+  "para": false,
+  "text": "So how did Habbo Hotel empty out?"
+ },
+ {
+  "id": "s06",
+  "act": "origins",
+  "label": "Finland",
+  "para": true,
+  "text": "The story starts in Finland, in 1999."
+ },
+ {
+  "id": "s07",
+  "act": "origins",
+  "label": "the founders",
+  "para": false,
+  "text": "Sampo Karjalainen was a designer. Aapo Kyrölä wrote code. And a friend of theirs had a band, called Mobiles."
+ },
+ {
+  "id": "s08",
+  "act": "origins",
+  "label": "the disco",
+  "para": false,
+  "text": "So, in their spare time, they built the band a nightclub. Not a web page about a nightclub. An actual room, with a bar and a dance floor, where every visitor became a tiny character who could walk, talk and dance."
+ },
+ {
+  "id": "s09",
+  "act": "origins",
+  "label": "strangers",
+  "para": true,
+  "text": "It was only in Finnish. It didn't matter. Strangers from other countries found it, and piled in anyway. A big crowd came from Brazil."
+ },
+ {
+  "id": "s10",
+  "act": "origins",
+  "label": "snowballs",
+  "para": true,
+  "text": "Next came a snowball fight, made for a Finnish internet provider. If you wanted to throw harder, you could pay by text message."
+ },
+ {
+  "id": "s11",
+  "act": "origins",
+  "label": "unfair",
+  "para": false,
+  "text": "Players resented it. Nobody likes losing to somebody else's phone bill."
+ },
+ {
+  "id": "s12",
+  "act": "origins",
+  "label": "the lesson",
+  "para": false,
+  "text": "But it taught them the lesson the whole business would be built on. Don't sell an advantage. Sell a way to show off."
+ },
+ {
+  "id": "s13",
+  "act": "origins",
+  "label": "the fuse",
+  "para": true,
+  "text": "In May 2000, they founded a company. They called it Sulake. It's the Finnish word for a fuse."
+ },
+ {
+  "id": "s14",
+  "act": "origins",
+  "label": "Hotel Goldfish",
+  "para": false,
+  "text": "That August, it opened Hotelli Kultakala. The Hotel Goldfish."
+ },
+ {
+  "id": "s15",
+  "act": "origins",
+  "label": "the furniture wasn't free",
+  "para": false,
+  "text": "Walking in was free. The furniture wasn't. If you wanted a chair, you bought it with a text message, and it appeared on the floor."
+ },
+ {
+  "id": "s16",
+  "act": "origins",
+  "label": "three to five months",
+  "para": true,
+  "text": "The team expected the hotel to last three to five months. If they were lucky."
+ },
+ {
+  "id": "s17",
+  "act": "rise",
+  "label": "Britain",
+  "para": true,
+  "text": "In January 2001, it opened in Britain, under a new name. Habbo Hotel."
+ },
+ {
+  "id": "s18",
+  "act": "rise",
+  "label": "the lobby",
+  "para": false,
+  "text": "You picked a name, built a character, and walked into the lobby. Then you did what teenagers do. You hung around, and you talked."
+ },
+ {
+  "id": "s19",
+  "act": "rise",
+  "label": "bobba",
+  "para": false,
+  "text": "If you swore, a filter swapped the word for \"bobba\". So everybody said bobba."
+ },
+ {
+  "id": "s20",
+  "act": "rise",
+  "label": "a room of your own",
+  "para": true,
+  "text": "But the clever part was upstairs. Every guest could have a room of their own. And it came empty."
+ },
+ {
+  "id": "s21",
+  "act": "rise",
+  "label": "the sofa",
+  "para": false,
+  "text": "An empty room is embarrassing. So you bought a sofa. Then a lamp. Then a rarer lamp than your friend had."
+ },
+ {
+  "id": "s22",
+  "act": "rise",
+  "label": "credits",
+  "para": false,
+  "text": "Soon you weren't buying chairs at all. You were buying credits, the hotel's own currency. By text, by phone, or with a card from a shop. Habbo's lead designer said there were a hundred ways to pay."
+ },
+ {
+  "id": "s23",
+  "act": "rise",
+  "label": "four more hotels",
+  "para": true,
+  "text": "And the hotels multiplied. Japan, Spain, Italy and Sweden in 2003."
+ },
+ {
+  "id": "s24",
+  "act": "rise",
+  "label": "eight more hotels",
+  "para": false,
+  "text": "Eight more in 2004, from Canada to Australia."
+ },
+ {
+  "id": "s25",
+  "act": "rise",
+  "label": "eighteen million",
+  "para": false,
+  "text": "In January 2005, investors put in 18 million euros."
+ },
+ {
+  "id": "s26",
+  "act": "rise",
+  "label": "the virtual band",
+  "para": true,
+  "text": "Then came the celebrities. Gorillaz, the cartoon band, made visits in eleven countries. A band that didn't exist, on tour in a hotel that didn't exist."
+ },
+ {
+  "id": "s27",
+  "act": "rise",
+  "label": "brands",
+  "para": false,
+  "text": "The brands followed. Nike. Coca-Cola. In Canada, there was even a virtual McDonald's."
+ },
+ {
+  "id": "s28",
+  "act": "rise",
+  "label": "guests invent jobs",
+  "para": true,
+  "text": "But the best things in the hotel were the ones nobody at Sulake had planned. Players dressed as police officers and patrolled the corridors. They formed armies, and mafias. They worked shifts at pretend burger bars, for no money at all."
+ },
+ {
+  "id": "s29",
+  "act": "rise",
+  "label": "gameless game",
+  "para": false,
+  "text": "The lead designer, Sulka Haro, had a name for it. He called it a \"gameless game\"."
+ },
+ {
+  "id": "s30",
+  "act": "rise",
+  "label": "the pool",
+  "para": true,
+  "text": "It had its own trouble, too. In July 2006, hundreds of users from the forum 4chan turned up as identical characters in matching suits, and blocked the swimming pool. They claimed moderators had been banning Black characters."
+ },
+ {
+  "id": "s31",
+  "act": "rise",
+  "label": "half a billion",
+  "para": false,
+  "text": "And it had its own economy. In 2007, Haro estimated that everything in the hotel was worth around 550 million dollars."
+ },
+ {
+  "id": "s32",
+  "act": "rise",
+  "label": "the furniture thief",
+  "para": true,
+  "text": "Which made it worth stealing. That November, Dutch police arrested a seventeen-year-old, accused of taking four thousand euros' worth of furniture out of other people's rooms."
+ },
+ {
+  "id": "s33",
+  "act": "rise",
+  "label": "paid for",
+  "para": false,
+  "text": "None of it was real. All of it had been paid for."
+ },
+ {
+  "id": "s34",
+  "act": "peak",
+  "label": "the climb",
+  "para": true,
+  "text": "The crowd just kept growing. Three million visitors a month in 2005. Seven and a half million in 2007. More than eleven million by the end of 2008."
+ },
+ {
+  "id": "s35",
+  "act": "peak",
+  "label": "two hundred million",
+  "para": true,
+  "text": "In January 2011, the hotel signed in its two hundred millionth character. Plenty of people had more than one. Even so, Sulake counted more than thirteen million visitors a month."
+ },
+ {
+  "id": "s36",
+  "act": "peak",
+  "label": "five thousand years",
+  "para": false,
+  "text": "Between them, they spent 45 million hours in the hotel. Every month. That's more than five thousand years."
+ },
+ {
+  "id": "s37",
+  "act": "peak",
+  "label": "revenue",
+  "para": true,
+  "text": "In 2010, revenue jumped by about twenty per cent, to 56 million euros."
+ },
+ {
+  "id": "s38",
+  "act": "peak",
+  "label": "thin profit",
+  "para": false,
+  "text": "But look at what was left at the end of it. A profit of 1.6 million. It was a record."
+ },
+ {
+  "id": "s39",
+  "act": "peak",
+  "label": "the safest",
+  "para": true,
+  "text": "And parents could relax. In October 2011, a study for the European Commission looked at nine online networks, and put Habbo among the safest for children."
+ },
+ {
+  "id": "s40",
+  "act": "peak",
+  "label": "eight months",
+  "para": false,
+  "text": "Eight months later, nobody would be saying that."
+ },
+ {
+  "id": "s41",
+  "act": "turn",
+  "label": "five hotels into one",
+  "para": true,
+  "text": "The hotel was already creaking. In 2010, Sulake had folded its English-speaking hotels into one. Britain, America, Canada, Australia and Singapore, all sent to the same lobby."
+ },
+ {
+  "id": "s42",
+  "act": "turn",
+  "label": "phones",
+  "para": false,
+  "text": "Outside, teenagers were moving their social lives onto their phones. Habbo was still something you did on the family computer."
+ },
+ {
+  "id": "s43",
+  "act": "turn",
+  "label": "the new boss",
+  "para": true,
+  "text": "In September 2011, a new chief executive took over, Paul LaFontaine."
+ },
+ {
+  "id": "s44",
+  "act": "turn",
+  "label": "empty desks",
+  "para": false,
+  "text": "Five months later, the company was reported to be cutting a quarter of its staff in Finland."
+ },
+ {
+  "id": "s45",
+  "act": "turn",
+  "label": "the reporter",
+  "para": true,
+  "text": "Then came a television producer named Rachel Seifert. For two months, for Channel 4 News in Britain, she played Habbo while posing as a young girl."
+ },
+ {
+  "id": "s46",
+  "act": "turn",
+  "label": "fifty visits",
+  "para": false,
+  "text": "She logged in fifty times. She was met with sexual chat, and with strangers asking her to switch on a webcam."
+ },
+ {
+  "id": "s47",
+  "act": "turn",
+  "label": "seventy million lines",
+  "para": true,
+  "text": "Habbo said it had more than 225 moderators, tracking 70 million lines of conversation a day. Work it out, and that's about three hundred thousand lines each. Every day."
+ },
+ {
+  "id": "s48",
+  "act": "turn",
+  "label": "real victims",
+  "para": false,
+  "text": "And this wasn't only a television story. Channel 4 reported that one man was already in prison. Police had traced more than eighty victims, and he had first contacted every one of them on Habbo."
+ },
+ {
+  "id": "s49",
+  "act": "turn",
+  "label": "June 12th",
+  "para": true,
+  "text": "The report was due to air on June 12th, 2012. One investor didn't wait to watch it."
+ },
+ {
+  "id": "s50",
+  "act": "turn",
+  "label": "Balderton",
+  "para": false,
+  "text": "Balderton Capital had backed Habbo for more than eight years. It said it was \"profoundly shocked\", and handed back its thirteen per cent stake. For nothing."
+ },
+ {
+  "id": "s51",
+  "act": "turn",
+  "label": "3i",
+  "para": false,
+  "text": "Within days 3i, the owner of another sixteen per cent, was heading for the door."
+ },
+ {
+  "id": "s52",
+  "act": "turn",
+  "label": "gift cards",
+  "para": false,
+  "text": "Tesco, WHSmith and GAME all stopped selling Habbo gift cards."
+ },
+ {
+  "id": "s53",
+  "act": "turn",
+  "label": "mute everyone",
+  "para": true,
+  "text": "So the day after the broadcast, LaFontaine reached for the biggest switch in the building. He muted everyone."
+ },
+ {
+  "id": "s54",
+  "act": "turn",
+  "label": "silence",
+  "para": false,
+  "text": "Every room. Every language. Millions of guests, and not one of them could say a word."
+ },
+ {
+  "id": "s55",
+  "act": "turn",
+  "label": "candles",
+  "para": true,
+  "text": "So they did the only thing they still could. They walked down to the lobby, lit candles, and stood there together, in silence."
+ },
+ {
+  "id": "s56",
+  "act": "turn",
+  "label": "the name",
+  "para": false,
+  "text": "Players still call it the Great Mute."
+ },
+ {
+  "id": "s57",
+  "act": "fall",
+  "label": "the great unmute",
+  "para": true,
+  "text": "The voices came back a few countries at a time. Finland, Spain and Brazil went first, on June 25th. The English hotel followed in July, with limits."
+ },
+ {
+  "id": "s58",
+  "act": "fall",
+  "label": "the quiz",
+  "para": false,
+  "text": "Before you could speak, you had to pass a test on how to behave."
+ },
+ {
+  "id": "s59",
+  "act": "fall",
+  "label": "half the guests",
+  "para": true,
+  "text": "But a lot of the guests had already gone. Before the scandal, Habbo had around nine million visitors a month. By November, it was four million."
+ },
+ {
+  "id": "s60",
+  "act": "fall",
+  "label": "sixty of ninety",
+  "para": false,
+  "text": "That autumn, Sulake opened talks on cutting up to sixty of its ninety jobs."
+ },
+ {
+  "id": "s61",
+  "act": "fall",
+  "label": "LaFontaine leaves",
+  "para": false,
+  "text": "LaFontaine left after little more than a year."
+ },
+ {
+  "id": "s62",
+  "act": "fall",
+  "label": "revenue collapses",
+  "para": true,
+  "text": "Revenue for 2012 came in at about 22 million euros. Two years earlier, it had been 56."
+ },
+ {
+  "id": "s63",
+  "act": "fall",
+  "label": "Elisa",
+  "para": false,
+  "text": "In February 2013, the Finnish phone company Elisa, a backer since the beginning, took control."
+ },
+ {
+  "id": "s64",
+  "act": "fall",
+  "label": "casinos",
+  "para": true,
+  "text": "It didn't get easier. For years, players had run casinos in their rooms, betting furniture on the roll of a dice. In April 2014, after complaints that it was teaching teenagers to gamble, Habbo banned the betting."
+ },
+ {
+  "id": "s65",
+  "act": "fall",
+  "label": "prices crash",
+  "para": false,
+  "text": "The price of rare furniture fell, and some of the hotel's most devoted traders walked out."
+ },
+ {
+  "id": "s66",
+  "act": "fall",
+  "label": "sold",
+  "para": true,
+  "text": "By 2018, Elisa was ready to let go. A Dutch company, now called Azerion, took 51 per cent of the business for three million euros."
+ },
+ {
+  "id": "s67",
+  "act": "fall",
+  "label": "sixty-five million",
+  "para": false,
+  "text": "Back in 2005, investors had reportedly valued the whole thing at 65 million."
+ },
+ {
+  "id": "s68",
+  "act": "fall",
+  "label": "Flash",
+  "para": true,
+  "text": "Then the floor itself gave way. Since 2009, the hotel had been built on Flash. At the end of 2020, Adobe switched Flash off for good."
+ },
+ {
+  "id": "s69",
+  "act": "fall",
+  "label": "half-finished",
+  "para": false,
+  "text": "The replacement opened unfinished, and it took away the oldest habit in the building. Two players could no longer trade face to face."
+ },
+ {
+  "id": "s70",
+  "act": "fall",
+  "label": "save Habbo",
+  "para": false,
+  "text": "Players protested again. This time, they could shout. Their slogan was Save Habbo. Within weeks, the company had brought the old version back, as a download."
+ },
+ {
+  "id": "s71",
+  "act": "fall",
+  "label": "eight hundred thousand",
+  "para": true,
+  "text": "By then, about eight hundred thousand people a month were still checking in. Ten years earlier, it had been thirteen million."
+ },
+ {
+  "id": "s72",
+  "act": "aftermath",
+  "label": "never closed",
+  "para": true,
+  "text": "And yet the hotel never closed."
+ },
+ {
+  "id": "s73",
+  "act": "aftermath",
+  "label": "Origins",
+  "para": false,
+  "text": "In June 2024, Sulake opened Habbo Hotel: Origins. A copy of the hotel as it was in 2005. Adults only. On the first day, so many people signed up that the email system fell an hour behind."
+ },
+ {
+  "id": "s74",
+  "act": "aftermath",
+  "label": "grown up",
+  "para": false,
+  "text": "The kids had grown up. They wanted their old rooms back."
+ },
+ {
+  "id": "s75",
+  "act": "aftermath",
+  "label": "twenty-five",
+  "para": true,
+  "text": "In August 2025, the hotel that was meant to last a few months turned twenty-five. Its owner said hundreds of thousands of people still visit every month."
+ },
+ {
+  "id": "s76",
+  "act": "aftermath",
+  "label": "for sale again",
+  "para": false,
+  "text": "Then, in November 2026, Azerion signed a deal to sell it. When we made this video, the buyer still hadn't been named."
+ },
+ {
+  "id": "s77",
+  "act": "aftermath",
+  "label": "not the furniture",
+  "para": true,
+  "text": "Habbo made its money selling furniture. But nobody ever came for the furniture. They came to talk to each other."
+ },
+ {
+  "id": "s78",
+  "act": "aftermath",
+  "label": "closing",
+  "para": false,
+  "text": "It never found a way to keep that safe. And when the talking stopped, all that was left was a lot of very well-decorated, empty rooms."
+ }
+]

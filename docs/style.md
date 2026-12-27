@@ -66,6 +66,8 @@ Every video is told as a curve: the intro gives the whole story in miniature, th
 | Narration contains | Template | Notes |
 | --- | --- | --- |
 | A place | `MotionMap` | Natural Earth data; zoom world → country → city; amber pin. Places only |
+| Several places at once, or people moving between places | `PointMap` | One still map; pins land one by one, optional flows of people along arcs to a hub |
+| A room, hotel, shop, crowd or virtual world | `PixelStage` + `src/pixel/` | Original isometric pixel art drawn in code: rooms, towers, furniture, guests who walk, chat and carry things. Shots in `src/videos/habbo/scenes/` are the examples |
 | A phone carrier or network operator | `CellTower` | Mast with signal rings; name and caption |
 | A stock exchange or share price | `StockBoard` | Trading board, the company's ticker highlighted |
 | A court case or lawsuit | `Courtroom` | Interior: judge, claimant, defendant, jury, public gallery |
