@@ -1,0 +1,14 @@
+{
+  "slug": "habbo",
+  "endHold": 3.2,
+  "crossfade": 2.5,
+  "acts": [
+    { "id": "hook", "label": "The hotel", "energy": [0.85, 0.85], "music": "Confident, playful documentary opener. Bouncy retro 16-bit synth arpeggio over tight modern electronic drums and warm bass, D major, 104 bpm. Steady high energy throughout, no build; ends on a held chord. Instrumental, no vocals." },
+    { "id": "origins", "label": "The disco", "energy": [0.25, 0.45], "music": "Sparse and curious. Soft chiptune plucks and a solo felt piano motif over a light ticking pulse and warm pad, D major, 96 bpm. Starts very quiet and gently grows warmer by the end, soft bass joining late. Instrumental, no vocals." },
+    { "id": "rise", "label": "Check-in", "energy": [0.45, 0.85], "music": "Building and optimistic. Starts with light chiptune plucks and pulse, then groovy bass, handclaps, percussion and rising strings join in stages, swelling to a bright, confident peak about 2 seconds before the end. D major, 100 bpm. Instrumental, no vocals." },
+    { "id": "peak", "label": "Full house", "energy": [0.9, 0.95], "music": "Full and triumphant but steady. Big strings, brass pads, confident drums and a bright retro synth arpeggio, D major, 100 bpm. Stays high and even throughout, a slight lift near the end, no drop. Instrumental, no vocals." },
+    { "id": "turn", "label": "The great mute", "energy": [0.9, 0.4], "music": "Tense suspense underscore. Low pulsing bass ostinato, ticking clock-like percussion, uneasy staccato strings, D minor, 96 bpm. Starts restless and strong, darkens slowly, then in the last quarter the percussion falls away to near silence, leaving only a lonely held string note and sparse piano. Instrumental, no vocals." },
+    { "id": "fall", "label": "Checking out", "energy": [0.5, 0.15], "music": "Melancholic and thinning out. Slow descending piano notes, cold reverb-heavy pads, a faint broken music-box chiptune, distant low drone, D minor, 72 bpm. Starts with some weight, then instruments drop away one by one until only sparse piano and drone remain. Instrumental, no vocals." },
+    { "id": "aftermath", "label": "Still open", "energy": [0.15, 0.25], "music": "Quiet resolve. Gentle solo piano with a warm low pad and a few soft music-box notes, D major with a bittersweet minor colour, 72 bpm. Calm and reflective, slight warmth near the end, resolving on a soft held chord. Instrumental, no vocals." }
+  ]
+}

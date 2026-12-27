@@ -1,0 +1,111 @@
+{
+  "crossfade": 2.5,
+  "total": 610.02,
+  "tracks": [
+    {
+      "act": "hook",
+      "label": "The hotel",
+      "src": "music/habbo-hook.mp3",
+      "rawSrc": "music/habbo-hook-raw.mp3",
+      "start": 0,
+      "end": 26.63,
+      "generateSeconds": 34,
+      "energy": [
+        0.85,
+        0.85
+      ],
+      "prompt": "Confident, playful documentary opener. Bouncy retro 16-bit synth arpeggio over tight modern electronic drums and warm bass, D major, 104 bpm. Steady high energy throughout, no build; ends on a held chord. Instrumental, no vocals.",
+      "ready": true
+    },
+    {
+      "act": "origins",
+      "label": "The disco",
+      "src": "music/habbo-origins.mp3",
+      "rawSrc": "music/habbo-origins-raw.mp3",
+      "start": 26.63,
+      "end": 105.88,
+      "generateSeconds": 87,
+      "energy": [
+        0.25,
+        0.45
+      ],
+      "prompt": "Sparse and curious. Soft chiptune plucks and a solo felt piano motif over a light ticking pulse and warm pad, D major, 96 bpm. Starts very quiet and gently grows warmer by the end, soft bass joining late. Instrumental, no vocals.",
+      "ready": true
+    },
+    {
+      "act": "rise",
+      "label": "Check-in",
+      "src": "music/habbo-rise.mp3",
+      "rawSrc": "music/habbo-rise-raw.mp3",
+      "start": 105.88,
+      "end": 243.01,
+      "generateSeconds": 145,
+      "energy": [
+        0.45,
+        0.85
+      ],
+      "prompt": "Building and optimistic. Starts with light chiptune plucks and pulse, then groovy bass, handclaps, percussion and rising strings join in stages, swelling to a bright, confident peak about 2 seconds before the end. D major, 100 bpm. Instrumental, no vocals.",
+      "ready": true
+    },
+    {
+      "act": "peak",
+      "label": "Full house",
+      "src": "music/habbo-peak.mp3",
+      "rawSrc": "music/habbo-peak-raw.mp3",
+      "start": 243.01,
+      "end": 302.46,
+      "generateSeconds": 67,
+      "energy": [
+        0.9,
+        0.95
+      ],
+      "prompt": "Full and triumphant but steady. Big strings, brass pads, confident drums and a bright retro synth arpeggio, D major, 100 bpm. Stays high and even throughout, a slight lift near the end, no drop. Instrumental, no vocals.",
+      "ready": true
+    },
+    {
+      "act": "turn",
+      "label": "The great mute",
+      "src": "music/habbo-turn.mp3",
+      "rawSrc": "music/habbo-turn-raw.mp3",
+      "start": 302.46,
+      "end": 430.86,
+      "generateSeconds": 136,
+      "energy": [
+        0.9,
+        0.4
+      ],
+      "prompt": "Tense suspense underscore. Low pulsing bass ostinato, ticking clock-like percussion, uneasy staccato strings, D minor, 96 bpm. Starts restless and strong, darkens slowly, then in the last quarter the percussion falls away to near silence, leaving only a lonely held string note and sparse piano. Instrumental, no vocals.",
+      "ready": true
+    },
+    {
+      "act": "fall",
+      "label": "Checking out",
+      "src": "music/habbo-fall.mp3",
+      "rawSrc": "music/habbo-fall-raw.mp3",
+      "start": 430.86,
+      "end": 549.36,
+      "generateSeconds": 126,
+      "energy": [
+        0.5,
+        0.15
+      ],
+      "prompt": "Melancholic and thinning out. Slow descending piano notes, cold reverb-heavy pads, a faint broken music-box chiptune, distant low drone, D minor, 72 bpm. Starts with some weight, then instruments drop away one by one until only sparse piano and drone remain. Instrumental, no vocals.",
+      "ready": true
+    },
+    {
+      "act": "aftermath",
+      "label": "Still open",
+      "src": "music/habbo-aftermath.mp3",
+      "rawSrc": "music/habbo-aftermath-raw.mp3",
+      "start": 549.36,
+      "end": 610.02,
+      "generateSeconds": 68,
+      "energy": [
+        0.15,
+        0.25
+      ],
+      "prompt": "Quiet resolve. Gentle solo piano with a warm low pad and a few soft music-box notes, D major with a bittersweet minor colour, 72 bpm. Calm and reflective, slight warmth near the end, resolving on a soft held chord. Instrumental, no vocals.",
+      "ready": true
+    }
+  ]
+}
