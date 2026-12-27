@@ -6,7 +6,7 @@
 2. The Day Habbo Hotel Muted Everyone (34 characters)
 3. Habbo Hotel Had 13 Million Guests. Where Did They Go? (53 characters)
 
-Thumbnails: A `habbo-thumb-a.png` (13M to 0.8M), B `habbo-thumb-b.png` (They muted everyone). Pair A with title 1 and B with title 2.
+Thumbnails with real Habbo art (recommended): C `habbo-thumb-c.png` (13M to 0.8M), D `habbo-thumb-d.png` (They muted everyone), E `habbo-thumb-e.png` (What happened? Broken logo). Run all three in Test & Compare; pair C with title 1. Drawn alternatives: A and B.
 
 ## Description
 
@@ -16,6 +16,7 @@ This is the story of a virtual nightclub built for a friend's band in Finland, t
 
 Visitor figures are the company's own, as reported at the time. Furniture prices shown on screen are illustrative.
 
+Thumbnail artwork: Habbo Hotel, Sulake
 Music: original score.
 Map data: Natural Earth (public domain)
 
