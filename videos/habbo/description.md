@@ -6,7 +6,7 @@
 2. The Day Habbo Hotel Muted Everyone (34 characters)
 3. Habbo Hotel Had 13 Million Guests. Where Did They Go? (53 characters)
 
-Thumbnails with real Habbo art (recommended): C `habbo-thumb-c.png` (13M to 0.8M), D `habbo-thumb-d.png` (They muted everyone), E `habbo-thumb-e.png` (What happened? Broken logo). Run all three in Test & Compare; pair C with title 1. Drawn alternatives: A and B.
+Thumbnails with real Habbo art (recommended): C `habbo-thumb-c.png` (13M to 0.8M), D `habbo-thumb-d.png` (They muted everyone), E `habbo-thumb-e2.png` (What happened?, Alex's pick). Main thumbnail: E, with title 1. C and D are options for Test & Compare. Drawn alternatives: A and B.
 
 ## Description
 
